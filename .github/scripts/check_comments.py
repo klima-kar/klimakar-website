@@ -45,6 +45,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import textwrap
 import tokenize
 from collections import Counter
 from pathlib import Path
@@ -92,7 +93,7 @@ SHELL_WORD_START = " \t\n;|&()"
 YAML_BLOCK = re.compile(r"^(\s*)(?:-\s+)?(?:([\w.-]+)\s*:\s*)?[|>][0-9+-]*\s*(?:#.*)?$")
 YAML_PINNED_USES = re.compile(r"^\s*(?:-\s+)?uses:\s*\S+@[0-9a-f]{40}\s+#")
 VERSION_PIN = re.compile(r"^v?\d+(?:\.\d+){0,3}$")
-DOCKER_INSTRUCTION = re.compile(r"^\s*[A-Za-z]+\b")
+DOCKER_PARSER_DIRECTIVE = re.compile(r"(syntax|escape|check)\s*=")
 JS_SUFFIXES = {".js", ".mjs", ".cjs", ".ts", ".mts", ".cts", ".tsx", ".jsx"}
 SUFFIX_LANGUAGES = {".py": "python", ".pyi": "python", ".html": "template", ".astro": "astro", ".css": "css",
                     ".php": "php", ".yml": "yaml", ".yaml": "yaml", ".sh": "shell", ".bash": "shell"}
@@ -177,10 +178,10 @@ def python_comments(text: str) -> list[Comment]:
     try:
         tokens = list(tokenize.generate_tokens(io.StringIO(text).readline))
     except (tokenize.TokenError, SyntaxError):
-        return hash_line_comments(text, "python", shebang=False)
+        return hash_line_comments(text, "python")
     previous_line = None
     for token in tokens:
-        if token.type != tokenize.COMMENT:
+        if token.type != tokenize.COMMENT or (token.start == (1, 0) and token.string.startswith("#!")):
             continue
         line = token.start[0]
         standalone = not token.line[: token.start[1]].strip()
@@ -273,20 +274,32 @@ def hash_line_comments(text: str, kind: str, shebang: bool = True) -> list[Comme
 
 
 def dockerfile_comments(text: str) -> list[Comment]:
-    """Full-line `#` comments; parser directives (`# syntax=`) count only above the first instruction."""
+    """Full-line `#` comments outside heredoc bodies; parser directives (`# syntax=`) count only in the first lines."""
     comments = []
     previous_line = None
     header = True
+    heredocs: list[tuple[str, bool]] = []
     for line, content in enumerate(text.splitlines(), start=1):
         stripped = content.strip()
+        if heredocs:
+            terminator, strip_tabs = heredocs[0]
+            if (content.lstrip("\t") if strip_tabs else content) == terminator:
+                heredocs.pop(0)
+            continue
+        is_directive = stripped.startswith("#") and DOCKER_PARSER_DIRECTIVE.match(stripped[1:].strip())
+        header = header and bool(is_directive)
         if not stripped.startswith("#"):
-            if header and DOCKER_INSTRUCTION.match(stripped):
-                header = False
+            heredocs += [(m.group(3), m.group(1) == "-") for m in SHELL_HEREDOC.finditer(content)]
             continue
         kind = "dockerfile-header" if header else "dockerfile"
         comments.append(Comment(line, stripped[1:].strip(), previous_line == line - 1, kind))
         previous_line = line
     return comments
+
+
+def in_arithmetic(text: str, pos: int) -> bool:
+    line_start = text.rfind("\n", 0, pos) + 1
+    return text.rfind("((", line_start, pos) > text.rfind("))", line_start, pos)
 
 
 def shell_comments(text: str, line_offset: int = 0, shebang: bool = True) -> list[Comment]:
@@ -317,16 +330,23 @@ def shell_comments(text: str, line_offset: int = 0, shebang: bool = True) -> lis
         if ch == "\\":
             i += 2
             continue
-        if quote == '"':
-            if ch == '"':
+        if quote:
+            if ch == quote[-1]:
                 quote = ""
             i += 1
+            continue
+        if ch == "$" and text.startswith("$'", i):
+            quote = "$'"
+            i += 2
             continue
         if ch in "'\"":
             quote = ch
             i += 1
             continue
-        if ch == "<" and text.startswith("<<", i) and not text.startswith("<<<", i):
+        if text.startswith("<<<", i):
+            i += 3
+            continue
+        if text.startswith("<<", i) and not in_arithmetic(text, i):
             m = SHELL_HEREDOC.match(text, i)
             if m:
                 heredocs.append((m.group(3), m.group(1) == "-"))
@@ -399,7 +419,7 @@ def yaml_comments(text: str) -> list[Comment]:
         while index < len(rows) and (not rows[index].strip() or len(rows[index]) - len(rows[index].lstrip()) > indent):
             index += 1
         if block.group(2) == "run":
-            body = "\n".join(rows[start:index])
+            body = textwrap.dedent("\n".join(rows[start:index]))
             comments += shell_comments(body, line_offset=start, shebang=False)
         previous_line = None
     return comments
@@ -764,6 +784,21 @@ SELF_TEST_CASES = [
     ("php markup comment", {"p/a.php": "<!-- form -->\n<?php echo 1; ?>\n"}, 1, "p/a.php:1"),
     ("dockerfile syntax at the top", {"Dockerfile": "# syntax=docker/dockerfile:1\nFROM x\n"}, 0, "comments: ok"),
     ("dockerfile syntax below FROM", {"Dockerfile": "FROM x\n# syntax=docker/dockerfile:1\n"}, 1, "Dockerfile:2"),
+    ("dockerfile syntax after a blank line", {"Dockerfile": "\n# syntax=docker/dockerfile:1\nFROM x\n"}, 1,
+     "Dockerfile:2"),
+    ("dockerfile heredoc body", {"Dockerfile": "FROM x\nRUN <<EOF\n#!/bin/sh\necho\nEOF\n# build it\n"}, 1,
+     "Dockerfile:6"),
+    ("python shebang", {"bin/run": "#!/usr/bin/env python3\nx = 1\n", "app/a.py": "#!/usr/bin/env python3\n"}, 0,
+     "comments: ok"),
+    ("shell here-string", {"bin/a.sh": "cat <<< word\n# install packages\n"}, 1, "bin/a.sh:2"),
+    ("shell ANSI-C quote", {"bin/a.sh": "echo $'it\\'s' # print it\n"}, 1, "bin/a.sh:1"),
+    ("shell arithmetic shift", {"bin/a.sh": "echo $(( x << y ))\n# shift it\n"}, 1, "bin/a.sh:2"),
+    ("shell indented heredoc", {"bin/a.sh": "cat <<-EOF\n\t# body\n\tEOF\n# after it\n"}, 1, "bin/a.sh:4"),
+    ("yaml run block heredoc", {"ci.yml": "steps:\n  - run: |\n      cat <<EOF\n      # body\n      EOF\n"
+                                          "      echo hi # print it\n"}, 1, "ci.yml:6"),
+    ("yaml WHY continuation", {"ci.yml": "# WHY: GitHub drops the token here.\n# It needs a new one.\non: push\n"},
+     0, "comments: ok"),
+    ("html style comment", {"t/a.html": "<style>\n/* spacing */\n</style>\n"}, 1, "t/a.html:2"),
 ]
 
 

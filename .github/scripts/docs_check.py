@@ -199,7 +199,7 @@ def check(repo: Path, base: str | None, config: Config) -> list[Finding]:
     baseline_touched = changed is None or config.baseline_file in changed
     for rel, cap in sorted(baseline.items()):
         size = current.get(rel)
-        if size is not None and size > cap:
+        if size is not None and size > max(cap, config.max_bytes):
             continue
         if size is None:
             problem = "no such .md file in scope - drop the entry"
@@ -207,7 +207,7 @@ def check(repo: Path, base: str | None, config: Config) -> list[Finding]:
             problem = f"{size} B fits the {config.max_bytes} B budget - drop the entry"
         else:
             problem = f"{size} B < {cap} B - lower the entry to {size}"
-        if size is None or size < cap:
+        if size is None or size < cap or size <= config.max_bytes:
             findings.append(Finding(config.baseline_file, f"{config.baseline_file}: stale entry {rel!r}: {problem} "
                                     "(`docs_check.py --prune`)", baseline_touched or rel in (changed or ())))
     for rel, size in current.items():
@@ -305,6 +305,9 @@ def self_test() -> int:
         ("baseline entry lowered", frozen, {"docs/old.md": "y" * 19_000,
                                            DEFAULT_BASELINE: json.dumps({"docs/old.md": 19_000})}, 0, "docs-budget: ok"),
         ("baseline file split under budget", frozen, {"docs/old.md": "y" * 9_000}, 1, "fits the 15000 B budget"),
+        ("entry below the budget, file above it", {"docs/a.md": "y" * 12_000,
+                                                   DEFAULT_BASELINE: json.dumps({"docs/a.md": 10_000})},
+         {"docs/a.md": "y" * 12_001}, 1, "fits the 15000 B budget"),
         ("baseline file deleted", frozen, {"docs/old.md": None}, 1, "no such .md file in scope"),
         ("baseline file and entry gone", frozen, {"docs/old.md": None, DEFAULT_BASELINE: None}, 0, "docs-budget: ok"),
         ("stale entry, other change", {**frozen, "docs/old.md": "y" * 19_000}, {"README.md": "x"}, 0,
