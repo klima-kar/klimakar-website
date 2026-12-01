@@ -1,9 +1,5 @@
-/* Global base. Every colour, radius, shadow and component class comes from szron.css;
-   this file only resets the document so the kk- components render as designed. */
-
 html {
   scroll-behavior: smooth;
-  /* Anchored sections land below the sticky header. */
   scroll-padding-top: 96px;
 }
 
@@ -16,7 +12,7 @@ img {
   max-width: 100%;
 }
 
-/* The hidden attribute must win over kk- display rules (chips, mobile menu, icons). */
+/* WHY: kk- classes set display, which would otherwise override the hidden attribute. */
 [hidden] {
   display: none !important;
 }

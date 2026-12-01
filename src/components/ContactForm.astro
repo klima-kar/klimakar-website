@@ -142,7 +142,7 @@ const { fineprint = true } = Astro.props;
 </script>
 
 <style>
-  /* Honeypot: off-screen, not display:none, so bots still see and fill it. */
+  /* WHY: off-screen rather than display:none, which form bots skip. */
   .cf-hp {
     position: absolute;
     left: -10000px;

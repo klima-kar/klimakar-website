@@ -180,7 +180,6 @@ const ticker = brand.ticker;
 </MicroLayout>
 
 <style>
-  /* ---------- Hero: editorial split over a wide framed winter photo ---------- */
   .mk-hero {
     position: relative;
     padding-top: clamp(40px, 6cqi, 88px);
@@ -195,7 +194,6 @@ const ticker = brand.ticker;
     margin: calc(26px - 0.16em) 0 -0.16em;
     font-size: clamp(40px, 6.6cqi, 96px);
   }
-  /* "Eberspächer" is half again as wide as "Webasto". */
   .mk-hero-title--long {
     font-size: clamp(36px, 5.6cqi, 80px);
   }
@@ -273,7 +271,6 @@ const ticker = brand.ticker;
     flex: none;
   }
 
-  /* ---------- Ticker ---------- */
   .mk-ticker-wrap {
     padding-top: clamp(64px, 7cqi, 88px);
   }
@@ -319,7 +316,6 @@ const ticker = brand.ticker;
     }
   }
 
-  /* ---------- O nas ---------- */
   .mk-about {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
@@ -355,7 +351,6 @@ const ticker = brand.ticker;
     line-height: 1.35;
   }
 
-  /* ---------- Serwis: bento, montaż leads across two rows ---------- */
   .mk-bento .mk-bento-lead {
     grid-row: span 2;
     min-height: 420px;
@@ -380,7 +375,6 @@ const ticker = brand.ticker;
     top: -40px;
   }
 
-  /* ---------- Kontakt ---------- */
   .mk-contact-info {
     display: flex;
     flex-direction: column;
@@ -427,8 +421,6 @@ const ticker = brand.ticker;
     color: var(--text-strong);
   }
 
-  /* O nas is two columns down to 761px; below ~960px three year tiles don't fit side by side
-     ("Autoryzowany Serwis Eberspächer" overflowed), so they stack as rows. */
   @container kk (max-width: 960px) {
     .mk-years {
       grid-template-columns: minmax(0, 1fr);
