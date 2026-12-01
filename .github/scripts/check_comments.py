@@ -307,11 +307,12 @@ def shell_comments(text: str, line_offset: int = 0, shebang: bool = True) -> lis
     comments: list[Comment] = []
     previous_line = None
     heredocs: list[tuple[str, bool]] = []
-    quote = ""
+    context: list[str] = []
     i, n = 0, len(text)
     while i < n:
         ch = text[i]
-        if ch == "\n":
+        top = context[-1] if context else ""
+        if ch == "\n" and top not in ("'", "$'", '"'):
             i += 1
             while heredocs and i < n:
                 end = text.find("\n", i)
@@ -322,25 +323,41 @@ def shell_comments(text: str, line_offset: int = 0, shebang: bool = True) -> lis
                 if row == terminator:
                     heredocs.pop(0)
             continue
-        if quote == "'":
+        if top == "'":
             if ch == "'":
-                quote = ""
+                context.pop()
             i += 1
             continue
         if ch == "\\":
             i += 2
             continue
-        if quote:
-            if ch == quote[-1]:
-                quote = ""
+        if top == "$'":
+            if ch == "'":
+                context.pop()
+            i += 1
+            continue
+        if top == '"':
+            if text.startswith("$(", i) and not text.startswith("$((", i):
+                context.append("(")
+                i += 2
+                continue
+            if ch == '"':
+                context.pop()
+            i += 1
+            continue
+        if top == "(" and ch in "()":
+            if ch == ")":
+                context.pop()
+            else:
+                context.append("(")
             i += 1
             continue
         if ch == "$" and text.startswith("$'", i):
-            quote = "$'"
+            context.append("$'")
             i += 2
             continue
         if ch in "'\"":
-            quote = ch
+            context.append(ch)
             i += 1
             continue
         if text.startswith("<<<", i):
@@ -414,7 +431,7 @@ def yaml_comments(text: str) -> list[Comment]:
         block = YAML_BLOCK.match(row)
         if not block:
             continue
-        indent = len(row) - len(row.lstrip(" -"))
+        indent = len(row) - len(row.lstrip(" -")) if block.group(2) else len(block.group(1))
         start = index
         while index < len(rows) and (not rows[index].strip() or len(rows[index]) - len(rows[index].lstrip()) > indent):
             index += 1
@@ -425,44 +442,45 @@ def yaml_comments(text: str) -> list[Comment]:
     return comments
 
 
-def php_code_comments(code: str, line_offset: int) -> list[Comment]:
+def php_code_comments(text: str, start: int) -> tuple[list[Comment], int]:
+    """Comments of the PHP block at START and the position of its closing `?>` (or the end of the text)."""
     comments: list[Comment] = []
     previous_line = None
-    i, n = 0, len(code)
+    i, n = start, len(text)
     while i < n:
-        ch = code[i]
+        ch = text[i]
+        if text.startswith("?>", i):
+            return comments, i
         if ch in "'\"`":
             j = i + 1
-            while j < n and code[j] != ch:
-                j += 2 if code[j] == "\\" else 1
+            while j < n and text[j] != ch:
+                j += 2 if text[j] == "\\" else 1
             i = j + 1
             continue
-        if ch == "<" and code.startswith("<<<", i):
-            m = PHP_HEREDOC.match(code, i)
+        if ch == "<" and text.startswith("<<<", i):
+            m = PHP_HEREDOC.match(text, i)
             if m:
-                end = re.compile(r"^[ \t]*" + re.escape(m.group(2)) + r"\b", re.M).search(code, m.end())
+                end = re.compile(r"^[ \t]*" + re.escape(m.group(2)) + r"\b", re.M).search(text, m.end())
                 i = end.end() if end else n
                 continue
-        line_comment = code.startswith("//", i) or (ch == "#" and not code.startswith("#[", i))
-        if line_comment:
-            end = code.find("\n", i)
-            end = n if end == -1 else end
-            line = line_of(code, i, line_offset)
-            standalone = is_standalone(code, i)
-            body = code[i + (2 if ch == "/" else 1): end].strip()
+        if text.startswith("//", i) or (ch == "#" and not text.startswith("#[", i)):
+            end = min(x for x in (text.find("\n", i), text.find("?>", i), n) if x != -1)
+            line = line_of(text, i)
+            standalone = is_standalone(text, i)
+            body = text[i + (2 if ch == "/" else 1): end].strip()
             comments.append(Comment(line, body, standalone and previous_line == line - 1, "php"))
             previous_line = line if standalone else None
             i = end
             continue
-        if code.startswith("/*", i):
-            end = code.find("*/", i + 2)
+        if text.startswith("/*", i):
+            end = text.find("*/", i + 2)
             end = n if end == -1 else end + 2
-            comments.append(Comment(line_of(code, i, line_offset), block_body(code[i:end]), False, "php"))
+            comments.append(Comment(line_of(text, i), block_body(text[i:end]), False, "php"))
             previous_line = None
             i = end
             continue
         i += 1
-    return comments
+    return comments, n
 
 
 def php_comments(text: str) -> list[Comment]:
@@ -476,9 +494,8 @@ def php_comments(text: str) -> list[Comment]:
             comments.append(Comment(line_of(text, c.start()), c.group(1).strip(), False, "template"))
         if not m:
             break
-        close = text.find("?>", m.end())
-        code_end = len(text) if close == -1 else close
-        comments += php_code_comments(text[m.end():code_end], text.count("\n", 0, m.end()))
+        code_comments, code_end = php_code_comments(text, m.end())
+        comments += code_comments
         pos = code_end + 2
     return comments
 
@@ -798,6 +815,12 @@ SELF_TEST_CASES = [
                                           "      echo hi # print it\n"}, 1, "ci.yml:6"),
     ("yaml WHY continuation", {"ci.yml": "# WHY: GitHub drops the token here.\n# It needs a new one.\non: push\n"},
      0, "comments: ok"),
+    ("yaml list block scalar", {"ci.yml": "args:\n  - |\n    # not a comment\n"}, 0, "comments: ok"),
+    ("php close tag in a string", {"p/a.php": "<?php\n$c = '?>';\n// set it\n$h = \"<!-- x -->\";\n"}, 1,
+     "p/a.php:3"),
+    ("php comment up to the close tag", {"p/a.php": "<?php echo 1; // one ?>\n<p>a</p>\n"}, 1, "p/a.php:1"),
+    ("shell quotes nested in $( )", {"bin/a.sh": "echo \"$(printf \"a # b\")\"\n"}, 0, "comments: ok"),
+    ("shell comment after nested quotes", {"bin/a.sh": "echo \"$(printf \"a\")\" # print\n"}, 1, "bin/a.sh:1"),
     ("html style comment", {"t/a.html": "<style>\n/* spacing */\n</style>\n"}, 1, "t/a.html:2"),
 ]
 
