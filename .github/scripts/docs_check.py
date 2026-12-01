@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-# Vendored copy of klima-kar/platform-ci@e5d776cc6189273de29b41bc7e8b5c0fb1ec2744 actions/docs-budget/docs_check.py (infra#681).
-# Do not edit here: change platform-ci first, then copy again and update the SHA above. CI runs the base-branch copy.
+# Vendored copy of klima-kar/platform-ci@e5d776cc6189273de29b41bc7e8b5c0fb1ec2744 actions/docs-budget/docs_check.py (infra#681),
+# ahead of it: stale baseline entries - upstream to platform-ci, then update the SHA.
+# Do not edit here otherwise: change platform-ci first, then copy again. CI runs the base-branch copy.
 """Docs budget: Markdown stays small and durable, so agents do not grow documentation on every commit
 (klima-kar/infra#681).
 
 1. Size: every .md file in scope <= max_bytes (default 15 000 B). Files already larger are frozen in
-   .docs-baseline.json ({"path": max_allowed_bytes}): they may shrink, never grow past their entry.
+   .docs-baseline.json ({"path": max_allowed_bytes}): they may shrink, never grow past their entry. A stale entry
+   fails too: its file is gone or fits the budget (drop it), or the file shrank below it (lower it to the size), so
+   the baseline only ratchets down. It counts when the change touches the file or the baseline.
 2. Ephemeral names: a new SPEC.md, task.md, TODO.md, PLAN.md, *_PLAN.md, *_REPORT.md, RECON.md, STATE.md, HISTORY.md
    or deploy/*.md (case-insensitive) is rejected - plans, reports and status belong in GitHub Issues, deployment
    details in klima-kar/infra.
@@ -192,7 +195,22 @@ def check(repo: Path, base: str | None, config: Config) -> list[Finding]:
     if base:
         changed, added = changed_files(repo, base)
     findings = []
-    for rel, size in sizes(repo, config, files).items():
+    current = sizes(repo, config, files)
+    baseline_touched = changed is None or config.baseline_file in changed
+    for rel, cap in sorted(baseline.items()):
+        size = current.get(rel)
+        if size is not None and size > cap:
+            continue
+        if size is None:
+            problem = "no such .md file in scope - drop the entry"
+        elif size <= config.max_bytes:
+            problem = f"{size} B fits the {config.max_bytes} B budget - drop the entry"
+        else:
+            problem = f"{size} B < {cap} B - lower the entry to {size}"
+        if size is None or size < cap:
+            findings.append(Finding(config.baseline_file, f"{config.baseline_file}: stale entry {rel!r}: {problem} "
+                                    "(`docs_check.py --prune`)", baseline_touched or rel in (changed or ())))
+    for rel, size in current.items():
         cap = max(config.max_bytes, baseline.get(rel, 0))
         if size > cap:
             frozen = f" (frozen at {baseline[rel]} B in {config.baseline_file} - it may only shrink)" \
@@ -267,7 +285,7 @@ def self_test() -> int:
     def sh(repo: Path, *args: str) -> None:
         subprocess.run(["git", "-C", str(repo), *args], env=env, check=True, capture_output=True)
 
-    def write(repo: Path, rel: str, text: str) -> None:
+    def write(repo: Path, rel: str, text: str | None) -> None:
         (repo / rel).parent.mkdir(parents=True, exist_ok=True)
         (repo / rel).write_text(text, encoding="utf-8")
 
@@ -277,13 +295,20 @@ def self_test() -> int:
     cases = [
         ("oversized .md added", {"README.md": "# r\n"}, {"docs/a.md": big}, 1, "docs/a.md: 15001 B"),
         (".md at the limit", {"README.md": "# r\n"}, {"docs/a.md": "x" * DEFAULT_MAX_BYTES}, 0, "docs-budget: ok"),
-        ("baseline file shrunk", frozen, {"docs/old.md": "y" * 19_000}, 0, "docs-budget: ok"),
         ("baseline file grown", frozen, {"docs/old.md": "y" * 20_001}, 1, "frozen at 20000 B"),
         ("oversized file not touched", {"docs/b.md": big}, {"README.md": "x"}, 0, "notice: docs/b.md"),
         ("new SPEC.md", {"README.md": "# r\n"}, {"SPEC.md": "# s\n"}, 1, "ephemeral doc name"),
         ("new deploy/unraid.md", {"README.md": "# r\n"}, {"deploy/unraid.md": "# d\n"}, 1, "deploy/unraid.md"),
         ("new lower-case plan", {"README.md": "# r\n"}, {"docs/x_plan.md": "# p\n"}, 1, "*_PLAN.md"),
         ("excluded CHANGELOG.md", {"README.md": "# r\n"}, {"CHANGELOG.md": big}, 0, "docs-budget: ok"),
+        ("baseline file shrunk, entry kept", frozen, {"docs/old.md": "y" * 19_000}, 1, "lower the entry to 19000"),
+        ("baseline entry lowered", frozen, {"docs/old.md": "y" * 19_000,
+                                           DEFAULT_BASELINE: json.dumps({"docs/old.md": 19_000})}, 0, "docs-budget: ok"),
+        ("baseline file split under budget", frozen, {"docs/old.md": "y" * 9_000}, 1, "fits the 15000 B budget"),
+        ("baseline file deleted", frozen, {"docs/old.md": None}, 1, "no such .md file in scope"),
+        ("baseline file and entry gone", frozen, {"docs/old.md": None, DEFAULT_BASELINE: None}, 0, "docs-budget: ok"),
+        ("stale entry, other change", {**frozen, "docs/old.md": "y" * 19_000}, {"README.md": "x"}, 0,
+         "notice: .docs-baseline.json: stale entry"),
     ]
     failures = 0
     with tempfile.TemporaryDirectory() as tmp:
@@ -297,7 +322,10 @@ def self_test() -> int:
             sh(repo, "commit", "-q", "-m", "base")
             sh(repo, "switch", "-q", "-c", "change")
             for rel, text in change.items():
-                write(repo, rel, text)
+                if text is None:
+                    (repo / rel).unlink()
+                else:
+                    write(repo, rel, text)
             sh(repo, "add", "-A")
             sh(repo, "commit", "-q", "-m", "change")
             buf = io.StringIO()

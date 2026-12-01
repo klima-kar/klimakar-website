@@ -29,7 +29,7 @@ Everything about the design lives in `design/szron/`:
 | File | What |
 |---|---|
 | `BRAND.md` | Brand book: content rules, colour, type, spacing, motion, and which components each subpage uses. Read it before changing any page. |
-| `README.md` | The migration handoff and the list of fixes made to `szron.css` in `src/`. |
+| `README.md`, `changes-*.md` | Migration handoff, `szron.css` fixes in `src/`, later owner changes. |
 | `components/<Name>.html` + `.md` | Reference markup and usage rules for each component. |
 | `homepage.dc.html` | The approved homepage design (source of truth for its markup). |
 | `szron.css`, `tokens.json` | The original stylesheet and tokens. `src/styles/szron.css` is a patched copy. |
