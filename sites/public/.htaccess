@@ -35,7 +35,7 @@ RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
-  # WHY: no includeSubDomains/preload until infra#276: they would force https on every subdomain for a year.
+  # WHY: no includeSubDomains/preload until infra#276: they force https on every subdomain, and preload is hard to undo.
   Header always set Strict-Transport-Security "max-age=31536000"
   # WHY: headers from PHP via CGI/FastCGI sit in mod_headers' "always" table, so both unsets are needed.
   Header unset X-Powered-By
