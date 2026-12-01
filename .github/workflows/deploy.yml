@@ -10,7 +10,6 @@ permissions:
   pages: write
   id-token: write
 
-# Allow one concurrent deployment, cancel in-progress runs
 concurrency:
   group: pages
   cancel-in-progress: true
@@ -24,11 +23,9 @@ jobs:
       - name: Build with Astro
         uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6.1.4
         env:
-          # The preview must not be indexed (BaseLayout adds <meta name="robots" content="noindex">).
           PUBLIC_NOINDEX: 'true'
         with:
           node-version: 22
-          # Main site plus the brand sites under /strony/webasto/ and /strony/eberspaecher/.
           build-cmd: npm run build:demo
 
   deploy:

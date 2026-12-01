@@ -107,14 +107,11 @@ const { policyUrl = '/rodo/#cookies' } = Astro.props;
   .kk-consent-actions .kk-btn {
     flex: 1;
   }
-  /* On the white card the frost button would have no visible edge; a light brand fill and line keep
-     "Odrzuć" clearly a button while staying quieter than "Akceptuj". */
   .kk-consent-actions .kk-btn--frost {
     background: var(--brand-tint);
     border-color: var(--brand-field-line);
     box-shadow: none;
   }
-  /* Phones: full width, above the "Zadzwoń do serwisu" bar (12px + 56px + 12px gap). */
   @container kk (max-width: 760px) {
     .kk-consent {
       left: 12px;
@@ -127,7 +124,6 @@ const { policyUrl = '/rodo/#cookies' } = Astro.props;
 </style>
 
 <style is:global>
-  /* "Ustawienia cookies" in the main and brand-site footers: a button that looks like the links around it. */
   .kk-foot-btn {
     padding: 0;
     border: 0;

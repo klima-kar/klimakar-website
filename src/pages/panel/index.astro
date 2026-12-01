@@ -170,7 +170,6 @@ import { Plus, Trash2 } from 'lucide-astro';
 </script>
 
 <style>
-  /* Little content: the dots and glows still fill the window instead of ending under the form. */
   .pn-root {
     min-height: 100vh;
     min-height: 100dvh;
@@ -181,7 +180,7 @@ import { Plus, Trash2 } from 'lucide-astro';
     padding-top: 40px;
     padding-bottom: 80px;
   }
-  /* Honeypot: off-screen, not display:none, so bots still see and fill it. */
+  /* WHY: off-screen rather than display:none, which form bots skip. */
   .pn-hp {
     position: absolute;
     left: -10000px;

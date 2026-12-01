@@ -1,9 +1,6 @@
 name: Production build
 
-# Builds the production sites (dist/, dist-webasto/, dist-eberspaecher/, no PUBLIC_NOINDEX) for every commit on main and
-# keeps them as the artifact `site-build` with a sha256 manifest. infra `deploy` uploads exactly these files to OVH on
-# the owner's command, so no site code runs outside CI. Deploys nothing itself.
-# Public repo: runs on GitHub-hosted runners only, never self-hosted.
+# WHY: public repo - GitHub-hosted runners only; a self-hosted runner would run code from fork PRs.
 on:
   push:
     branches: [main]
@@ -13,7 +10,6 @@ on:
 permissions:
   contents: read
 
-# every commit on main keeps its own build: runs are never cancelled
 concurrency:
   group: production-build-${{ github.sha }}
   cancel-in-progress: false
