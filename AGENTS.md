@@ -9,7 +9,7 @@ Static Astro 7 site in the **Szron** design, plus two one-page brand sites in `s
 - Since 2026-10-15 this site is live at <https://klima-kar.wroclaw.pl/>, so the repo is the source
   of truth for content. The old site's code (and the old brand sites') is in
   `private/archive/produkcja-2026-10-14.tar.gz`. Owner corrections recorded below and in
-  `design/szron/README.md` override it.
+  `design/szron/changes-after-migration-*.md` override it.
 - All copy is Polish, informal "Ty" in marketing text. Never invent copy, numbers or facts.
   Subpages keep their existing text, data and prices exactly; only markup changes.
 - Fixed facts:
@@ -35,10 +35,9 @@ Static Astro 7 site in the **Szron** design, plus two one-page brand sites in `s
 - Build pages from the components in `src/components/`. Subpages are always
   Header › PageHero › content › CTABanner › Footer (see BRAND.md › Subpages).
 - `src/styles/szron.css` is a patched copy of `design/szron/szron.css`. When you change it,
-  add the change to the list in `design/szron/README.md` (frozen at its size in `.docs-baseline.json`:
-  shorten an older entry to make room).
+  add the change to the list in `design/szron/README.md` (<= 15 000 B: shorten an older entry to make room).
 - Post-migration owner decisions that differ from the design files are listed in
-  `design/szron/README.md` › "Changes after the migration". Don't revert them.
+  `design/szron/changes-after-migration-1.md` and `-2.md` (add new ones to `-2`). Don't revert them.
 - Icons: `lucide-astro`, 24px, stroke 1.8. Interactive bits are small vanilla `<script>`s.
 - Gradient text (`kk-grad`) clips to its box; the class pads for descenders. Keep that.
 
@@ -59,10 +58,10 @@ Static Astro 7 site in the **Szron** design, plus two one-page brand sites in `s
 
 - Comments (`.github/scripts/check_comments.py`, enforced in CI): only tool directives, licence headers,
   `TODO(#N)`, `WHY: <non-obvious external reason>` (`// WHY:`, `/* WHY: */`, `<!-- WHY: -->`) and JSDoc
-  on exports. Everything else goes into names, types and tests. `.comment-baseline.json` stays `{}`.
-- Docs (`.github/scripts/docs_check.py`, enforced): every `.md` <= 15 000 B; larger ones are frozen in
-  `.docs-baseline.json` and may only shrink. Plans, reports and work status go to GitHub Issues, never to
-  `SPEC.md`, `TODO.md`, `*_REPORT.md` and the like; ordinary commits don't add prose to existing `.md`.
+  on exports, in CSS, PHP, YAML and shell too. Everything else goes into names, types and tests. No baseline.
+- Docs (`.github/scripts/docs_check.py`, enforced): every `.md` <= 15 000 B, no baseline: split or trim.
+  Plans, reports and work status go to GitHub Issues, never to `SPEC.md`, `TODO.md`, `*_REPORT.md` and the
+  like; ordinary commits don't add prose to existing `.md`.
 - `.github/scripts/*.py` are vendored from `klima-kar/platform-ci` (SHA in each header): never edit them
   here; CI runs the base-branch copy.
 

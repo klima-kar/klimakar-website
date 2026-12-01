@@ -1,19 +1,13 @@
 <?php
-// api.php — backend of the owner's panel (/panel/): the notice and the extra days off (owner, 2026-10-17).
-// Writes www/status.json, which all three sites read in the browser (src/scripts/site-status.ts).
-// The password hash is in klimakar-panel.php in the FTP root, next to www/ (outside the web root, never
-// in the repo): `npm run panel:haslo` makes it. Needs PHP 7.3+ (the hosting runs 8.4).
-//
-// GET  → {zalogowany, csrf?, dane?}
-// POST {akcja: "zaloguj", haslo, website (honeypot, must stay empty)} | {akcja: "zapisz", csrf, komunikat, dniWolne: [{od, do?}]} | {akcja: "wyloguj", csrf}
+// WHY: needs PHP 7.3+ (session_set_cookie_params with an options array).
 
 const CONFIG_FILE = __DIR__ . '/../../klimakar-panel.php';
 const LIMIT_FILE = __DIR__ . '/../../klimakar-panel-proby.json';
 const STATUS_FILE = __DIR__ . '/../status.json';
 const MAX_TEXT = 300;
 const MAX_DAYS = 60;
-const MAX_TRIES = 5;          // failed logins per IP …
-const TRY_WINDOW = 15 * 60;   // … within 15 minutes
+const MAX_TRIES = 5;
+const TRY_WINDOW = 15 * 60;
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -34,11 +28,11 @@ $config = require CONFIG_FILE;
 
 session_name('kkpanel');
 session_set_cookie_params(['lifetime' => 0, 'path' => '/panel/', 'secure' => true, 'httponly' => true, 'samesite' => 'Strict']);
-// A visitor without the session cookie only learns "not logged in"; no session file is made for them.
+// WHY: anonymous GETs answer before session_start(), so they never create a session file.
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && !isset($_COOKIE['kkpanel'])) reply(['zalogowany' => false]);
 session_start();
 
-/** The stored hash is "pbkdf2_sha256$<iterations>$<salt, base64>$<hash, base64>" (scripts/panel-haslo.mjs). */
+// WHY: scripts/panel-haslo.mjs writes "pbkdf2_sha256$<iterations>$<salt, base64>$<hash, base64>".
 function password_ok($password, $stored) {
     $parts = explode('$', (string) $stored);
     if (count($parts) !== 4 || $parts[0] !== 'pbkdf2_sha256') return false;
@@ -60,16 +54,12 @@ function state() {
     return ['zalogowany' => true, 'csrf' => $_SESSION['csrf'], 'dane' => status_data()];
 }
 
-/** "YYYY-MM-DD" of a real date, or null. */
 function valid_date($value) {
     if (!is_string($value) || !preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $value, $m)) return null;
     return checkdate((int) $m[2], (int) $m[3], (int) $m[1]) ? $value : null;
 }
 
-/**
- * Failed logins per IP (hashed) within the window. The file stays locked from reading to writing, so
- * parallel attempts can't slip past the limit. $update gets the counts and returns them changed.
- */
+// WHY: the file stays locked from reading to writing, so parallel attempts cannot slip past the limit.
 function with_tries($update) {
     $file = @fopen(LIMIT_FILE, 'c+');
     if (!$file || !flock($file, LOCK_EX)) return $update([]);
@@ -92,7 +82,7 @@ $method = $_SERVER['REQUEST_METHOD'];
 if ($method === 'GET') reply(state());
 if ($method !== 'POST') reply(['error' => 'Metoda niedozwolona'], 405);
 
-// JSON only: a cross-site form can't send it without a CORS preflight, which this file never allows.
+// WHY: JSON only - a cross-site form cannot send it without a CORS preflight, which this file never allows.
 $type = isset($_SERVER['CONTENT_TYPE']) ? $_SERVER['CONTENT_TYPE'] : '';
 if (stripos($type, 'application/json') !== 0) reply(['error' => 'Nieprawidłowe dane'], 415);
 $input = json_decode((string) file_get_contents('php://input'), true);
@@ -101,7 +91,6 @@ $action = isset($input['akcja']) ? $input['akcja'] : '';
 
 if ($action === 'zaloguj') {
     $ip = hash('sha256', isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '');
-    // A filled honeypot counts as a wrong password; the bot gets the same answer.
     $bot = !empty($input['website']);
     $haslo = isset($input['haslo']) ? $input['haslo'] : '';
     $result = with_tries(function ($tries) use ($ip, $bot, $haslo, $config) {
@@ -136,7 +125,6 @@ if ($action === 'wyloguj') {
 }
 
 if ($action === 'zapisz') {
-    // Plain text on one line: no tags, whitespace collapsed.
     $text = preg_replace('/\s+/u', ' ', strip_tags((string) (isset($input['komunikat']) ? $input['komunikat'] : '')));
     if ($text === null) reply(['error' => 'Komunikat zawiera nieprawidłowe znaki.'], 400);
     $text = trim($text);
@@ -149,7 +137,7 @@ if ($action === 'zapisz') {
         $to = isset($row['do']) && $row['do'] !== '' ? valid_date($row['do']) : $from;
         if (!$from || !$to) reply(['error' => 'Nieprawidłowa data. Wybierz ją z kalendarza.'], 400);
         if ($to < $from) reply(['error' => "Okres $from – $to kończy się przed początkiem."], 400);
-        if ($to < $today) continue;   // past days drop off by themselves
+        if ($to < $today) continue;
         $days[] = $to === $from ? ['od' => $from] : ['od' => $from, 'do' => $to];
     }
     usort($days, function ($a, $b) { return strcmp($a['od'], $b['od']); });
