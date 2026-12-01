@@ -1,14 +1,8 @@
-# Klima-Kar — production (OVH, Apache). Ignored on the GitHub Pages preview.
-# Test the redirects after changes (README › Deployment).
-
-# Clean URLs — serve /cennik/ as /cennik/index.html. index.php is deliberately not listed:
-# the old site's index.php must not answer / (delete it from the server anyway).
+# WHY: no index.php here: the old site's index.php may still be on the server (deploy never deletes) and must not answer /.
 DirectoryIndex index.html
 
 RewriteEngine On
 
-# Old site: /?strona=<page> and /index.php?strona=<page> → new pages, 1:1.
-# Straight to the final https URL (one hop). The trailing "?" drops the old query string.
 RewriteCond %{QUERY_STRING} (?:^|&)strona=o-firmie(?:&|$) [NC]
 RewriteRule ^(?:index\.php)?$ https://klima-kar.wroclaw.pl/o-firmie/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)strona=gwarancja(?:&|$) [NC]
@@ -35,36 +29,31 @@ RewriteCond %{QUERY_STRING} (?:^|&)strona=kontakt(?:&|$) [NC]
 RewriteRule ^(?:index\.php)?$ https://klima-kar.wroclaw.pl/kontakt/? [R=301,L]
 RewriteCond %{QUERY_STRING} (?:^|&)strona=rodo(?:&|$) [NC]
 RewriteRule ^(?:index\.php)?$ https://klima-kar.wroclaw.pl/rodo/? [R=301,L]
-# The 2020 pre-season promotion has no new page; its prices live on /cennik/.
 RewriteCond %{QUERY_STRING} (?:^|&)strona=promocja(?:&|$) [NC]
 RewriteRule ^(?:index\.php)?$ https://klima-kar.wroclaw.pl/cennik/? [R=301,L]
-# Any other ?strona= value, and a bare /index.php → home page.
 RewriteCond %{QUERY_STRING} (?:^|&)strona= [NC]
 RewriteRule ^(?:index\.php)?$ https://klima-kar.wroclaw.pl/? [R=301,L]
 RewriteRule ^index\.php$ https://klima-kar.wroclaw.pl/ [R=301,L]
 
-# /galeria/ is switched off until it has more photos (owner, 2026-11-18; source kept as
-# src/pages/_galeria.astro). Temporary redirect, since the old page may still be on the server.
+# WHY: the old /galeria/ page may still be on the server (deploy never deletes); 302, as browsers cache a 301 for good
+# and the gallery comes back once it has more photos.
 RewriteRule ^galeria(?:/.*)?$ https://klima-kar.wroclaw.pl/ [R=302,L]
 
-# Old sitemap → new sitemap
 RewriteRule ^sitemap\.xml$ https://klima-kar.wroclaw.pl/sitemap-index.xml [R=301,L]
 
-# Missing trailing slash (/cennik) → /cennik/ in one hop. Left to mod_dir, it can come back as http://.
+# WHY: left to mod_dir, the trailing-slash redirect can come back as http://.
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^(.+[^/])$ https://klima-kar.wroclaw.pl/$1/ [R=301,L]
 
-# https and no www (same as the old server did). OVH's documented https test is the port.
+# WHY: on OVH the documented https test is SERVER_PORT.
 RewriteCond %{SERVER_PORT} 80 [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://klima-kar.wroclaw.pl%{REQUEST_URI} [R=301,L]
 
-# GZIP Compression
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
 </IfModule>
 
-# Browser Caching
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType text/html "access plus 1 hour"
@@ -76,20 +65,18 @@ RewriteRule ^ https://klima-kar.wroclaw.pl%{REQUEST_URI} [R=301,L]
   ExpiresByType image/png "access plus 1 month"
 </IfModule>
 
-# Security Headers
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
-  # HSTS without includeSubDomains/preload for now (infra#276). Browsers ignore it over plain http.
+  # WHY: no includeSubDomains/preload until infra#276: they would force https on every subdomain for a year.
   Header always set Strict-Transport-Security "max-age=31536000"
-  # Don't advertise the PHP version (contact.php, panel/api.php).
+  # WHY: headers from PHP via CGI/FastCGI sit in mod_headers' "always" table, so both unsets are needed.
   Header unset X-Powered-By
   Header always unset X-Powered-By
 </IfModule>
 
-# The owner's notice and days off (written by /panel/api.php, never uploaded from dist/): read by
-# all three sites, the brand sites cross-origin, and always revalidated.
+# WHY: the brand sites on other domains read status.json cross-origin; no-cache so a panel edit shows at once.
 <Files "status.json">
   <IfModule mod_headers.c>
     Header set Access-Control-Allow-Origin "*"
