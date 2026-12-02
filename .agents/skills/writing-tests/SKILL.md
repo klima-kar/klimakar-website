@@ -17,10 +17,10 @@ a side effect of a change: new tooling is the owner's decision). The tests are:
 - `npm run build:all` - every page of the main site and both brand sites must build;
 - `npm run check:links` (`scripts/check-links.mjs`) - internal links and `#anchors` in the built `dist*` dirs;
 - `npm run check:ads` (`scripts/check-ads.mjs`) - ad texts against the site, needs `private/ads/`, not in CI;
-- the CI guards for agent files, comments and the docs budget (vendored in `.github/scripts/`, never edited here).
+- the CI guards for agent files, comments and the docs budget (`klima-kar/platform-ci/actions/guards`, a step in `platform.yml`).
 
 A new check goes next to these: a `scripts/check-*.mjs` (plain Node, no new dependency unless the owner
-agrees) wired as an `npm run check:*` script, and into `pr-checks.yml` only with the owner's yes, since
+agrees) wired as an `npm run check:*` script, and into `platform.yml` only with the owner's yes, since
 the PR must then say it touches the gate. Whether a test runner (for example for a pure function in
 `src/data/`) is worth adding is a question for the owner, not a decision for the change in hand.
 
@@ -53,7 +53,7 @@ Default owners for the contracts of this project:
 | Ad texts, prices, address and hours agree with the site | `scripts/check-ads.mjs` (workstation, with `private/`) |
 | Rendered markup of a page (headings, links, a brand's own photos only) | a check script that reads the built HTML in `dist*`, never page source |
 | Contact form and panel handlers (PHP) | no automated test in this repo; the PR states what the owner has to try on the hosting |
-| Agent files, comments, docs budget | the vendored guards in `.github/scripts/` (not edited here) |
+| Agent files, comments, docs budget | `klima-kar/platform-ci/actions/guards` (not copied here) |
 
 ## Junk patterns
 

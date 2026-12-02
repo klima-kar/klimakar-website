@@ -44,7 +44,7 @@ Static Astro 7 site in the **Szron** design, plus two one-page brand sites in `s
 ## Checks before committing
 
 - `npm run build` passes (17 pages, incl. /panel/; /galeria/ is switched off); after changes to `sites/`, `src/data/` or shared components,
-  `npm run build:all` too. The PR checks (`.github/workflows/pr-checks.yml`) run `npm run check:types` (astro check),
+  `npm run build:all` too. The PR checks (`.github/workflows/platform.yml`) run `npm run check:types` (astro check),
   `npm run build:all` and `npm run check:links`; run them locally (in the container) before opening a PR.
 - Skill `verify` (`.agents/skills/verify/`) maps each kind of change to its check and the page flows to look at; before adding or editing a check or test, load skill `writing-tests`.
 - Look at changed pages at 1440px and 390px (and ~1024/1366 for anything in grids or bars).
@@ -56,14 +56,19 @@ Static Astro 7 site in the **Szron** design, plus two one-page brand sites in `s
   run `npm run check:ads`, update the affected ad texts and add the Ads change to
   `private/ads/CHANGES.md` › Pending. Never change anything in Google Ads itself without the user's yes.
 
-- Comments (`.github/scripts/check_comments.py`, enforced in CI): only tool directives, licence headers,
-  `TODO(#N)`, `WHY: <non-obvious external reason>` (`// WHY:`, `/* WHY: */`, `<!-- WHY: -->`) and JSDoc
-  on exports, in CSS, PHP, YAML and shell too. Everything else goes into names, types and tests. No baseline.
-- Docs (`.github/scripts/docs_check.py`, enforced): every `.md` <= 15 000 B, no baseline: split or trim.
-  Plans, reports and work status go to GitHub Issues, never to `SPEC.md`, `TODO.md`, `*_REPORT.md` and the
-  like; ordinary commits don't add prose to existing `.md`.
-- `.github/scripts/*.py` are vendored from `klima-kar/platform-ci` (SHA in each header): never edit them
-  here; CI runs the base-branch copy.
+- Guards (step `klima-kar/platform-ci/actions/guards@main` in `platform.yml`, enforced on every PR):
+  - Comments: only tool directives, licence headers, `TODO(#N)`, `WHY: <non-obvious external reason>`
+    (`// WHY:`, `/* WHY: */`, `<!-- WHY: -->`) and JSDoc on exports, in CSS, PHP, YAML and shell too.
+    Everything else goes into names, types and tests. No baseline.
+  - Docs: every `.md` <= 15 000 B, no baseline: split or trim. Plans, reports and work status go to
+    GitHub Issues, never to `SPEC.md`, `TODO.md`, `*_REPORT.md` and the like; ordinary commits don't add
+    prose to existing `.md`.
+  - `AGENTS.md` <= 10 000 B; a PR touching gate files (workflows, check config) gets a notice.
+  - Run them locally before the PR (the scripts live in `platform-ci`, never copied here):
+    ```
+    git clone -q https://github.com/klima-kar/platform-ci ~/.cache/platform-ci 2>/dev/null || git -C ~/.cache/platform-ci pull -q --ff-only
+    ~/.cache/platform-ci/actions/guards/guards . --base origin/main
+    ```
 
 ## Brand sites
 
