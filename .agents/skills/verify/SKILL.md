@@ -20,11 +20,15 @@ checked ("brak (powód)" is allowed when nothing can be run); the PR template ha
 | `npm run check:ads` | ad texts still match the site; needs `private/ads/` (README › Private files), not run in CI |
 | `npm run dev` / `dev:webasto` / `dev:eberspaecher` | dev servers on ports 4321 / 4322 / 4323 for looking at a page |
 
-CI (`.github/workflows/pr-checks.yml`) runs `check:types`, `build:all`, `check:links` and the guards for
-agent files, comments and the docs budget (`.github/scripts/*.py`, vendored: never edit them here).
-Before the PR run the first three locally; for a change in `.agents/`, `AGENTS.md` or `.md` files run the
-guard scripts the way the workflow does (`python3 .github/scripts/agents_check.py . --base origin/main`,
-same for `docs_check.py` and `check_comments.py` with `--mode enforce`).
+CI (`.github/workflows/platform.yml`) runs `check:types`, `build:all`, `check:links` and, as the last step,
+the guards for agent files, comments and the docs budget (`klima-kar/platform-ci/actions/guards@main`).
+Before the PR run the first three locally; for a change in `.agents/`, `AGENTS.md`, `.md` files or any
+commented code run the guards the way CI does:
+
+```
+git clone -q https://github.com/klima-kar/platform-ci ~/.cache/platform-ci 2>/dev/null || git -C ~/.cache/platform-ci pull -q --ff-only
+~/.cache/platform-ci/actions/guards/guards . --base origin/main
+```
 
 Which check for which change:
 
@@ -50,7 +54,7 @@ least through the built HTML.
 
 ## When a check fails
 
-- Fix the cause; never skip a check, rerun until green, or edit the vendored guard scripts.
+- Fix the cause; never skip a check, rerun until green, or work around the guards.
 - A broken link or anchor reported by `check:links` is a real defect in the page or in the target.
 - Three rounds of fixes and the same check still fails: stop and ask the owner.
 - Publishing to the hosting is not part of this repo's checks: it happens only when the owner asks.
