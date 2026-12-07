@@ -8,7 +8,7 @@ Static Astro 7 site in the **Szron** design, plus two one-page brand sites in `s
 
 - Since 2026-10-15 this site is live at <https://klima-kar.wroclaw.pl/>, so the repo is the source
   of truth for content; the old sites' code is in `private/archive/produkcja-2026-10-14.tar.gz`.
-  The rules below override it and the pre-launch design files (`design/szron/*.html`).
+  The rules below override it.
 - All copy is Polish, informal "Ty" in marketing text. Never invent copy, numbers or facts.
   Subpages keep their existing text, data and prices exactly; only markup changes.
 - Fixed facts:
@@ -53,10 +53,10 @@ Static Astro 7 site in the **Szron** design, plus two one-page brand sites in `s
   brand blue, not green); `#1C5EA6` leads.
 - Build pages from the components in `src/components/`. Subpages are always
   Header › PageHero › content › CTABanner › Footer (see BRAND.md › Subpages).
-- `src/styles/szron.css` is a patched copy of `design/szron/szron.css`
-  (`diff design/szron/szron.css src/styles/szron.css`); explain a change in the commit and PR.
+- `src/styles/szron.css` is the only Szron stylesheet (the original design copy is in git history);
+  explain a change in the commit and PR.
 - Durable owner decisions belong in this file; open tasks go to GitHub Issues, history to git.
-  The code in `src/` and `sites/` wins over the design files.
+  The code in `src/` and `sites/` wins over `design/szron/BRAND.md`.
 - Linked ServiceCards/PartnerCards end in "Dowiedz się więcej →". No horizontal scroll on mobile.
   Phone numbers always stay visible. On pages with the ContactSection, "Umów wizytę"/"Kontakt"
   buttons scroll to `#kontakt`. The cookie banner's "Odrzuć" and "Akceptuj" stay equal in size.
