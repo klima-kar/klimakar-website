@@ -16,7 +16,14 @@ const { cards, columns = 3 } = Astro.props;
       <span class="kk-price-big" style="position:relative">{c.price}</span>
       {c.extra && <span class="kk-price-extra">{c.extra}</span>}
       <span class="kk-price-svc">{c.service}</span>
-      {c.note && <a class="kk-price-note kk-link" href={c.note.href}>{c.note.text}</a>}
+      {c.note && <a class="kk-link kk-price-card-note" href={c.note.href}>{c.note.text}</a>}
     </div>
   ))}
 </div>
+
+<style>
+  .kk-price-card-note {
+    position: relative;
+    font-size: 13px;
+  }
+</style>
