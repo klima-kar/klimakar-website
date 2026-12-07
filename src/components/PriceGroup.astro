@@ -3,7 +3,7 @@ interface Props {
   title: string;
   note?: string;
   link?: { label: string; href: string };
-  rows: { service: string; price: string; extra?: string }[];
+  rows: { service: string; detail?: string; more?: { label: string; text: string }; price: string; extra?: string }[];
   id?: string;
 }
 
@@ -13,6 +13,45 @@ const { title, note, link, rows, id } = Astro.props;
 <div class="kk-frost kk-price-group" id={id}>
   <div class="kk-price-head"><h3 class="kk-price-title" style="margin:0">{title}</h3>{note && <span class="kk-price-note">{note}</span>}{link && <a href={link.href} class="kk-link" style="font-size:14px">{link.label}</a>}</div>
   {rows.map((r) => (
-    <div class="kk-price-row"><span class="kk-price-item">{r.service}</span><span class="kk-price-dots" aria-hidden="true"></span><span class="kk-price-value">{r.price}{r.extra && <small>{r.extra}</small>}</span></div>
+    <div class="kk-price-row"><div class="kk-price-item">{r.service}{r.detail && <small class="kk-price-detail">{r.detail}</small>}{r.more && (
+      <details class="kk-price-more">
+        <summary class="kk-link">{r.more.label}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary>
+        <p class="kk-price-detail">{r.more.text}</p>
+      </details>
+    )}</div><span class="kk-price-dots" aria-hidden="true"></span><span class="kk-price-value">{r.price}{r.extra && <small>{r.extra}</small>}</span></div>
   ))}
 </div>
+
+<style>
+  .kk-price-detail {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+  .kk-price-more {
+    margin-top: 6px;
+  }
+  .kk-price-more summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 24px;
+    font-size: 13px;
+  }
+  .kk-price-more summary::-webkit-details-marker {
+    display: none;
+  }
+  .kk-price-more svg {
+    transition: transform 0.3s;
+  }
+  .kk-price-more[open] svg {
+    transform: rotate(45deg);
+  }
+  .kk-price-more .kk-price-detail {
+    margin: 6px 0 0;
+  }
+</style>

@@ -26,16 +26,13 @@ const scopeIfNeeded = [
 ];
 const check = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>';
 
+const securedAccessNote = { text: '+ 100 zł, jeśli wymagana jest autoryzacja dostępu serwisowego (SFD / SGW) →', href: '#diagnostyka' };
+
 const refrigerants = [
   { code: 'R134a', cars: 'Auta od 1993 r. do 2014 r. i niektóre po 2014 r.', price: '250 zł', extra: '+ 40 zł/100g powyżej 50g', service: 'Serwis układu, uzupełnienie czynnika R134a, oleju, UV' },
-  { code: 'R1234yf', cars: 'Niektóre auta od 2014 r. i większość od 2017 r.', price: '300 zł', extra: '+ 10 zł/10g powyżej 50g', service: 'Serwis układu, uzupełnienie czynnika R1234yf, oleju, UV' },
+  { code: 'R1234yf', cars: 'Niektóre auta od 2014 r. i większość od 2017 r.', price: '300 zł', extra: '+ 10 zł/10g powyżej 50g', service: 'Serwis układu, uzupełnienie czynnika R1234yf, oleju, UV', note: securedAccessNote },
   { code: 'R12', cars: 'Auta sprzed 1993 r.', price: '300 zł', extra: '+ 40 zł/100g powyżej 50g', service: 'Serwis układu, uzupełnienie czynnika zamiennik za R12, oleju, UV' },
-  { code: 'R744', cars: 'Wybrane modele pojazdów', price: '900 zł', service: 'Serwis układu, napełnienie czynnika R744, oleju' },
-];
-
-const securedAccessScope = [
-  'certyfikowane połączenie online z serwerem producenta',
-  'wykonanie wymaganych procedur diagnostycznych, m.in. komputerowe wysterowanie zaworów układu klimatyzacji, pompy ciepła i chłodzenia baterii przed napełnieniem czynnika oraz kasowanie błędów po serwisie',
+  { code: 'R744', cars: 'Wybrane modele pojazdów', price: '900 zł', service: 'Serwis układu, napełnienie czynnika R744, oleju', note: securedAccessNote },
 ];
 
 const groups = [
@@ -52,8 +49,17 @@ const groups = [
     id: 'diagnostyka',
     title: 'Diagnostyka usterek',
     rows: [
-      { service: 'Diagnostyka komputerowa / Diagnostyka szczelności klimatyzacji', price: '250 zł' },
+      { service: 'Diagnostyka komputerowa / Diagnostyka szczelności klimatyzacji', detail: 'Diagnostyka komputerowa: + 100 zł, jeśli wymagana jest autoryzacja dostępu serwisowego (SFD / SGW).', price: '250 zł' },
       { service: 'Diagnostyka kompresora na hamowni', price: '250 zł' },
+      {
+        service: 'Autoryzacja dostępu serwisowego do sterowników pojazdu (SFD / SGW)',
+        detail: 'Dotyczy pojazdów wyprodukowanych po 2020 r. (m.in. grupa VAG, FCA/Stellantis, Mercedes, Renault), w których producent zabezpieczył dostęp do elektroniki pojazdu.',
+        more: {
+          label: 'Co obejmuje opłata?',
+          text: 'Certyfikowane połączenie online z serwerem producenta oraz wykonanie wymaganych procedur diagnostycznych (m.in. komputerowe wysterowanie zaworów układu klimatyzacji, pompy ciepła i chłodzenia baterii przed napełnieniem czynnika oraz kasowanie błędów po serwisie).',
+        },
+        price: '100 zł',
+      },
     ],
   },
   {
@@ -63,7 +69,7 @@ const groups = [
     rows: [
       { service: 'Naprawa przewodu aluminiowego', price: 'od 250 zł' },
       { service: 'Naprawa przewodu aluminiowo-gumowego', price: 'od 300 zł' },
-      { service: 'Regeneracja kompresora (uszczelnienie + regeneracja kpl. sprzęgła)', price: 'od 1000 zł' },
+      { service: 'Regeneracja kompresora (uszczelnienie + regeneracja kpl. sprzęgła)', detail: 'Tylko z montażem w naszym serwisie. Nie przyjmujemy samych kompresorów do regeneracji.', price: 'od 1000 zł' },
       { service: 'Płukanie układu klimatyzacji z opiłków i brudnego oleju po zatarciu kompresora', price: 'od 1500 zł' },
     ],
   },
@@ -74,18 +80,19 @@ const groups = [
       { service: 'Standardowa roboczogodzina', price: '250 zł' },
     ],
   },
-  {
-    id: 'ogrzewanie-postojowe',
-    title: 'Ogrzewanie postojowe',
-    note: 'Montaż wyceniamy indywidualnie po podaniu danych pojazdu — orientacyjnie od 6.500 zł w przypadku ogrzewań powietrznych do busów, do kilkunastu tysięcy zł w przypadku skomplikowanych instalacji w autach osobowych.',
-    rows: [
-      { service: 'Diagnostyka ogrzewania postojowego Webasto lub Eberspächer', price: '250 zł' },
-    ],
-  },
 ];
+const heatingGroup = {
+  title: 'Montaż i diagnostyka',
+  note: 'Montaż wyceniamy indywidualnie po podaniu danych pojazdu — orientacyjnie od 6.500 zł w przypadku ogrzewań powietrznych do busów, do kilkunastu tysięcy zł w przypadku skomplikowanych instalacji w autach osobowych.',
+  rows: [
+    { service: 'Diagnostyka ogrzewania postojowego Webasto lub Eberspächer', price: '250 zł' },
+  ],
+};
+
+const groupsById = (ids: string[]) => ids.map((id) => groups.find((g) => g.id === id)!);
 const columns = [
-  groups.filter((g) => ['dezynfekcja', 'diagnostyka', 'robocizna'].includes(g.id)),
-  groups.filter((g) => ['naprawy', 'ogrzewanie-postojowe'].includes(g.id)),
+  groupsById(['dezynfekcja', 'naprawy']),
+  groupsById(['robocizna', 'diagnostyka']),
 ];
 
 const storageFee = [
@@ -120,21 +127,17 @@ const storageFee = [
         </div>
       </div>
     </div>
-    <div class="kk-frost kk-price-group kk-scope" id="autoryzacja-sfd-sgw">
-      <div class="kk-access-head">
-        <div>
-          <span class="kk-chip">SFD / SGW</span>
-          <h3 class="kk-price-title kk-access-title">Autoryzacja dostępu serwisowego do sterowników pojazdu</h3>
-          <p class="kk-access-lead">Dotyczy pojazdów wyprodukowanych po 2020 r. (m.in. grupa VAG, FCA/Stellantis, Mercedes, Renault), w których producent zabezpieczył dostęp do elektroniki pojazdu.</p>
-        </div>
-        <div class="kk-price-big kk-access-price">100 zł</div>
-      </div>
-      <p class="kk-scope-sub">Opłata obejmuje:</p>
-      <ul>{securedAccessScope.map((item) => <li><span class="kk-check" set:html={check} /><span>{item}</span></li>)}</ul>
-    </div>
     <div class="kk-price-groups">
       {columns.map((col) => <div class="kk-price-col">{col.map((g) => <PriceGroup {...g} />)}</div>)}
     </div>
+  </section>
+
+  <section class="kk-wrap kk-section" id="ogrzewanie-postojowe">
+    <SectionHeader eyebrow="Webasto i Eberspächer" title="Ogrzewanie postojowe" />
+    <PriceGroup {...heatingGroup} />
+  </section>
+
+  <div class="kk-wrap kk-price-general">
     <div class="kk-price-group kk-fee" id="nieodebrany-pojazd">
       <div>
         <h3 class="kk-price-title" style="margin:0 0 8px">Nieodebranie pojazdu</h3>
@@ -147,7 +150,7 @@ const storageFee = [
       </div>
     </div>
     <p class="kk-fineprint" style="margin-top:24px;text-align:center">Wszystkie ceny są cenami brutto. Ceny aktualne na dzień <Today />.</p>
-  </section>
+  </div>
 
   <CTABanner title="Masz pytania o cennik?" subtitle="Zadzwoń: 71 337 14 50 lub 605 594 506" />
 </BaseLayout>
@@ -164,6 +167,9 @@ const storageFee = [
   .kk-price-groups {
     align-items: start;
   }
+  .kk-price-general {
+    padding-top: 40px;
+  }
   .kk-price-col {
     display: flex;
     flex-direction: column;
@@ -178,28 +184,6 @@ const storageFee = [
     align-items: center;
     border: 1px solid var(--brand-line);
     background: var(--brand-tint);
-  }
-  .kk-access-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 12px 40px;
-    align-items: end;
-    padding-bottom: 18px;
-    margin-bottom: 4px;
-    border-bottom: 1px solid var(--brand-line);
-  }
-  .kk-access-title {
-    margin: 12px 0 8px;
-  }
-  .kk-access-lead {
-    margin: 0;
-    max-width: 68ch;
-    color: var(--text-muted);
-    font-size: 15px;
-  }
-  .kk-access-price {
-    font-size: clamp(40px, 4.4cqi, 60px);
-    white-space: nowrap;
   }
   .kk-scope-cols {
     display: grid;
@@ -234,7 +218,6 @@ const storageFee = [
   }
   @container kk (max-width: 760px) {
     .kk-scope-cols,
-    .kk-access-head,
     .kk-fee {
       grid-template-columns: minmax(0, 1fr);
     }
