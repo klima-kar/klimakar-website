@@ -33,6 +33,11 @@ const refrigerants = [
   { code: 'R744', cars: 'Wybrane modele pojazdów', price: '900 zł', service: 'Serwis układu, napełnienie czynnika R744, oleju' },
 ];
 
+const securedAccessScope = [
+  'certyfikowane połączenie online z serwerem producenta',
+  'wykonanie wymaganych procedur diagnostycznych, m.in. komputerowe wysterowanie zaworów układu klimatyzacji, pompy ciepła i chłodzenia baterii przed napełnieniem czynnika oraz kasowanie błędów po serwisie',
+];
+
 const groups = [
   {
     id: 'dezynfekcja',
@@ -84,8 +89,8 @@ const columns = [
 ];
 
 const storageFee = [
-  { service: 'Samochody osobowe', price: '30 zł netto', extra: 'za dzień roboczy' },
-  { service: 'Pojazdy dostawcze i większe', price: '60 zł netto', extra: 'za dzień roboczy' },
+  { service: 'Samochody osobowe', price: '40 zł', extra: 'za dzień roboczy' },
+  { service: 'Pojazdy dostawcze i większe', price: '80 zł', extra: 'za dzień roboczy' },
 ];
 ---
 
@@ -115,6 +120,18 @@ const storageFee = [
         </div>
       </div>
     </div>
+    <div class="kk-frost kk-price-group kk-scope" id="autoryzacja-sfd-sgw">
+      <div class="kk-access-head">
+        <div>
+          <span class="kk-chip">SFD / SGW</span>
+          <h3 class="kk-price-title kk-access-title">Autoryzacja dostępu serwisowego do sterowników pojazdu</h3>
+          <p class="kk-access-lead">Dotyczy pojazdów wyprodukowanych po 2020 r. (m.in. grupa VAG, FCA/Stellantis, Mercedes, Renault), w których producent zabezpieczył dostęp do elektroniki pojazdu.</p>
+        </div>
+        <div class="kk-price-big kk-access-price">100 zł</div>
+      </div>
+      <p class="kk-scope-sub">Opłata obejmuje:</p>
+      <ul>{securedAccessScope.map((item) => <li><span class="kk-check" set:html={check} /><span>{item}</span></li>)}</ul>
+    </div>
     <div class="kk-price-groups">
       {columns.map((col) => <div class="kk-price-col">{col.map((g) => <PriceGroup {...g} />)}</div>)}
     </div>
@@ -129,7 +146,7 @@ const storageFee = [
         ))}
       </div>
     </div>
-    <p class="kk-fineprint" style="margin-top:24px;text-align:center">Ceny usług są cenami brutto, z wyjątkiem opłaty za nieodebranie pojazdu (netto). Ceny aktualne na dzień <Today />.</p>
+    <p class="kk-fineprint" style="margin-top:24px;text-align:center">Wszystkie ceny są cenami brutto. Ceny aktualne na dzień <Today />.</p>
   </section>
 
   <CTABanner title="Masz pytania o cennik?" subtitle="Zadzwoń: 71 337 14 50 lub 605 594 506" />
@@ -161,6 +178,28 @@ const storageFee = [
     align-items: center;
     border: 1px solid var(--brand-line);
     background: var(--brand-tint);
+  }
+  .kk-access-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 40px;
+    align-items: end;
+    padding-bottom: 18px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--brand-line);
+  }
+  .kk-access-title {
+    margin: 12px 0 8px;
+  }
+  .kk-access-lead {
+    margin: 0;
+    max-width: 68ch;
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+  .kk-access-price {
+    font-size: clamp(40px, 4.4cqi, 60px);
+    white-space: nowrap;
   }
   .kk-scope-cols {
     display: grid;
@@ -195,6 +234,7 @@ const storageFee = [
   }
   @container kk (max-width: 760px) {
     .kk-scope-cols,
+    .kk-access-head,
     .kk-fee {
       grid-template-columns: minmax(0, 1fr);
     }
