@@ -26,11 +26,13 @@ const scopeIfNeeded = [
 ];
 const check = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>';
 
+const securedAccessNote = { text: '+ 100 zł, jeśli wymagana jest autoryzacja dostępu serwisowego (SFD / SGW) →', href: '#diagnostyka' };
+
 const refrigerants = [
   { code: 'R134a', cars: 'Auta od 1993 r. do 2014 r. i niektóre po 2014 r.', price: '250 zł', extra: '+ 40 zł/100g powyżej 50g', service: 'Serwis układu, uzupełnienie czynnika R134a, oleju, UV' },
-  { code: 'R1234yf', cars: 'Niektóre auta od 2014 r. i większość od 2017 r.', price: '300 zł', extra: '+ 10 zł/10g powyżej 50g', service: 'Serwis układu, uzupełnienie czynnika R1234yf, oleju, UV' },
+  { code: 'R1234yf', cars: 'Niektóre auta od 2014 r. i większość od 2017 r.', price: '300 zł', extra: '+ 10 zł/10g powyżej 50g', service: 'Serwis układu, uzupełnienie czynnika R1234yf, oleju, UV', note: securedAccessNote },
   { code: 'R12', cars: 'Auta sprzed 1993 r.', price: '300 zł', extra: '+ 40 zł/100g powyżej 50g', service: 'Serwis układu, uzupełnienie czynnika zamiennik za R12, oleju, UV' },
-  { code: 'R744', cars: 'Wybrane modele pojazdów', price: '900 zł', service: 'Serwis układu, napełnienie czynnika R744, oleju' },
+  { code: 'R744', cars: 'Wybrane modele pojazdów', price: '900 zł', service: 'Serwis układu, napełnienie czynnika R744, oleju', note: securedAccessNote },
 ];
 
 const groups = [
@@ -78,19 +80,19 @@ const groups = [
       { service: 'Standardowa roboczogodzina', price: '250 zł' },
     ],
   },
-  {
-    id: 'ogrzewanie-postojowe',
-    title: 'Ogrzewanie postojowe',
-    note: 'Montaż wyceniamy indywidualnie po podaniu danych pojazdu — orientacyjnie od 6.500 zł w przypadku ogrzewań powietrznych do busów, do kilkunastu tysięcy zł w przypadku skomplikowanych instalacji w autach osobowych.',
-    rows: [
-      { service: 'Diagnostyka ogrzewania postojowego Webasto lub Eberspächer', price: '250 zł' },
-    ],
-  },
 ];
+const heatingGroup = {
+  title: 'Montaż i diagnostyka',
+  note: 'Montaż wyceniamy indywidualnie po podaniu danych pojazdu — orientacyjnie od 6.500 zł w przypadku ogrzewań powietrznych do busów, do kilkunastu tysięcy zł w przypadku skomplikowanych instalacji w autach osobowych.',
+  rows: [
+    { service: 'Diagnostyka ogrzewania postojowego Webasto lub Eberspächer', price: '250 zł' },
+  ],
+};
+
 const groupsById = (ids: string[]) => ids.map((id) => groups.find((g) => g.id === id)!);
 const columns = [
-  groupsById(['dezynfekcja', 'naprawy', 'robocizna']),
-  groupsById(['ogrzewanie-postojowe', 'diagnostyka']),
+  groupsById(['dezynfekcja', 'naprawy']),
+  groupsById(['robocizna', 'diagnostyka']),
 ];
 
 const storageFee = [
@@ -128,6 +130,14 @@ const storageFee = [
     <div class="kk-price-groups">
       {columns.map((col) => <div class="kk-price-col">{col.map((g) => <PriceGroup {...g} />)}</div>)}
     </div>
+  </section>
+
+  <section class="kk-wrap kk-section" id="ogrzewanie-postojowe">
+    <SectionHeader eyebrow="Webasto i Eberspächer" title="Ogrzewanie postojowe" />
+    <PriceGroup {...heatingGroup} />
+  </section>
+
+  <div class="kk-wrap kk-price-general">
     <div class="kk-price-group kk-fee" id="nieodebrany-pojazd">
       <div>
         <h3 class="kk-price-title" style="margin:0 0 8px">Nieodebranie pojazdu</h3>
@@ -140,7 +150,7 @@ const storageFee = [
       </div>
     </div>
     <p class="kk-fineprint" style="margin-top:24px;text-align:center">Wszystkie ceny są cenami brutto. Ceny aktualne na dzień <Today />.</p>
-  </section>
+  </div>
 
   <CTABanner title="Masz pytania o cennik?" subtitle="Zadzwoń: 71 337 14 50 lub 605 594 506" />
 </BaseLayout>
@@ -156,6 +166,9 @@ const storageFee = [
   }
   .kk-price-groups {
     align-items: start;
+  }
+  .kk-price-general {
+    padding-top: 40px;
   }
   .kk-price-col {
     display: flex;
