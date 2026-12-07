@@ -1,0 +1,12 @@
+{
+  "extra_forbidden_patterns": ["*.md"],
+  "allow_names": [
+    "/.agents/skills/verify/SKILL.md",
+    "/.agents/skills/writing-tests/SKILL.md",
+    "/.github/pull_request_template.md",
+    "/AGENTS.md",
+    "/README.md",
+    "/design/szron/BRAND.md"
+  ],
+  "max_total_bytes": 41000
+}
