@@ -7,37 +7,59 @@ Static Astro 7 site in the **Szron** design, plus two one-page brand sites in `s
 ## Content
 
 - Since 2026-10-15 this site is live at <https://klima-kar.wroclaw.pl/>, so the repo is the source
-  of truth for content. The old site's code (and the old brand sites') is in
-  `private/archive/produkcja-2026-10-14.tar.gz`. Owner corrections recorded below and in
-  `design/szron/changes-after-migration-*.md` override it.
+  of truth for content; the old sites' code is in `private/archive/produkcja-2026-10-14.tar.gz`.
+  The rules below override it and the pre-launch design files (`design/szron/*.html`).
 - All copy is Polish, informal "Ty" in marketing text. Never invent copy, numbers or facts.
   Subpages keep their existing text, data and prices exactly; only markup changes.
 - Fixed facts:
   - Klima-Kar started in **1999**. 1989 is only "Początki w chłodnictwie", never the founding year.
+    2008 is "Rozbudowa serwisu"; the Webasto and Eberspächer authorisation is its own year, 2009.
   - Always "Ogrzewanie postojowe", never "Ogrzewacze postojowe".
   - Repairs replace parts with new ones first; regeneration is only the fallback ("Skuteczne naprawy").
+    AC components are replaced, never repaired; only compressors and hoses are repaired.
   - R744/CO₂ and EV service is the differentiator. Cabin filters are in stock, fitted on the spot.
   - Only full on-site service with the workshop's own parts; no customer-supplied parts.
+  - Address: "ul. Grota-Roweckiego 129" with the hyphen, "w dzielnicy Krzyki", no car park claim.
+  - Refrigerants: R134a, R1234yf, R744 and "zamiennik R12". R12 itself is never offered as a service;
+    only the R12 → R134a retrofit. R744 service has no UV dye.
+  - Warranty: 24 months on every service and part ("24 miesiące gwarancji na wykonane usługi").
+  - The homepage About names only the Webasto and Eberspächer authorisations.
 - Company tagline: "Komfortowy klimat w zasięgu ręki" (under the homepage h1).
 - No unprovable comparisons ("jeden z nielicznych w Polsce") and no absolute promises
-  ("bezawaryjnie", reply "w ciągu 1 dnia"). Name the equipment and experience instead.
+  ("bezawaryjnie", "niezawodne", reply "w ciągu 1 dnia"). Name the equipment and experience instead.
+- Disinfection: describe how it is done, not what it is for.
+  - Ultrasound only mists the liquid, it doesn't remove fungus: "metodą ultradźwiękową", never
+    "dezynfekcja ultradźwiękowa" or "ultradźwiękami".
+  - TUNAP: a spray lance on workshop compressed air, straight onto the evaporator; never "pod wysokim ciśnieniem".
+  - Ozonowanie is only an add-on, not promoted: one `kk-fineprint` line on /dezynfekcja/, nothing else.
+- Webasto Telestart T91 and ThermoCall are retired: listed last, greyed, chip "Produkt wycofany"
+  (ProductCard `retired`). Heater model cards of one type share the same "Label: value" rows and
+  carry the chip "Przykładowy model".
 - "Ceny aktualne na dzień …" (on /cennik and the EasyStart Web subscription) always shows today's
-  date, set in the browser by `Today.astro` (owner's decision, 2026-10-13). The site's prices are
-  the ones in force, so when prices change, update /cennik first.
+  date, set in the browser by `Today.astro`. The site's prices are the ones in force, so when prices
+  change, update /cennik first. "Ceny brutto", never "ceny orientacyjne". Fuel costs in litres only.
 - No emoji and no exclamation marks in new copy. Motifs: car, AC and heating only.
 - Prices on /cennik are copied exactly. Never round or rephrase them.
-- Don't use one brand's photos on another brand's page (`webastoauto.jpg` is Webasto's).
+- Don't use one brand's photos on another brand's page (`webastoauto.jpg` is Webasto's). "Nasze
+  realizacje" shows workshop photos only (no press photos, no YouTube film).
+- /galeria/ is off: the source is `src/pages/_galeria.astro`; restoring it also needs the footer link
+  and the `/galeria/` redirect in `public/.htaccess`.
+- /rodo/ describes the cookies, Consent Mode and the Maps embed: update it when `ConsentHead.astro` changes.
 
 ## Design and code
 
 - Colours, radii, shadows and component classes come only from `src/styles/szron.css`
-  (`kk-` classes, `--` tokens). No Tailwind, no dark mode, no other hues; `#1C5EA6` leads.
+  (`kk-` classes, `--` tokens). No Tailwind, no dark mode, no other hues (the open-status dot is
+  brand blue, not green); `#1C5EA6` leads.
 - Build pages from the components in `src/components/`. Subpages are always
   Header › PageHero › content › CTABanner › Footer (see BRAND.md › Subpages).
-- `src/styles/szron.css` is a patched copy of `design/szron/szron.css`. When you change it,
-  add the change to the list in `design/szron/README.md` (<= 15 000 B: shorten an older entry to make room).
-- Post-migration owner decisions that differ from the design files are listed in
-  `design/szron/changes-after-migration-1.md` and `-2.md` (add new ones to `-2`). Don't revert them.
+- `src/styles/szron.css` is a patched copy of `design/szron/szron.css`
+  (`diff design/szron/szron.css src/styles/szron.css`); explain a change in the commit and PR.
+- Durable owner decisions belong in this file; open tasks go to GitHub Issues, history to git.
+  The code in `src/` and `sites/` wins over the design files.
+- Linked ServiceCards/PartnerCards end in "Dowiedz się więcej →". No horizontal scroll on mobile.
+  Phone numbers always stay visible. On pages with the ContactSection, "Umów wizytę"/"Kontakt"
+  buttons scroll to `#kontakt`. The cookie banner's "Odrzuć" and "Akceptuj" stay equal in size.
 - Icons: `lucide-astro`, 24px, stroke 1.8. Interactive bits are small vanilla `<script>`s.
 - Gradient text (`kk-grad`) clips to its box; the class pads for descenders. Keep that.
 
