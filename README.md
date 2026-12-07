@@ -78,13 +78,12 @@ npm run build:all            # main site + both brand sites
 
 ## Private files
 
-This repo is public. The Google Ads campaigns (budgets, keywords, change log), the launch checklist
-`WDROZENIE.md` and the old sites' code (`archive/produkcja-2026-10-14.tar.gz`) are in the private repo
-[karpiq24/klimakar-private](https://github.com/karpiq24/klimakar-private). Clone it into `private/`
+This repo is public. The Google Ads campaigns (budgets, keywords) are in the private repo
+[klima-kar/klimakar-private](https://github.com/klima-kar/klimakar-private); its open tasks are its Issues. Clone it into `private/`
 (gitignored here); `npm run check:ads` and `npm run ads:csv` read `private/ads/campaigns.yaml`:
 
 ```sh
-git clone https://github.com/karpiq24/klimakar-private.git private
+git clone https://github.com/klima-kar/klimakar-private.git private
 ```
 
 ## Development
@@ -109,7 +108,7 @@ so the contact form and the panel can't send on the demo.
 
 ### Production: klima-kar.wroclaw.pl (OVH web hosting)
 
-The launch checklist (Polish) is `private/WDROZENIE.md`. Changes are published by infra `deploy` on
+Changes are published by infra `deploy` on
 the owner's command: it uploads the `site-build` artifact of `.github/workflows/production-build.yml`
 (built without `PUBLIC_NOINDEX`, so only `panel/` has `noindex`) and never deletes on the server.
 PHP must be enabled (the OVH default). `public/.htaccess` sends every old `/?strona=…` URL to its new
