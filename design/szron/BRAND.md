@@ -58,7 +58,7 @@ Klima-Kar is a family car air-conditioning and parking-heater workshop in Wrocł
 
 ## Components
 
-Every component is a set of `kk-` classes in `szron.css` (`src/styles/szron.css` in the site). There is no JavaScript framework. Interactive parts (burger menu, month banner, year timeline) need a few lines of vanilla JS, shown in their previews. Wrap every page in `<div class="kk-root kk-dots">` so the container queries and `cqi` sizes work.
+Every component is a set of `kk-` classes in `src/styles/szron.css`. There is no JavaScript framework. Interactive parts (burger menu, month banner, year timeline) need a few lines of vanilla JS in their components in `src/components/`. Wrap every page in `<div class="kk-root kk-dots">` so the container queries and `cqi` sizes work.
 
 - **Actions & labels:** Button, Badge, Chip, IconTile
 - **Layout:** SectionHeader, PhotoPanel

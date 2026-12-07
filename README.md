@@ -23,10 +23,9 @@ an icy blue ground, the logo's blues doing all the colour work).
 
 ## Design system
 
-`design/szron/` holds the reference design: `BRAND.md` (the brand book; read it before changing any
-page), the original `szron.css` and `tokens.json`, `components/<Name>.html` reference markup and the
-approved `homepage.dc.html`. `src/styles/szron.css` is a patched copy. Durable content and design
-rules are in `AGENTS.md`; the code in `src/` wins over the design files.
+`design/szron/BRAND.md` is the brand book; read it before changing any page. `src/styles/szron.css`
+holds every token and `kk-` class. Durable content and design rules are in `AGENTS.md`; the code in
+`src/` wins over the brand book.
 
 ## Project structure
 
@@ -41,7 +40,7 @@ rules are in `AGENTS.md`; the code in `src/` wins over the design files.
 │   ├── contact.php, panel/api.php # PHP: form handler, panel API
 │   ├── .htaccess                  # old ?strona= URL redirects, HTTPS, gzip, caching, headers (OVH)
 │   └── CNAME                      # demo.klima-kar.pl (GitHub Pages)
-├── design/szron/                  # reference design (see "Design system")
+├── design/szron/BRAND.md          # brand book (see "Design system")
 ├── sites/                         # the two one-page brand sites (see "Brand sites" below)
 ├── scripts/                       # og images (`npm run og`), `check:ads`, `check:links` (internal links in every dist)
 ├── private/                       # clone of the private repo, not tracked here (see "Private files")
