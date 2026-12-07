@@ -30,7 +30,7 @@ dist-eberspaecher/
 # panel password (scripts/panel-haslo.mjs); never commit
 prywatne/
 
-# clone of the private repo karpiq24/klimakar-private (Ads, launch checklist, archive)
+# clone of the private repo klima-kar/klimakar-private (Ads)
 private/
 
 # Python bytecode
