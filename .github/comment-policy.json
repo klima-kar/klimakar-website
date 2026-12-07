@@ -1,4 +1,4 @@
 {
-  "exclude": ["migrations/", "node_modules/", "dist/", "build/", ".venv/", "vendor/", "static/", "\\.min\\.js$", "design/"],
+  "exclude": ["migrations/", "node_modules/", "dist/", "build/", ".venv/", "vendor/", "static/", "\\.min\\.js$"],
   "jsdoc_export_dirs": ["src/", "sites/", "scripts/"]
 }
