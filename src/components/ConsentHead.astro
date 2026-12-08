@@ -9,7 +9,6 @@ const loadsGtm = import.meta.env.PROD && import.meta.env.PUBLIC_NOINDEX !== 'tru
     function gtag(){dataLayer.push(arguments);}
     gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500});
     gtag('set', 'ads_data_redaction', true);
-    gtag('set', 'url_passthrough', true);
     try {
       var kkConsent = JSON.parse(localStorage.getItem('kk-consent') || 'null');
       if (kkConsent && kkConsent.v === 1) {
