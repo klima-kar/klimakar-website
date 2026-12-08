@@ -43,7 +43,8 @@ Static Astro 7 site in the **Szron** design, plus two one-page brand sites in `s
 - Don't use one brand's photos on another brand's page (`webastoauto.jpg` is Webasto's). "Nasze
   realizacje" shows workshop photos only (no press photos, no YouTube film).
 - /galeria/ is off: the source is `src/pages/_galeria.astro`; restoring it also needs the footer link
-  and the `/galeria/` redirect in `public/.htaccess`.
+  and the `/galeria/` redirect in `public/.htaccess`. The homepage "Nasze realizacje" section is off
+  too (owner, 2026-12-08); both come back with new workshop photos (restore from git history).
 - /rodo/ describes the cookies, Consent Mode and the Maps embed: update it when `ConsentHead.astro` changes.
 
 ## Design and code
