@@ -39,7 +39,7 @@ refactor asserts implementation, not behaviour: rewrite it at the owning boundar
 
 A bug's regression test must demonstrably fail on the pre-fix code for the intended reason and pass
 after the fix. If a test uncovers a real bug, fix the bug; never weaken an assertion to match broken
-output. Record the four answers in the PR description (section "Bramka testów"). Synthetic data only.
+output. Synthetic data only.
 
 ## Owner boundaries
 
