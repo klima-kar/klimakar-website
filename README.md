@@ -5,7 +5,7 @@ Website for **Klima-Kar**, a family car air-conditioning and parking-heater work
 an icy blue ground, the logo's blues doing all the colour work).
 
 - **Production:** <https://klima-kar.wroclaw.pl/> on OVH (the brand sites too). The old sites' code
-  is in the private repo (see "Private files").
+  is in the history of the archived private repo `klima-kar/klimakar-private`.
 - **Preview of this site:** <http://demo.klima-kar.pl/>.
 - **Brand sites** (one page each, same repo, same design): <https://webasto.wroclaw.pl/> and
   <https://eberspaecher.wroclaw.pl/>, built from `sites/`. Previews:
@@ -42,8 +42,7 @@ holds every token and `kk-` class. Durable content and design rules are in `AGEN
 │   └── CNAME                      # demo.klima-kar.pl (GitHub Pages)
 ├── design/szron/BRAND.md          # brand book (see "Design system")
 ├── sites/                         # the two one-page brand sites (see "Brand sites" below)
-├── scripts/                       # og images (`npm run og`), `check:ads`, `check:links` (internal links in every dist)
-├── private/                       # clone of the private repo, not tracked here (see "Private files")
+├── scripts/                       # og images (`npm run og`), `check:links` (internal links in every dist)
 └── .github/workflows/             # deploy.yml (demo), platform.yml (PR checks), production-build.yml (`site-build`)
 ```
 
@@ -75,16 +74,6 @@ npm run build:all            # main site + both brand sites
 
 **Deploying:** the brand sites ship in the same `site-build` artifact as the main site (see
 "Deployment"). Their Search Console files come from `sites/public/`.
-
-## Private files
-
-This repo is public. The Google Ads campaigns (budgets, keywords) are in the private repo
-[klima-kar/klimakar-private](https://github.com/klima-kar/klimakar-private); its open tasks are its Issues. Clone it into `private/`
-(gitignored here); `npm run check:ads` and `npm run ads:csv` read `private/ads/campaigns.yaml`:
-
-```sh
-git clone https://github.com/klima-kar/klimakar-private.git private
-```
 
 ## Development
 

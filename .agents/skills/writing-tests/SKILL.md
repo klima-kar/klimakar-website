@@ -16,7 +16,6 @@ a side effect of a change: new tooling is the owner's decision). The tests are:
 - `npm run check:types` (`astro check`) - types and diagnostics;
 - `npm run build:all` - every page of the main site and both brand sites must build;
 - `npm run check:links` (`scripts/check-links.mjs`) - internal links and `#anchors` in the built `dist*` dirs;
-- `npm run check:ads` (`scripts/check-ads.mjs`) - ad texts against the site, needs `private/ads/`, not in CI;
 - the CI guards for agent files, comments and the docs budget (`klima-kar/platform-ci/actions/guards`, a step in `platform.yml`).
 
 A new check goes next to these: a `scripts/check-*.mjs` (plain Node, no new dependency unless the owner
@@ -50,7 +49,6 @@ Default owners for the contracts of this project:
 | Every page of the main site and the brand sites builds | `npm run build:all` (the production build runs the same) |
 | Internal links and anchors resolve | `scripts/check-links.mjs` on the built `dist*` dirs |
 | Types of components, data and `sites/<brand>/brand.ts` | `astro check` |
-| Ad texts, prices, address and hours agree with the site | `scripts/check-ads.mjs` (workstation, with `private/`) |
 | Rendered markup of a page (headings, links, a brand's own photos only) | a check script that reads the built HTML in `dist*`, never page source |
 | Contact form and panel handlers (PHP) | no automated test in this repo; the PR states what the owner has to try on the hosting |
 | Agent files, comments, docs budget | `klima-kar/platform-ci/actions/guards` (not copied here) |
