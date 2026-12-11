@@ -7,7 +7,7 @@ Static Astro 7 site in the **Szron** design, plus two one-page brand sites in `s
 ## Content
 
 - Since 2026-10-15 this site is live at <https://klima-kar.wroclaw.pl/>, so the repo is the source
-  of truth for content; the old sites' code is only in the history of `klima-kar/klimakar-private`
+  of truth for content; the old sites' code is only in the history of the archived repo `klima-kar/klimakar-private`
   (`git show b4e0151:archive/produkcja-2026-10-14.tar.gz`). The rules below override it.
 - All copy is Polish, informal "Ty" in marketing text. Never invent copy, numbers or facts.
   Subpages keep their existing text, data and prices exactly; only markup changes.
@@ -74,10 +74,6 @@ Static Astro 7 site in the **Szron** design, plus two one-page brand sites in `s
   No text may overflow its column; long Polish words in display headings may need a soft
   hyphen (`{"Bezpieczeń\u00ADstwo"}`; a JS expression, since quoted attributes don't unescape).
 - No `/_blob/`, Barlow, `data-theme` or `kk-theme`; no "rok założenia" with 1989.
-- Google Ads texts are copied from the site (`private/ads/campaigns.yaml`, workflow in
-  `private/ads/README.md`). After changing copy, prices, address, hours, phone numbers or page URLs,
-  run `npm run check:ads`, update the affected ad texts and open or update an Issue in
-  `klima-kar/klimakar-private` for the Ads change. Never change anything in Google Ads itself without the user's yes.
 
 - Guards (step `klima-kar/platform-ci/actions/guards@main` in `platform.yml`, enforced on every PR):
   - Comments: only tool directives, licence headers, `TODO(#N)`, `WHY: <non-obvious external reason>`
@@ -104,9 +100,7 @@ Static Astro 7 site in the **Szron** design, plus two one-page brand sites in `s
 
 ## Git and deploy
 
-- This repo is public. Ads (campaigns, budgets) live in the private repo `klima-kar/klimakar-private`,
-  cloned into `private/` (gitignored); its open tasks are its Issues. Commit and push changes there
-  separately. Never copy them back here.
+- This repo is public.
 - Pushing to `main` deploys the preview to http://demo.klima-kar.pl/, brand sites under `/strony/<name>/` (GitHub Pages, built with
   `PUBLIC_NOINDEX=true` so every page has `noindex`; PHP and the
   contact form don't run there).

@@ -17,7 +17,6 @@ checked ("brak (powód)" is allowed when nothing can be run); the PR template ha
 | `npm run build` | main site into `dist/` (17 pages, incl. /panel/; /galeria/ is switched off) |
 | `npm run build:all` | main site + `dist-webasto/` + `dist-eberspaecher/` (CI; the production build runs the same) |
 | `npm run check:links` | internal links and `#anchors` in all three `dist*` dirs; run it after `build:all` (CI) |
-| `npm run check:ads` | ad texts still match the site; needs `private/ads/` (README › Private files), not run in CI |
 | `npm run dev` / `dev:webasto` / `dev:eberspaecher` | dev servers on ports 4321 / 4322 / 4323 for looking at a page |
 
 CI (`.github/workflows/platform.yml`) runs `check:types`, `build:all`, `check:links` and, as the last step,
@@ -34,7 +33,6 @@ Which check for which change:
 
 - `src/pages/`, `src/components/`, `src/styles/`, `src/data/` → `build:all` + `check:links`, then the flows below at 1440 px and 390 px.
 - `sites/<brand>/`, `sites/shared/` → `build:all`, then the brand flow; only that brand's photos and products.
-- Copy, prices, address, hours, phones, page URLs → also `check:ads` (AGENTS.md), when `private/` is present.
 - Types, `astro.config.mjs`, `css-target.mjs`, dependencies → `check:types` + `build:all`.
 - `public/contact.php`, `public/panel/` → PHP does not run in dev or CI; say so in the PR and what the owner has to try on the hosting.
 - Docs only → the docs and agents guards; no build needed.
