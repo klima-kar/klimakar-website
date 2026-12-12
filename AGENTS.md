@@ -7,8 +7,7 @@ Static Astro 7 site in the **Szron** design, plus two one-page brand sites in `s
 ## Content
 
 - Since 2026-10-15 this site is live at <https://klima-kar.wroclaw.pl/>, so the repo is the source
-  of truth for content; the old sites' code is only in the history of the archived repo `klima-kar/klimakar-private`
-  (`git show b4e0151:archive/produkcja-2026-10-14.tar.gz`). The rules below override it.
+  of truth for content.
 - All copy is Polish, informal "Ty" in marketing text. Never invent copy, numbers or facts.
   Subpages keep their existing text, data and prices exactly; only markup changes.
 - Fixed facts:
@@ -91,9 +90,8 @@ Static Astro 7 site in the **Szron** design, plus two one-page brand sites in `s
 
 ## Brand sites
 
-- Old sources: see Content (history of `klima-kar/klimakar-private`). `/mnt/klimakar/` is the live production
-  hosting now; never modify it unless the user asks for an upload.
-- Same rules as the main site: Szron classes only, copy from the old sites or the main site.
+- `/mnt/klimakar/` is the live production hosting; never modify it unless the user asks for an upload.
+- Same rules as the main site: Szron classes only, copy from the main site or the existing brand pages.
   Per-brand content goes in `sites/<name>/brand.ts`; anything shared with the main site in `src/data/`.
 - Each brand page shows only its own brand's photos and products. No links to the other brand, DEFA
   or air conditioning anywhere (owner, 2026-10-13); the footer links only to the main site.
