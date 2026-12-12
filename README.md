@@ -4,8 +4,7 @@ Website for **Klima-Kar**, a family car air-conditioning and parking-heater work
 (ul. Grota-Roweckiego 129). Static Astro site in the **Szron** design ("frost": frosted glass over
 an icy blue ground, the logo's blues doing all the colour work).
 
-- **Production:** <https://klima-kar.wroclaw.pl/> on OVH (the brand sites too). The old sites' code
-  is in the history of the archived private repo `klima-kar/klimakar-private`.
+- **Production:** <https://klima-kar.wroclaw.pl/> on OVH (the brand sites too).
 - **Preview of this site:** <http://demo.klima-kar.pl/>.
 - **Brand sites** (one page each, same repo, same design): <https://webasto.wroclaw.pl/> and
   <https://eberspaecher.wroclaw.pl/>, built from `sites/`. Previews:
