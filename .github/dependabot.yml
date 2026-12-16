@@ -30,6 +30,10 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 3
+    ignore:
+      # WHY: astro check (@astrojs/check) rejects TypeScript 7; revisit when Astro supports it.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     groups:
       npm-minor-patch:
         patterns:
