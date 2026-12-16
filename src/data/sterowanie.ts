@@ -78,7 +78,7 @@ export const webastoControls: ControlSystem[] = [
     features: [
       'Sterowanie z dowolnego miejsca w zasięgu GSM',
       'Bezpłatna aplikacja mobilna',
-      'Programowanie z 24h wyprzedzeniem',
+      'Programowanie z 24-godzinnym wyprzedzeniem',
       'Informacja o statusie, temperaturze, napięciu',
       'Wymaga aktywnej karty SIM',
     ],
@@ -118,7 +118,7 @@ export const eberspacherControls: ControlSystem[] = [
       'Obsługa jednym przyciskiem — obrót i naciśnięcie',
       'Wyświetlacz: stan pracy, temperatura we wnętrzu, programator',
       'Kolorowy pierścień LED wskazuje tryb pracy',
-      'Do trzech programów czasowych w tygodniu',
+      'Trzy programy czasowe w cyklu tygodniowym',
       'Czas pracy od 10 do 120 minut lub ogrzewanie ciągłe',
     ],
   },
