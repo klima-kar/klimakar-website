@@ -1,0 +1,23 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import RealizacjeList from '../../../components/RealizacjeList.astro';
+import { getRealizacje } from '../../../data/realizacje';
+import { categories } from '../../../data/kategorie-realizacji';
+
+export const getStaticPaths = (async () => {
+  const entries = await getRealizacje();
+  return categories
+    .filter((c) => entries.some((e) => e.data.categories.includes(c.slug)))
+    .map((c) => ({ params: { kategoria: c.slug }, props: { category: c } }));
+}) satisfies GetStaticPaths;
+
+const { category } = Astro.props;
+---
+
+<BaseLayout
+  title={`Realizacje: ${category.label} — Klima-Kar Wrocław`}
+  description={`Realizacje z kategorii ${category.label}: opisy napraw z serwisu Klima-Kar we Wrocławiu. Objawy, diagnostyka, naprawa i zdjęcia z warsztatu.`}
+>
+  <RealizacjeList category={category.slug} />
+</BaseLayout>

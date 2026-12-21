@@ -5,3 +5,4 @@ export const strony = [
 ] as const;
 
 export const mainSite = 'https://klima-kar.wroclaw.pl';
+export const businessId = `${mainSite}/#firma`;

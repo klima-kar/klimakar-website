@@ -6,7 +6,9 @@
     "/.github/pull_request_template.md",
     "/AGENTS.md",
     "/README.md",
-    "/design/szron/BRAND.md"
+    "/design/szron/BRAND.md",
+    "/docs/realizacje.md",
+    "/src/content/realizacje/*/index.md"
   ],
   "max_total_bytes": 41000
 }

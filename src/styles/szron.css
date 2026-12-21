@@ -424,6 +424,11 @@ textarea.kk-input{resize:vertical}
   .kk-year.on .kk-year-bar{animation:none;width:100%}
 }
 
+@container kk (max-width: 1180px){
+  .kk-nav{font-size:14px}
+  .kk-nav a{padding:9px 9px}
+}
+
 @container kk (max-width: 760px){
   .kk-nav,.kk-header>.kk-btn{display:none}
   .kk-btn{white-space:normal;text-align:center;max-width:100%}

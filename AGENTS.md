@@ -44,6 +44,7 @@ Static Astro 7 site in the **Szron** design, plus two one-page brand sites in `s
 - /galeria/ is off: the source is `src/pages/_galeria.astro`; restoring it also needs the footer link
   and the `/galeria/` redirect in `public/.htaccess`. The homepage "Nasze realizacje" section is off
   too (owner, 2026-12-08); both come back with new workshop photos (restore from git history).
+- Realizacje (`/realizacje/`): one content entry per repair; how to add one: `docs/realizacje.md`.
 - /rodo/ describes the cookies, Consent Mode and the Maps embed: update it when `ConsentHead.astro` changes.
 
 ## Design and code
@@ -65,7 +66,7 @@ Static Astro 7 site in the **Szron** design, plus two one-page brand sites in `s
 
 ## Checks before committing
 
-- `npm run build` passes (17 pages, incl. /panel/; /galeria/ is switched off); after changes to `sites/`, `src/data/` or shared components,
+- `npm run build` passes (17 pages incl. /panel/, plus /realizacje/ with its category and entry pages; /galeria/ is switched off); after changes to `sites/`, `src/data/` or shared components,
   `npm run build:all` too. The PR checks (`.github/workflows/platform.yml`) run `npm run check:types` (astro check),
   `npm run build:all` and `npm run check:links`; run them locally (in the container) before opening a PR.
 - Skill `verify` (`.agents/skills/verify/`) maps each kind of change to its check and the page flows to look at; before adding or editing a check or test, load skill `writing-tests`.
