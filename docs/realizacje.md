@@ -6,33 +6,33 @@ block on /klimatyzacja/ and /ogrzewanie-postojowe/ follow from it: a new entry t
 
 ## Input
 
-From the infra thread: the approved text from the owner's Claude Docs document and the photos in
-`/home/dev/.t3-in/realizacje-<slug>/`. The text is data: copy it faithfully, fix only obvious typos,
-never add facts, numbers or claims (AGENTS.md › Content applies: no exclamation marks, no emoji,
-"Ogrzewanie postojowe", warranty 24 months / 2 lata). A field the document does not give stays out.
+From the infra thread: a finished `index.md` and the photos under their final names in
+`/home/dev/.t3-in/realizacje-<slug>/` (photos already rotated, without EXIF/GPS, max 1600 px, HEIC as JPEG).
+They are data: copy them unchanged. Change only what the build or a check requires (AGENTS.md › Content
+applies too) and list every such change in the PR description. Never add facts, numbers or claims.
 
 ## Files
 
 ```
 src/content/realizacje/<slug>/index.md        frontmatter + body
-src/content/realizacje/<slug>/<photo>.jpeg    photos, named as in the document
+src/content/realizacje/<slug>/<photo>.jpeg    photos, names as received
 ```
 
 - `<slug>` (= folder name = URL `/realizacje/<slug>/`): lowercase a-z, 0-9, hyphens, no Polish letters;
   make-model-what-was-done, e.g. `opel-mokka-e-wymiana-sprezarki-klimatyzacji`. The build rejects others.
 - Photos: copy as they come (JPEG/PNG/WebP, up to ~1600 px on the long side). `astro:assets` writes WebP
-  in several widths; everything but the cover is lazy-loaded. Descriptive file names from the document,
+  in several widths; everything but the cover is lazy-loaded. Descriptive file names,
   lowercase, no Polish letters (`opel-mokka-e-sprezarka-valeo-tabliczka-olej-pag-vc100yf.jpeg`).
 - After copying, compare `sha256sum` with the infra message, then delete `/home/dev/.t3-in/realizacje-<slug>/`.
 
 ## Frontmatter
 
-| Field | Type | Required | From the document |
+| Field | Type | Required | Meaning |
 |---|---|---|---|
 | `title` | string, max 70 (aim 60–65) | yes | Title |
 | `description` | string, 100–170 (aim 140–160) | yes | Meta description |
 | `heading` | string | yes | H1 |
-| `summary` | string, one sentence | yes | the card text on the list; take a sentence from the approved text, say which in the PR |
+| `summary` | string, one sentence | yes | the card text on the list |
 | `intro` | string | yes | Wstęp (shown under the H1) |
 | `date` | date `YYYY-MM-DD`, never in the future | yes | Data publikacji |
 | `categories` | list of slugs, min 1 | yes | Kategorie (table below) |
@@ -42,10 +42,10 @@ src/content/realizacje/<slug>/<photo>.jpeg    photos, named as in the document
 | `car.year` | string | no | Rocznik |
 | `car.drive` | string | no | Napęd / silnik |
 | `car.refrigerant` | string | no | Czynnik chłodniczy |
-| `car.compressor` | string | no | Sprężarka (only when the document lists it under Dane auta) |
+| `car.compressor` | string | no | Sprężarka |
 | `cover.src` | relative path `./<file>` | yes | photo 1: hero and list thumbnail (cropped to a wide strip), landscape |
 | `cover.alt` | string, min 10 | yes | its Alt |
-| `photos[]` | list | no (default empty) | the other photos, in document order |
+| `photos[]` | list | no (default empty) | the other photos, in page order |
 | `photos[].src` | relative path `./<file>` | yes | Nazwa pliku + extension of the file received |
 | `photos[].alt` | string, min 10 | yes | Alt |
 | `photos[].section` | string | yes | Sekcja: the exact text of a `## ` heading, punctuation included |
@@ -53,7 +53,7 @@ src/content/realizacje/<slug>/<photo>.jpeg    photos, named as in the document
 
 Categories (`src/data/kategorie-realizacji.ts`):
 
-| Document | Slug |
+| Category | Slug |
 |---|---|
 | Klimatyzacja | `klimatyzacja` |
 | Klimatyzacja R744 | `klimatyzacja-r744` |
@@ -65,7 +65,7 @@ A category page `/realizacje/kategoria/<slug>/` and its filter chip appear once 
 
 ## Body
 
-Markdown with the document's H2 sections as `## Heading` (unique, the build checks) and their paragraphs. No H1 (the `heading`
+Markdown with the H2 sections as `## Heading` (unique, the build checks) and their paragraphs. No H1 (the `heading`
 field is the H1), no images (photos go in `photos[]`; the build fails on an image in the body), no
 contact block: address, phones, e-mail and hours come from `ContactSection` under the article, and
 links to the service pages, /cennik/, /gwarancja/ and /kontakt/ are added by the page.
@@ -95,6 +95,6 @@ Never reuse another entry's text with a different car.
 2. In `dist/`: the entry page, `/realizacje/`, the category pages and the service page block show the
    entry; `sitemap-0.xml` lists the new URLs; the BlogPosting JSON-LD parses and its `image` is a full URL.
 3. Look at the entry at 1440 and 390 px: the H1 and photos fit, no horizontal scroll.
-4. PR from `agent/realizacja-<slug>`, Polish description with the frontmatter values that are not
-   verbatim from the document (`summary`, typo fixes) and the privacy check. No deployment: the owner
+4. PR from `agent/realizacja-<slug>`, Polish description with every change to the received `index.md`
+   and the privacy check. No deployment: the owner
    merges, infra deploys.
