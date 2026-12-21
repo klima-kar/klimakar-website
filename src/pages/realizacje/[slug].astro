@@ -22,6 +22,8 @@ const { title, description, heading, intro, date, categories, car, cover, photos
 const html = entry.rendered?.html ?? '';
 if (/<img\b/i.test(html)) throw new Error(`realizacje/${entry.id}: put photos in the "photos" frontmatter (alt required), not in the Markdown body`);
 const h2s = (await render(entry)).headings.filter((h) => h.depth === 2);
+const duplicate = h2s.find((h, i) => h2s.findIndex((o) => o.text === h.text) !== i);
+if (duplicate) throw new Error(`realizacje/${entry.id}: "## ${duplicate.text}" appears twice; section headings must be unique`);
 for (const p of photos) {
   if (!h2s.some((h) => h.text === p.section)) throw new Error(`realizacje/${entry.id}: photo section "${p.section}" matches no "## " heading`);
 }
@@ -62,7 +64,7 @@ const jsonLd = {
   datePublished: isoDate(date),
   inLanguage: 'pl-PL',
   author: { '@type': 'Organization', name: 'Klima-Kar', url: `${mainSite}/` },
-  publisher: { '@id': businessId },
+  publisher: { '@type': 'AutoRepair', '@id': businessId, name: 'Klima-Kar', url: `${mainSite}/` },
 };
 ---
 
@@ -74,6 +76,7 @@ const jsonLd = {
     eyebrow="Realizacje"
     title={heading}
     lead={intro}
+    longTitle
     image={heroImage.src}
     imageAlt={cover.alt}
     actions={[{ label: 'Umów wizytę', href: '/kontakt/' }, { label: 'Zobacz cennik', href: '/cennik/' }]}
@@ -88,7 +91,7 @@ const jsonLd = {
           <div><dt>Data publikacji</dt><dd><time datetime={isoDate(date)}>{formatDate(date)}</time></dd></div>
         </dl>
       </aside>
-      <div class="kk-article-body kk-post-body">
+      <div class="kk-post-body">
         {sections.map((s) => (
           <>
             <Fragment set:html={s.html} />
@@ -96,7 +99,7 @@ const jsonLd = {
               <div class="kk-post-photos">
                 {s.photos.map((p) => (
                   <figure class:list={{ 'kk-post-wide': p.src.width > p.src.height }}>
-                    <Image src={p.src} alt={p.alt} widths={[480, Math.min(960, p.src.width)]} sizes="(max-width: 900px) 100vw, 640px" />
+                    <Image src={p.src} alt={p.alt} widths={[...new Set([Math.min(480, p.src.width), Math.min(960, p.src.width)])]} sizes="(max-width: 900px) 100vw, 640px" />
                     {p.caption && <figcaption class="kk-fineprint">{p.caption}</figcaption>}
                   </figure>
                 ))}
@@ -172,13 +175,3 @@ const jsonLd = {
   }
 </style>
 
-<style is:global>
-  .kk-pagehero-title {
-    font-size: clamp(30px, 3.4cqi, 50px);
-  }
-  @container kk (max-width: 760px) {
-    .kk-pagehero-title {
-      font-size: 7.2cqi;
-    }
-  }
-</style>
