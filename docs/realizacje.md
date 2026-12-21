@@ -1,9 +1,8 @@
 # Realizacje: adding an entry
 
-`/realizacje/` lists workshop repairs written up for local SEO. Each entry is one folder in the content
-collection `realizacje` (`src/content.config.ts`); pages, category filter, sitemap, JSON-LD and the
-"Zobacz nasze realizacje" block on /klimatyzacja/ and /ogrzewanie-postojowe/ follow from it, so a new entry
-touches no code.
+`/realizacje/` lists workshop repairs. Each entry is one folder in the content collection `realizacje`
+(`src/content.config.ts`); pages, category filter, sitemap, JSON-LD and the "Zobacz nasze realizacje"
+block on /klimatyzacja/ and /ogrzewanie-postojowe/ follow from it: a new entry touches no code.
 
 ## Input
 
@@ -35,7 +34,7 @@ src/content/realizacje/<slug>/<photo>.jpeg    photos, named as in the document
 | `heading` | string | yes | H1 |
 | `summary` | string, one sentence | yes | the card text on the list; take a sentence from the approved text, say which in the PR |
 | `intro` | string | yes | Wstęp (shown under the H1) |
-| `date` | date `YYYY-MM-DD` | yes | Data publikacji |
+| `date` | date `YYYY-MM-DD`, never in the future | yes | Data publikacji |
 | `categories` | list of slugs, min 1 | yes | Kategorie (table below) |
 | `car.make` | string | yes | Marka |
 | `car.model` | string | yes | Model |
@@ -44,12 +43,12 @@ src/content/realizacje/<slug>/<photo>.jpeg    photos, named as in the document
 | `car.drive` | string | no | Napęd / silnik |
 | `car.refrigerant` | string | no | Czynnik chłodniczy |
 | `car.compressor` | string | no | Sprężarka (only when the document lists it under Dane auta) |
-| `cover.src` | relative path `./<file>` | yes | photo 1 (main photo, list thumbnail, hero) |
+| `cover.src` | relative path `./<file>` | yes | photo 1: hero and list thumbnail (cropped to a wide strip), landscape |
 | `cover.alt` | string, min 10 | yes | its Alt |
 | `photos[]` | list | no (default empty) | the other photos, in document order |
 | `photos[].src` | relative path `./<file>` | yes | Nazwa pliku + extension of the file received |
 | `photos[].alt` | string, min 10 | yes | Alt |
-| `photos[].section` | string | yes | Sekcja: the exact text of a `## ` heading in the body |
+| `photos[].section` | string | yes | Sekcja: the exact text of a `## ` heading, punctuation included |
 | `photos[].caption` | string | no | Podpis |
 
 Categories (`src/data/kategorie-realizacji.ts`):
@@ -66,13 +65,10 @@ A category page `/realizacje/kategoria/<slug>/` and its filter chip appear once 
 
 ## Body
 
-Markdown with the document's H2 sections as `## Heading` and their paragraphs. No H1 (the `heading`
+Markdown with the document's H2 sections as `## Heading` (unique, the build checks) and their paragraphs. No H1 (the `heading`
 field is the H1), no images (photos go in `photos[]`; the build fails on an image in the body), no
 contact block: address, phones, e-mail and hours come from `ContactSection` under the article, and
 links to the service pages, /cennik/, /gwarancja/ and /kontakt/ are added by the page.
-
-Photos appear after the paragraphs of their section; landscape photos take the full width, portrait
-photos sit two in a row.
 
 Example: `src/content/realizacje/opel-mokka-e-wymiana-sprezarki-klimatyzacji/index.md`.
 
@@ -88,7 +84,7 @@ Look at every photo yourself before committing, even when the infra message says
   ```
   A file with EXIF: ask infra for a clean copy.
 
-Any doubt: stop and ask in the infra thread; do not blur or crop photos yourself.
+Any doubt: ask in the infra thread; never blur or crop photos yourself.
 
 Each entry must be its own text with the specifics of that repair (codes, measurements, cause, parts).
 Never reuse another entry's text with a different car.
