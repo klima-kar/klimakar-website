@@ -284,6 +284,7 @@ textarea.kk-input{resize:vertical}
 .kk-crumbs span[aria-current]{padding:6px 12px;border-radius:999px;background:var(--brand);color:var(--white);font-weight:600}
 .kk-check{width:26px;height:26px;border-radius:50%;background:var(--brand);color:var(--white);display:flex;align-items:center;justify-content:center;flex:none}
 .kk-pagehero-title{font-family:var(--font-display);font-weight:600;font-size:clamp(34px,4.6cqi,68px);line-height:1.02;letter-spacing:-.045em;color:var(--navy);margin:0;text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
+.kk-pagehero-title--long{font-size:clamp(30px,3.4cqi,50px)}
 .kk-pagehero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px 64px;align-items:center;padding-top:20px}
 .kk-pagehero .kk-lead{margin:22px 0 30px;font-size:17px;max-width:560px}
 .kk-pagehero .kk-eyebrow{margin:28px 0 14px}
@@ -385,6 +386,7 @@ textarea.kk-input{resize:vertical}
   .kk-pagehero-tag{left:12px;bottom:12px;font-size:12px}
   .kk-pagehero-disc{right:10px;top:10px;width:54px;height:54px}
   .kk-pagehero-title{font-size:9.6cqi}
+  .kk-pagehero-title--long{font-size:7.2cqi}
   .kk-cta{border-radius:var(--radius-card)}
   .kk-cta .kk-btn,.kk-cta-tel{flex:1 1 100%;justify-content:center}
   .kk-price-cards,.kk-price-groups{grid-template-columns:minmax(0,1fr)}
@@ -422,6 +424,11 @@ textarea.kk-input{resize:vertical}
   .kk-spin,.kk-spin-fast,.kk-drift,.kk-drift2,.kk-dot{animation:none}
   .kk-card,.kk-btn,.kk-fade,.kk-nav-pill,.kk-headbar{transition:none}
   .kk-year.on .kk-year-bar{animation:none;width:100%}
+}
+
+@container kk (max-width: 1180px){
+  .kk-nav{font-size:14px}
+  .kk-nav a{padding:9px 9px}
 }
 
 @container kk (max-width: 760px){

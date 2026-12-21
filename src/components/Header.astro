@@ -4,12 +4,13 @@ const navLinks = [
   { label: 'Klimatyzacja', href: '/klimatyzacja/', match: ['/klimatyzacja/', '/konserwacja/', '/dezynfekcja/', '/tunap/', '/dezynfekcja-bg/'] },
   { label: 'Ogrzewanie', href: '/ogrzewanie-postojowe/', match: ['/ogrzewanie-postojowe/', '/webasto/', '/eberspacher/', '/defa/'] },
   { label: 'O firmie', href: '/o-firmie/', match: ['/o-firmie/'] },
+  { label: 'Realizacje', href: '/realizacje/', match: ['/realizacje/'] },
   { label: 'Cennik', href: '/cennik/', match: ['/cennik/'] },
   { label: 'Kontakt', href: '/kontakt/', match: ['/kontakt/'] },
 ];
 
 const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
-const current = (link: (typeof navLinks)[number]) => (link.match.includes(path) ? 'page' : undefined);
+const current = (link: (typeof navLinks)[number]) => (link.match.some((m) => (m === '/' ? path === m : path.startsWith(m))) ? 'page' : undefined);
 ---
 
 <div class="kk-wrap kk-headbar" id="kk-headbar">

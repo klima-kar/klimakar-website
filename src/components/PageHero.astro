@@ -21,6 +21,7 @@ interface Props {
   tag?: string;
   actions?: Action[];
   openStatus?: boolean;
+  longTitle?: boolean;
 }
 
 const {
@@ -34,6 +35,7 @@ const {
   tag,
   actions = [{ label: 'Umów wizytę', href: '/kontakt/' }],
   openStatus = false,
+  longTitle = false,
 } = Astro.props;
 ---
 
@@ -49,7 +51,7 @@ const {
   <div class="kk-pagehero" style={image ? undefined : 'grid-template-columns:minmax(0,1fr)'}>
     <div style={image ? undefined : 'max-width:760px'}>
       <p class="kk-eyebrow">{eyebrow}</p>
-      <h1 class="kk-pagehero-title">{title}</h1>
+      <h1 class:list={['kk-pagehero-title', { 'kk-pagehero-title--long': longTitle }]}>{title}</h1>
       <p class="kk-lead">{lead}</p>
       {actions.length > 0 && (
         <div class="kk-actions">
