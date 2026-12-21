@@ -80,7 +80,7 @@ Look at every photo yourself before committing, even when the infra message says
 - no customer names, addresses or phone numbers anywhere in text or photos;
 - EXIF/GPS: each file prints `no EXIF` (the WebP output carries none either):
   ```
-  docker run --rm -u $(id -u):$(id -g) -v "$PWD":/w -w /w node:22 node -e "const s=require('sharp');for(const f of process.argv.slice(1))s(f).metadata().then(m=>console.log(f, m.exif?'EXIF':'no EXIF', m.width+'x'+m.height))" src/content/realizacje/<slug>/*.*
+  docker run --rm -u $(id -u):$(id -g) -v "$PWD":/w -w /w node:22 node -e "const s=require('sharp');for(const f of process.argv.slice(1).filter(p=>!p.endsWith('.md')))s(f).metadata().then(m=>console.log(f, m.exif?'EXIF':'no EXIF', m.width+'x'+m.height))" src/content/realizacje/<slug>/*
   ```
   A file with EXIF: ask infra for a clean copy.
 

@@ -29,7 +29,7 @@ const realizacje = defineCollection({
         make: z.string(),
         model: z.string(),
         bodyCode: z.string().optional(),
-        year: z.string().optional(),
+        year: z.union([z.string(), z.number()]).transform(String).optional(),
         drive: z.string().optional(),
         refrigerant: z.string().optional(),
         compressor: z.string().optional(),
