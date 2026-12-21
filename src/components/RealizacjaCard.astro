@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import { formatDate, isoDate, type Realizacja } from '../data/realizacje';
+
+interface Props {
+  entry: Realizacja;
+}
+
+const { entry } = Astro.props;
+const { heading, summary, date, cover } = entry.data;
+---
+
+<a href={`/realizacje/${entry.id}/`} class="kk-frost kk-card kk-svc-card kk-svc-card--image">
+  <Image src={cover.src} alt="" widths={[400, 800]} sizes="(max-width: 900px) 100vw, 400px" />
+  <span>
+    <time class="kk-fineprint" datetime={isoDate(date)}>{formatDate(date)}</time>
+    <span class="kk-card-title">{heading}</span>
+    <span class="kk-svc-text">{summary}</span>
+    <span class="kk-more">Dowiedz się więcej →</span>
+  </span>
+</a>

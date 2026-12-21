@@ -1,0 +1,24 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import RealizacjaCard from './RealizacjaCard.astro';
+import { getRealizacje } from '../data/realizacje';
+import type { CategorySlug } from '../data/kategorie-realizacji';
+
+interface Props {
+  category: CategorySlug;
+}
+
+const { category } = Astro.props;
+const entries = (await getRealizacje(category)).slice(0, 3);
+---
+
+{entries.length > 0 && (
+  <section class="kk-wrap kk-section">
+    <SectionHeader eyebrow="Realizacje" title="Zobacz nasze realizacje">
+      <a slot="aside" href={`/realizacje/kategoria/${category}/`} class="kk-link">Wszystkie realizacje →</a>
+    </SectionHeader>
+    <div class="kk-g3">
+      {entries.map((entry) => <RealizacjaCard entry={entry} />)}
+    </div>
+  </section>
+)}
