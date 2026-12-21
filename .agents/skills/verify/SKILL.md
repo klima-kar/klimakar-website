@@ -14,7 +14,7 @@ checked ("brak (powód)" is allowed when nothing can be run); the PR template ha
 | Command | Proves |
 |---|---|
 | `npm run check:types` | `astro check`: types and Astro diagnostics (CI) |
-| `npm run build` | main site into `dist/` (17 pages, incl. /panel/; /galeria/ is switched off) |
+| `npm run build` | main site into `dist/` (17 pages incl. /panel/, plus /realizacje/ with its category and entry pages; /galeria/ is switched off) |
 | `npm run build:all` | main site + `dist-webasto/` + `dist-eberspaecher/` (CI; the production build runs the same) |
 | `npm run check:links` | internal links and `#anchors` in all three `dist*` dirs; run it after `build:all` (CI) |
 | `npm run dev` / `dev:webasto` / `dev:eberspaecher` | dev servers on ports 4321 / 4322 / 4323 for looking at a page |
@@ -44,7 +44,7 @@ Which check for which change:
 3. **Contact** `/kontakt/` — the form validates on the client (required name and email; phone required when the preferred contact is phone) and the honeypot stays hidden. The send itself needs the PHP handler: only build and client validation can be checked here.
 4. **Webasto brand site** `dist-webasto/` (`npm run dev:webasto` or `npx astro preview --config sites/webasto/astro.config.mjs`) — one page, only Webasto photos and products, footer links only to the main site; no link to the other brand, DEFA or air conditioning.
 5. **Eberspächer brand site** `dist-eberspaecher/` — the same, with Eberspächer only.
-6. **Production build** `npm run build:all` — all three outputs build (17 + 1 + 1 pages); `grep -rl noindex dist dist-webasto dist-eberspaecher` lists only `/panel/` (`PUBLIC_NOINDEX` is set only for the preview build); `check:links` passes.
+6. **Production build** `npm run build:all` — all three outputs build (main site as above + 1 + 1 pages); `grep -rl noindex dist dist-webasto dist-eberspaecher` lists only `/panel/` (`PUBLIC_NOINDEX` is set only for the preview build); `check:links` passes.
 7. **Panel** `/panel/` — the page builds and loads; login and saving need the server side (`public/panel/api.php`), which does not run here. Never add a `status.json` to the build.
 
 A visual change is looked at in a browser (screenshots at 1440 px and 390 px); a markup-only change at

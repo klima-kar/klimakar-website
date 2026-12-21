@@ -5,6 +5,7 @@ import PhotoPanel from '../components/PhotoPanel.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
 import CTABanner from '../components/CTABanner.astro';
+import RealizacjeBlock from '../components/RealizacjeBlock.astro';
 import { Columns4, Wind, Search, Zap, Wrench, ShieldCheck, AudioWaveform, Layers, Droplet, CalendarCheck, BadgeCheck } from 'lucide-astro';
 
 const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' };
@@ -80,6 +81,8 @@ const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' };
   <ProcessSteps>
     <a href="/jak-pracujemy/" class="kk-link">Zasady przyjmowania zleceń →</a>
   </ProcessSteps>
+
+  <RealizacjeBlock category="klimatyzacja" />
 
   <CTABanner title="Gotowy na serwis klimatyzacji?" subtitle="Zadzwoń: 71 337 14 50 lub umów się online" />
 </BaseLayout>

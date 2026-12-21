@@ -1,0 +1,50 @@
+---
+import PageHero from './PageHero.astro';
+import RealizacjaCard from './RealizacjaCard.astro';
+import CTABanner from './CTABanner.astro';
+import { getRealizacje } from '../data/realizacje';
+import { categories, type CategorySlug } from '../data/kategorie-realizacji';
+
+interface Props {
+  category?: CategorySlug;
+}
+
+const { category } = Astro.props;
+const all = await getRealizacje();
+const entries = category ? all.filter((e) => e.data.categories.includes(category)) : all;
+const filters = categories.filter((c) => all.some((e) => e.data.categories.includes(c.slug)));
+const current = categories.find((c) => c.slug === category);
+---
+
+<PageHero
+  crumbs={current
+    ? [{ label: 'Strona główna', href: '/' }, { label: 'Realizacje', href: '/realizacje/' }, { label: current.label }]
+    : [{ label: 'Strona główna', href: '/' }, { label: 'Realizacje' }]}
+  eyebrow="Realizacje"
+  title={current ? `Realizacje: ${current.label}` : 'Nasze realizacje'}
+  lead="Opisy napraw z naszego serwisu we Wrocławiu: objawy, diagnostyka, naprawa i efekt, ze zdjęciami z warsztatu."
+  actions={[{ label: 'Umów wizytę', href: '/kontakt/' }, { label: 'Zobacz cennik', href: '/cennik/' }]}
+/>
+
+<section class="kk-wrap kk-section">
+  <nav class="kk-tags kk-filters" aria-label="Kategorie realizacji">
+    <a href="/realizacje/" class:list={['kk-chip', { 'kk-chip--now': !current }]} aria-current={current ? undefined : 'page'}>Wszystkie</a>
+    {filters.map((c) => (
+      <a href={`/realizacje/kategoria/${c.slug}/`} class:list={['kk-chip', { 'kk-chip--now': c.slug === category }]} aria-current={c.slug === category ? 'page' : undefined}>{c.label}</a>
+    ))}
+  </nav>
+  <div class="kk-g3">
+    {entries.map((entry) => <RealizacjaCard entry={entry} />)}
+  </div>
+</section>
+
+<CTABanner title="Masz podobną usterkę?" subtitle="Zadzwoń: 71 337 14 50 lub 605 594 506" />
+
+<style>
+  .kk-filters {
+    margin-bottom: 32px;
+  }
+  .kk-filters .kk-chip {
+    text-decoration: none;
+  }
+</style>

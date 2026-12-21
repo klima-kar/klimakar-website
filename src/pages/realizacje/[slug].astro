@@ -1,0 +1,184 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import { getRealizacje, formatDate, isoDate, type Realizacja } from '../../data/realizacje';
+import { categoryBySlug } from '../../data/kategorie-realizacji';
+import { mainSite, businessId } from '../../data/strony';
+
+export const getStaticPaths = (async () =>
+  (await getRealizacje()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }))) satisfies GetStaticPaths;
+
+interface Props {
+  entry: Realizacja;
+}
+
+const { entry } = Astro.props;
+const { title, description, heading, intro, date, categories, car, cover, photos } = entry.data;
+
+const html = entry.rendered?.html ?? '';
+if (/<img\b/i.test(html)) throw new Error(`realizacje/${entry.id}: put photos in the "photos" frontmatter (alt required), not in the Markdown body`);
+const h2s = (await render(entry)).headings.filter((h) => h.depth === 2);
+for (const p of photos) {
+  if (!h2s.some((h) => h.text === p.section)) throw new Error(`realizacje/${entry.id}: photo section "${p.section}" matches no "## " heading`);
+}
+const sections = html
+  .split(/(?=<h2[\s>])/)
+  .filter((chunk) => chunk.trim())
+  .map((chunk) => {
+    const id = chunk.match(/^<h2 id="([^"]+)"/)?.[1];
+    const text = h2s.find((h) => h.slug === id)?.text;
+    return { html: chunk, photos: text ? photos.filter((p) => p.section === text) : [] };
+  });
+
+const carRows = [
+  ['Marka', car.make],
+  ['Model', car.model],
+  ['Kod nadwozia', car.bodyCode],
+  ['Rocznik', car.year],
+  ['Napęd / silnik', car.drive],
+  ['Czynnik chłodniczy', car.refrigerant],
+  ['Sprężarka', car.compressor],
+].filter((row): row is [string, string] => Boolean(row[1]));
+
+const services = [...new Map(categories.flatMap((c) => {
+  const s = categoryBySlug(c).service;
+  return s ? [[s.href, s] as const] : [];
+})).values()];
+
+const heroImage = await getImage({ src: cover.src, width: Math.min(1280, cover.src.width), format: 'webp' });
+const url = `${mainSite}/realizacje/${entry.id}/`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  '@id': `${url}#wpis`,
+  mainEntityOfPage: url,
+  headline: heading,
+  description,
+  image: [new URL(heroImage.src, mainSite).href],
+  datePublished: isoDate(date),
+  inLanguage: 'pl-PL',
+  author: { '@type': 'Organization', name: 'Klima-Kar', url: `${mainSite}/` },
+  publisher: { '@id': businessId },
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <PageHero
+    crumbs={[{ label: 'Strona główna', href: '/' }, { label: 'Realizacje', href: '/realizacje/' }, { label: `${car.make} ${car.model}` }]}
+    eyebrow="Realizacje"
+    title={heading}
+    lead={intro}
+    image={heroImage.src}
+    imageAlt={cover.alt}
+    actions={[{ label: 'Umów wizytę', href: '/kontakt/' }, { label: 'Zobacz cennik', href: '/cennik/' }]}
+  />
+
+  <section class="kk-wrap kk-section">
+    <article class="kk-frost kk-article">
+      <aside class="kk-article-side">
+        <p class="kk-eyebrow">Dane auta</p>
+        <dl class="kk-post-facts">
+          {carRows.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+          <div><dt>Data publikacji</dt><dd><time datetime={isoDate(date)}>{formatDate(date)}</time></dd></div>
+        </dl>
+      </aside>
+      <div class="kk-article-body kk-post-body">
+        {sections.map((s) => (
+          <>
+            <Fragment set:html={s.html} />
+            {s.photos.length > 0 && (
+              <div class="kk-post-photos">
+                {s.photos.map((p) => (
+                  <figure class:list={{ 'kk-post-wide': p.src.width > p.src.height }}>
+                    <Image src={p.src} alt={p.alt} widths={[480, Math.min(960, p.src.width)]} sizes="(max-width: 900px) 100vw, 640px" />
+                    {p.caption && <figcaption class="kk-fineprint">{p.caption}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            )}
+          </>
+        ))}
+        <p class="kk-post-links">
+          {services.map((s) => <a href={s.href} class="kk-link">{s.label}</a>)}
+          <a class="kk-link" href="/cennik/">Cennik</a>
+          <a class="kk-link" href="/gwarancja/">Gwarancja</a>
+          <a class="kk-link" href="/kontakt/">Kontakt</a>
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <ContactSection />
+</BaseLayout>
+
+<style>
+  .kk-post-facts {
+    margin: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .kk-post-facts dt {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .kk-post-facts dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .kk-post-body :global(h2) {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--navy);
+    margin: 0 0 14px;
+  }
+  .kk-post-body :global(h2:not(:first-child)) {
+    margin-top: 36px;
+  }
+  .kk-post-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--grid-gap);
+    margin: 8px 0 22px;
+  }
+  .kk-post-photos figure {
+    margin: 0;
+  }
+  .kk-post-photos .kk-post-wide {
+    grid-column: 1 / -1;
+  }
+  .kk-post-photos img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius-photo);
+  }
+  .kk-post-photos figcaption {
+    margin-top: 8px;
+  }
+  .kk-post-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+  }
+</style>
+
+<style is:global>
+  .kk-pagehero-title {
+    font-size: clamp(30px, 3.4cqi, 50px);
+  }
+  @container kk (max-width: 760px) {
+    .kk-pagehero-title {
+      font-size: 7.2cqi;
+    }
+  }
+</style>

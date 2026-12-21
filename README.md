@@ -32,7 +32,7 @@ holds every token and `kk-` class. Durable content and design rules are in `AGEN
 ├── src/
 │   ├── layouts/BaseLayout.astro   # <head>, SEO, JSON-LD, fonts, kk-root wrapper + ambient glows
 │   ├── components/                # Szron components (Header, PageHero, CTABanner, cards, sections, …)
-│   ├── pages/                     # one file per route (17 pages incl. /panel/)
+│   ├── pages/                     # one file per route (17 pages incl. /panel/) + /realizacje/
 │   └── styles/                    # szron.css + global.css
 ├── public/
 │   ├── images/                    # photos, product shots; images/brand/ = logos, K mark, snowflakes
