@@ -2,7 +2,7 @@
 title: "Opel Mokka-e nie grzeje i nie chłodzi: wymiana sprężarki, Wrocław"
 description: "Elektryczny Opel Mokka-e bez ogrzewania i klimatyzacji. Wymieniliśmy sprężarkę i auto znów grzeje i chłodzi. Masz podobną usterkę? Zapraszamy na diagnostykę."
 heading: "Opel Mokka-e bez ogrzewania i klimatyzacji: wymiana sprężarki"
-summary: "Wymieniliśmy sprężarkę i auto znów grzeje i chłodzi."
+summary: "W elektrycznej Mokce klimatyzacja i pompa ciepła korzystają z tej samej sprężarki, dlatego jej awaria pozbawiła auto zarówno chłodzenia, jak i ogrzewania."
 intro: "Do naszego serwisu we Wrocławiu trafił elektryczny Opel Mokka-e z usterką, która dokucza o każdej porze roku: w kabinie nie działało ani chłodzenie, ani ogrzewanie. Przyczyną była uszkodzona sprężarka klimatyzacji. Po jej wymianie auto znów grzeje i chłodzi tak, jak powinno."
 date: 2026-12-21
 categories: [klimatyzacja, auta-elektryczne-i-hybrydy]
