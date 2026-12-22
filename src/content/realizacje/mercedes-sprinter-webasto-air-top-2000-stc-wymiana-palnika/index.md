@@ -54,7 +54,7 @@ Naprawa odbyła się w ramach gwarancji producenta, więc klient nic za nią nie
 
 ## Efekt
 
-Po naprawie ogrzewanie przestało dymić. Zawartość CO₂ w spalinach przy pełnym obciążeniu wyniosła 10,5%. Podręcznik warsztatowy Webasto podaje dla tego modelu 10,3 ± 0,5%, więc wynik mieści się w normie. Wszystko zrobiliśmy od ręki i bus mógł ruszyć w trasę. Na wykonane usługi udzielamy 2 lat gwarancji.
+Po naprawie ogrzewanie przestało dymić. Zawartość CO₂ w spalinach przy pełnym obciążeniu wyniosła 10,5%. Podręcznik warsztatowy Webasto podaje dla tego modelu 10,3 ± 0,5%, więc wynik mieści się w normie. Wszystko zrobiliśmy od ręki i bus mógł ruszyć w trasę.
 
 ## Masz podobny problem?
 
