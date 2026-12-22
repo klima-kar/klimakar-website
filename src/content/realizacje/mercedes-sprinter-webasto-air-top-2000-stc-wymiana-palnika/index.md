@@ -1,9 +1,9 @@
 ---
-title: "Webasto dymi: wymiana palnika w Mercedesie Sprinterze, Wrocław"
-description: "Ogrzewanie postojowe Webasto Air Top 2000 STC w Mercedesie Sprinterze dymiło. Wymieniliśmy palnik, usunęliśmy sadzę i zmierzyliśmy CO₂ w spalinach."
-heading: "Webasto dymi: wymiana palnika Air Top 2000 STC w Mercedesie Sprinterze"
-summary: "Ogrzewanie postojowe w busie dymiło, a w środku było pełno sadzy, dlatego oprócz wymiany palnika wyczyściliśmy całe urządzenie i jego układ wydechowy."
-intro: "Do naszego serwisu we Wrocławiu przyjechał Mercedes-Benz Sprinter z 2026 roku, w którym dymiło ogrzewanie postojowe Webasto Air Top 2000 STC. Po rozebraniu urządzenia znaleźliśmy w palniku grubą warstwę sadzy. Wymieniliśmy palnik, wyczyściliśmy ogrzewanie i dymienie ustało. Naprawę zrobiliśmy od ręki, w ramach gwarancji producenta."
+title: "Dymiące Webasto w Mercedesie Sprinterze: wymiana palnika, Wrocław"
+description: "Ogrzewanie postojowe Webasto Air Top 2000 STC w Mercedesie Sprinterze dymiło. Na gwarancji producenta wymieniliśmy palnik, usunęliśmy sadzę i zmierzyliśmy CO₂."
+heading: "Dymiące Webasto Air Top 2000 STC w Mercedesie Sprinterze"
+summary: "Ogrzewanie postojowe w Sprinterze dymiło, a w środku było pełno sadzy, więc oprócz wymiany palnika wyczyściliśmy całe urządzenie i wydech."
+intro: "W Mercedesie Sprinterze z 2026 roku dymiło ogrzewanie postojowe Webasto Air Top 2000 STC, zamontowane wcześniej przez firmę zabudowującą busa jeszcze przed odbiorem auta."
 date: 2026-12-22
 categories: [ogrzewanie-postojowe]
 car:
@@ -34,28 +34,18 @@ photos:
     caption: "Króciec wylotu spalin przed czyszczeniem"
 ---
 
-## Objawy zgłaszane przez klienta
-
-Klient zgłosił, że ogrzewanie postojowe w jego busie dymi. Webasto Air Top 2000 STC to ogrzewanie powietrzne: spala paliwo i ogrzewa powietrze we wnętrzu auta także przy wyłączonym silniku. W tym Sprinterze zamontowała je firma zabudowująca busa, jeszcze przed odbiorem auta.
-
 ## Diagnostyka
 
-Zaczęliśmy od sprawdzenia ogrzewania programem serwisowym Webasto Thermo Test. Program nie pokazał żadnych błędów. Dopiero po wymontowaniu i rozebraniu urządzenia na stole warsztatowym zobaczyliśmy, że w palniku zalega gruba warstwa sadzy. Była też na jego kołnierzu, między żebrami wymiennika ciepła i w króćcu, którym wychodzą spaliny.
+Zaczęliśmy od sprawdzenia urządzenia programem serwisowym Webasto Thermo Test. W pamięci sterownika nie było ani jednego błędu.
 
-Tak zabrudzonego ogrzewania nie warto składać z samym nowym palnikiem. Sadza na żebrach wymiennika utrudnia oddawanie ciepła, a w wydechu zwęża drogę spalin. Dlatego czyszczenie było tu równie ważne jak wymiana części.
+Wymontowaliśmy więc ogrzewanie i rozebraliśmy je na stole warsztatowym. W palniku zalegała gruba warstwa sadzy. Sporo było jej też na kołnierzu, między żebrami wymiennika ciepła i w króćcu wylotu spalin. Przy takim zabrudzeniu sama wymiana palnika nie wystarczy, bo sadza na żebrach pogarsza oddawanie ciepła, a w wydechu zwęża przelot spalin.
 
-## Naprawa
+## Wymiana palnika, czyszczenie i pomiar spalin
 
-Wymieniliśmy palnik na nowy. Z sadzy wyczyściliśmy ogrzewanie oraz jego układ wydechowy. Całość złożyliśmy na nowych uszczelkach i zamontowaliśmy z powrotem w aucie.
+Założyliśmy nowy palnik, wyczyściliśmy z sadzy całe urządzenie i wydech, a następnie złożyliśmy całość na nowych uszczelkach i zamontowaliśmy z powrotem w aucie.
 
-Na koniec zmierzyliśmy zawartość CO₂ w spalinach przy pełnym obciążeniu. Ten pomiar pokazuje, czy paliwo i powietrze spalają się we właściwych proporcjach.
+Po uruchomieniu zmierzyliśmy zawartość CO₂ w spalinach przy pełnym obciążeniu, żeby sprawdzić proporcje paliwa i powietrza. Wyszło 10,5%. Podręcznik warsztatowy Webasto podaje dla tego modelu 10,3 ± 0,5%, więc wynik mieści się w normie, a ogrzewanie przestało dymić.
 
-Naprawa odbyła się w ramach gwarancji producenta, więc klient nic za nią nie zapłacił. Nie miało znaczenia, że ogrzewanie montowała inna firma.
+## Naprawa gwarancyjna
 
-## Efekt
-
-Po naprawie ogrzewanie przestało dymić. Zawartość CO₂ w spalinach przy pełnym obciążeniu wyniosła 10,5%. Podręcznik warsztatowy Webasto podaje dla tego modelu 10,3 ± 0,5%, więc wynik mieści się w normie. Wszystko zrobiliśmy od ręki i bus mógł ruszyć w trasę.
-
-## Masz podobny problem?
-
-Jeśli ogrzewanie postojowe w Twoim samochodzie dymi, nie odkładaj wizyty w serwisie. Jesteśmy autoryzowanym serwisem Webasto i Eberspächer, wykonujemy naprawy gwarancyjne i pogwarancyjne, także wtedy, gdy ogrzewanie zamontował ktoś inny. Najpierw sprawdzimy, co się dzieje, a potem powiemy Ci, co trzeba zrobić.
+Całą naprawę wykonaliśmy od ręki w ramach gwarancji producenta, więc klient nic za nią nie zapłacił. Jako autoryzowany serwis Webasto i Eberspächer we Wrocławiu realizujemy naprawy gwarancyjne i pogwarancyjne niezależnie od tego, kto wcześniej montował ogrzewanie postojowe.
