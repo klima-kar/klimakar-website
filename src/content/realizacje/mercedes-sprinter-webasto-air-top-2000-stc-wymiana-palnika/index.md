@@ -1,6 +1,6 @@
 ---
 title: "Webasto dymi: wymiana palnika w Mercedesie Sprinterze, Wrocław"
-description: "Ogrzewanie postojowe Webasto Air Top 2000 STC w Mercedesie Sprinterze dymiło. Wymieniliśmy palnik, usunęliśmy sadzę i zmierzyliśmy CO2 w spalinach."
+description: "Ogrzewanie postojowe Webasto Air Top 2000 STC w Mercedesie Sprinterze dymiło. Wymieniliśmy palnik, usunęliśmy sadzę i zmierzyliśmy CO₂ w spalinach."
 heading: "Webasto dymi: wymiana palnika Air Top 2000 STC w Mercedesie Sprinterze"
 summary: "Ogrzewanie postojowe w busie dymiło, a w środku było pełno sadzy, dlatego oprócz wymiany palnika wyczyściliśmy całe urządzenie i jego układ wydechowy."
 intro: "Do naszego serwisu we Wrocławiu przyjechał Mercedes-Benz Sprinter z 2026 roku, w którym dymiło ogrzewanie postojowe Webasto Air Top 2000 STC. Po rozebraniu urządzenia znaleźliśmy w palniku grubą warstwę sadzy. Wymieniliśmy palnik, wyczyściliśmy ogrzewanie i dymienie ustało. Naprawę zrobiliśmy od ręki, w ramach gwarancji producenta."
@@ -48,13 +48,13 @@ Tak zabrudzonego ogrzewania nie warto składać z samym nowym palnikiem. Sadza n
 
 Wymieniliśmy palnik na nowy. Z sadzy wyczyściliśmy ogrzewanie oraz jego układ wydechowy. Całość złożyliśmy na nowych uszczelkach i zamontowaliśmy z powrotem w aucie.
 
-Na koniec zmierzyliśmy zawartość CO2 w spalinach przy pełnym obciążeniu. Ten pomiar pokazuje, czy paliwo i powietrze spalają się we właściwych proporcjach.
+Na koniec zmierzyliśmy zawartość CO₂ w spalinach przy pełnym obciążeniu. Ten pomiar pokazuje, czy paliwo i powietrze spalają się we właściwych proporcjach.
 
 Naprawa odbyła się w ramach gwarancji producenta, więc klient nic za nią nie zapłacił. Nie miało znaczenia, że ogrzewanie montowała inna firma.
 
 ## Efekt
 
-Po naprawie ogrzewanie przestało dymić. Zawartość CO2 w spalinach przy pełnym obciążeniu wyniosła 10,5%. Podręcznik warsztatowy Webasto podaje dla tego modelu 10,3 ± 0,5%, więc wynik mieści się w normie. Wszystko zrobiliśmy od ręki i bus mógł ruszyć w trasę. Na wykonane usługi udzielamy 2 lat gwarancji.
+Po naprawie ogrzewanie przestało dymić. Zawartość CO₂ w spalinach przy pełnym obciążeniu wyniosła 10,5%. Podręcznik warsztatowy Webasto podaje dla tego modelu 10,3 ± 0,5%, więc wynik mieści się w normie. Wszystko zrobiliśmy od ręki i bus mógł ruszyć w trasę. Na wykonane usługi udzielamy 2 lat gwarancji.
 
 ## Masz podobny problem?
 
