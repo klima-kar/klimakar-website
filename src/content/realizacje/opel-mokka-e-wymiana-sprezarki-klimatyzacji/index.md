@@ -1,9 +1,9 @@
 ---
-title: "Opel Mokka-e nie grzeje i nie chłodzi: wymiana sprężarki, Wrocław"
-description: "Elektryczny Opel Mokka-e bez ogrzewania i klimatyzacji. Wymieniliśmy sprężarkę i auto znów grzeje i chłodzi. Masz podobną usterkę? Zapraszamy na diagnostykę."
+title: "Opel Mokka-e bez ogrzewania i klimy: wymiana sprężarki, Wrocław"
+description: "Elektryczny Opel Mokka-e bez ogrzewania i klimatyzacji. Wymieniliśmy sprężarkę Valeo z olejem PAG VC100YF i sprawdziliśmy oba tryby we Wrocławiu."
 heading: "Opel Mokka-e bez ogrzewania i klimatyzacji: wymiana sprężarki"
-summary: "Klimatyzacja i pompa ciepła mają w tym aucie wspólną sprężarkę, dlatego po jej wymianie sprawdziliśmy zarówno chłodzenie, jak i ogrzewanie."
-intro: "Do naszego serwisu we Wrocławiu trafił elektryczny Opel Mokka-e z usterką, która dokucza o każdej porze roku: w kabinie nie działało ani chłodzenie, ani ogrzewanie. Przyczyną była uszkodzona sprężarka klimatyzacji. Po jej wymianie auto znów grzeje i chłodzi tak, jak powinno."
+summary: "Klimatyzacja i pompa ciepła korzystają tu z tej samej sprężarki, więc po jej wymianie sprawdziliśmy i chłodzenie, i ogrzewanie."
+intro: "Elektryczny Opel Mokka-e trafił do nas z podwójną usterką: w kabinie nie działało ani chłodzenie, ani ogrzewanie."
 date: 2026-12-21
 categories: [klimatyzacja, auta-elektryczne-i-hybrydy]
 car:
@@ -17,35 +17,29 @@ cover:
 photos:
   - src: ./opel-mokka-e-sprezarka-klimatyzacji-zlacze-wysokiego-napiecia.jpeg
     alt: "Elektryczna sprężarka klimatyzacji w Oplu Mokka-e z pomarańczowym złączem wysokiego napięcia"
-    section: "Naprawa"
+    section: "Diagnostyka i wymiana sprężarki"
   - src: ./opel-mokka-e-elektryczna-sprezarka-klimatyzacji-valeo.jpeg
     alt: "Elektryczna sprężarka klimatyzacji Valeo z Opla Mokka-e"
-    section: "Naprawa"
+    section: "Diagnostyka i wymiana sprężarki"
   - src: ./opel-mokka-e-sprezarka-valeo-tabliczka-olej-pag-vc100yf.jpeg
     alt: "Tabliczka znamionowa sprężarki Valeo z Opla Mokka-e z oznaczeniem oleju PAG VC100YF"
-    section: "Naprawa"
+    section: "Diagnostyka i wymiana sprężarki"
 ---
 
-## Objawy zgłaszane przez klienta
+## Jedna sprężarka, dwa tryby
 
-Klient zgłosił, że klimatyzacja przestała chłodzić, a ogrzewanie nie grzeje kabiny. W samochodzie elektrycznym to szczególnie uciążliwe: zimą zaparowują szyby, a latem w kabinie szybko robi się bardzo gorąco.
+Mokka-e nie ma silnika spalinowego, od którego można odebrać ciepło. Wnętrze ogrzewa pompa ciepła, korzystająca z tego samego obiegu czynnika chłodniczego co klimatyzacja. Obieg napędza elektryczna sprężarka zasilana wysokim napięciem, więc gdy przestaje działać, auto traci jednocześnie chłodzenie i ogrzewanie.
 
-## Dlaczego jedna usterka wyłączyła i klimę, i ogrzewanie?
+## Diagnostyka i wymiana sprężarki
 
-Elektryczna Mokka nie ma silnika spalinowego, którego ciepło mogłoby ogrzać kabinę. Do ogrzewania wykorzystuje pompę ciepła, czyli ten sam obieg czynnika chłodniczego, który latem chłodzi wnętrze. Sercem tego układu jest elektryczna sprężarka zasilana wysokim napięciem. Gdy sprężarka przestaje działać, pompa ciepła nie ma czym pracować i auto traci zarówno chłodzenie, jak i ogrzewanie.
+Sprawdziliśmy układ klimatyzacji oraz elektronikę auta. Diagnoza wykazała uszkodzenie sprężarki. Gdy klient poznał przyczynę i koszt, zdecydował się na naprawę.
 
-## Diagnostyka
+W tej Mokce-e zamontowana jest elektryczna sprężarka Valeo. Olej krąży w niej także przez silnik elektryczny w samej sprężarce, więc musi być dokładnie taki, jak przewiduje producent. Niewłaściwy albo zanieczyszczony olej potrafi uszkodzić nową sprężarkę. Na tabliczce znamionowej tej sprężarki jest oznaczenie PAG VC100YF i taki olej zastosowaliśmy, pilnując czystości układu.
 
-Naprawę zaczęliśmy od diagnostyki układu klimatyzacji i elektroniki auta. Diagnoza wykazała uszkodzenie sprężarki klimatyzacji. Dzięki temu klient wiedział, co dokładnie jest do zrobienia i ile to będzie kosztować, zanim zdecydował o naprawie.
+Po montażu osuszyliśmy układ próżnią i napełniliśmy go fabryczną ilością czynnika.
 
-## Naprawa
+## Sprawdzenie po naprawie
 
-Wymieniliśmy sprężarkę klimatyzacji. W elektrycznej sprężarce olej krąży także przez silnik zasilany wysokim napięciem, dlatego musi to być dokładnie ten olej, który przewiduje producent. W tej Mokce-e pracuje elektryczna sprężarka Valeo, a producent wskazuje na jej tabliczce znamionowej olej PAG VC100YF. Pomyłka w doborze oleju albo jego zanieczyszczenie może uszkodzić nową sprężarkę, dlatego przy takich naprawach pilnujemy właściwego oleju i czystości układu. Po montażu układ został osuszony próżnią, napełniony fabryczną ilością czynnika i sprawdzony.
+Przed oddaniem auta przetestowaliśmy oba tryby pracy. Klimatyzacja chłodzi, a pompa ciepła znów ogrzewa kabinę. Na wykonaną naprawę udzielamy 24 miesięcy gwarancji.
 
-## Efekt
-
-Po naprawie klimatyzacja chłodzi, a ogrzewanie grzeje kabinę. Sprawdziliśmy działanie obu trybów przed oddaniem auta. Na wykonaną naprawę udzielamy 2 lat gwarancji.
-
-## Masz podobny problem?
-
-Jeśli Twój samochód elektryczny lub hybrydowy nie grzeje, nie chłodzi albo klimatyzacja działa słabiej niż kiedyś, zapraszamy na diagnostykę. Zajmujemy się klimatyzacją samochodową od lat, obsługujemy układy z czynnikiem R134a, R1234yf i R744 (CO₂), także w autach elektrycznych i hybrydowych. Najpierw diagnoza, potem Twoja decyzja: zanim cokolwiek naprawimy, dowiesz się, co jest uszkodzone i ile kosztuje naprawa.
+We Wrocławiu serwisujemy układy klimatyzacji i pomp ciepła w autach elektrycznych oraz hybrydowych. Zanim cokolwiek wymienimy, stawiamy diagnozę i podajemy koszt naprawy.
