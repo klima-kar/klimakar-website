@@ -37,6 +37,6 @@ Sterownik Webasto z wyświetlaczem i pokrętłem umieściliśmy w desce rozdziel
 
 ## Montaż według instrukcji Webasto
 
-Prace wykonaliśmy zgodnie z instrukcją Webasto dla VW Craftera i MAN TGE od 2025 roku. Dokumentacja producenta dla tego auta zwraca uwagę między innymi na zabezpieczenie wyciętych w nadwoziu otworów i ich krawędzi przed korozją oraz ochronę przewodu paliwowego i wiązki pompy przed kamieniami i przetarciem. Obejmuje też końcowe sprawdzenie przewodów, opasek i połączeń elektrycznych oraz pierwsze uruchomienie z diagnostyką Webasto.
+Prace wykonaliśmy zgodnie z instrukcją Webasto dla VW Craftera i MAN TGE od 2025 roku. Przy każdym montażu trzymamy się wytycznych producenta, zarówno ogólnych, jak i tych dla konkretnego modelu, i opieramy się na własnym doświadczeniu. Instrukcja nie zawsze pokrywa się z tym, co zastajemy w aucie: po kolejnym liftingu albo przy innym wyposażeniu w przewidzianym miejscu może już być coś innego. Trzeba wtedy wiedzieć, jak ominąć taką kolizję i dobrze poprowadzić instalację.
 
 Jako autoryzowany serwis Webasto widzimy w warsztacie auta z wadami po montażu wykonanym gdzie indziej, dlatego pilnujemy tych wytycznych przy własnych realizacjach. Na montaż udzielamy 24 miesięcy gwarancji.
