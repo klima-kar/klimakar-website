@@ -27,7 +27,7 @@ const scopeIfNeeded = [
 ];
 const check = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>';
 
-const securedAccessNote = { text: '+ 100 zł, jeśli wymagana jest autoryzacja dostępu serwisowego (SFD / SGW) →', href: '#diagnostyka' };
+const securedAccessNote = { text: `+ ${prices.securedAccess}, jeśli wymagana jest autoryzacja dostępu serwisowego (SFD / SGW) →`, href: '#diagnostyka' };
 
 const refrigerants = [
   { code: 'R134a', cars: 'Auta od 1993 r. do 2014 r. i niektóre po 2014 r.', price: prices.acServiceFrom, extra: '+ 40 zł/100 g powyżej 50 g', service: 'Serwis układu, uzupełnienie czynnika R134a, oleju i barwnika UV.' },
@@ -50,7 +50,7 @@ const groups = [
     id: 'diagnostyka',
     title: 'Diagnostyka usterek',
     rows: [
-      { service: 'Diagnostyka komputerowa / Diagnostyka szczelności klimatyzacji', detail: 'Diagnostyka komputerowa: + 100 zł, jeśli wymagana jest autoryzacja dostępu serwisowego (SFD / SGW).', price: prices.acDiagnostics },
+      { service: 'Diagnostyka komputerowa / Diagnostyka szczelności klimatyzacji', detail: `Diagnostyka komputerowa: + ${prices.securedAccess}, jeśli wymagana jest autoryzacja dostępu serwisowego (SFD / SGW).`, price: prices.acDiagnostics },
       { service: 'Diagnostyka kompresora na hamowni', price: '250 zł' },
       {
         service: 'Autoryzacja dostępu serwisowego do sterowników pojazdu (SFD / SGW)',
@@ -59,7 +59,7 @@ const groups = [
           label: 'Co obejmuje opłata?',
           text: 'Certyfikowane połączenie online z serwerem producenta oraz wykonanie wymaganych procedur diagnostycznych (m.in. komputerowe wysterowanie zaworów układu klimatyzacji, pompy ciepła i chłodzenia baterii przed napełnieniem czynnika oraz kasowanie błędów po serwisie).',
         },
-        price: '100 zł',
+        price: prices.securedAccess,
       },
     ],
   },

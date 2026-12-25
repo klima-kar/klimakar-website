@@ -17,6 +17,7 @@ const broken = [
   ['ul. Grota Roweckiego 129'],
   ['Mamy duży parking.'],
   ['Zamontujemy części klienta.'],
+  ['Naprawiamy skraplacze i parowniki.'],
   ['Godzina pracy zużywa paliwo za 3 zł.'],
   ['Zapraszamy!'],
   ['Zimą grzejemy ❄️'],
@@ -32,6 +33,7 @@ const correct = [
   ['Układy na R12 napełniamy zamiennikiem albo przerabiamy na R134a (retrofit).'],
   ['Uzupełnienie oleju i barwnika UV (w układach R744 bez barwnika).'],
   ['Nie montujemy części powierzonych przez klientów.'],
+  ['Naprawa przewodów, wymiana chłodnic i parowników, regeneracja sprężarek.'],
   ['Pobiera od 0,1 do 0,27 litra paliwa na godzinę pracy.'],
   ['Producenci części często dają tylko 12 miesięcy — u nas zawsze 24 miesiące gwarancji.'],
 ];

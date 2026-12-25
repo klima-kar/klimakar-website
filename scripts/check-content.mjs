@@ -135,7 +135,7 @@ function checkRealizacje() {
     const source = readFileSync(join(where, 'index.md'), 'utf8');
     for (const [pattern, what] of privateData) {
       const found = source.match(pattern);
-      if (found) report(where, `looks like ${what}: "${found[0]}"; entries carry no private or contact data`);
+      if (found) report(where, `looks like ${what}: "${found[0]}"; remove private and contact data and keep the rest of the received text word for word`);
     }
     if (/^# /m.test(source.replace(/^---[\s\S]*?\n---/, ''))) report(where, 'no H1 in the body; the "heading" field is the H1');
     for (const sentence of source.split(/(?<=[.?])\s+|\n+/).map((s) => s.trim()).filter((s) => s.length > 60)) {
@@ -146,7 +146,7 @@ function checkRealizacje() {
       if (!/^[a-z0-9-]+\.(?:jpe?g|png|webp)$/.test(photo)) report(where, `${photo}: photo names are lowercase a-z, 0-9 and hyphens`);
       if (!source.includes(`./${photo}`)) report(where, `${photo} is not used in index.md`);
       const bytes = readFileSync(join(where, photo));
-      if (['Exif\0\0', 'EXIF', 'eXIf'].some((marker) => bytes.includes(marker, 0, 'latin1'))) report(where, `${photo} carries EXIF (possibly GPS); ask for a clean copy, never re-encode it yourself`);
+      if (['Exif\0\0', 'EXIF', 'eXIf'].some((marker) => bytes.includes(marker, 0, 'latin1'))) report(where, `${photo} carries EXIF (possibly GPS); leave it out and ask for a clean copy, do not strip or re-encode it yourself`);
     }
   }
 }
@@ -156,6 +156,17 @@ const strayStyles = [
   [/prefers-color-scheme|data-theme|kk-theme/, 'the design has no dark mode'],
   [/@tailwind|@apply/, 'no Tailwind; use the kk- classes'],
 ];
+
+const PRICE_SOURCES = /(?:data\/ceny\.ts|pages\/(?:cennik|dezynfekcja-bg)\.astro)$/;
+
+function checkPriceLiterals() {
+  for (const dir of ['src', 'sites']) {
+    for (const name of readdirSync(dir, { recursive: true }).filter((f) => /\.(?:astro|ts)$/.test(f) && !PRICE_SOURCES.test(f))) {
+      const found = readFileSync(join(dir, name), 'utf8').match(/\d[\d ]* ?zł/);
+      if (found) report(join(dir, name), `price "${found[0]}" typed by hand; use prices from src/data/ceny.ts`);
+    }
+  }
+}
 
 function checkStyles() {
   for (const dir of ['src', 'sites']) {
@@ -201,6 +212,7 @@ for (const [url, pattern] of Object.entries(otherBrandPhotos)) {
 }
 checkRealizacje();
 checkStyles();
+checkPriceLiterals();
 
 if (errors.length) {
   console.error(errors.join('\n'));
