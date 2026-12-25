@@ -32,27 +32,32 @@ function inspect() {
     if (!visible(el)) continue;
     if (el.style.fontSize) problems.push(`heading ${quote(el)} does not fit and was shrunk; add a soft hyphen: {"Bezpieczeń\\u00ADstwo"}`);
   }
-  const clipped = (el) => {
+  const clipperOf = (el) => {
     for (let p = el.parentElement; p; p = p.parentElement) {
-      const style = getComputedStyle(p);
-      if (style.overflowX !== 'visible' && p.clientWidth < width) return true;
+      if (getComputedStyle(p).overflowX !== 'visible' && p.clientWidth < width) return p;
     }
-    return false;
+    return null;
   };
+  const cutOff = (box, clipper) => /hidden|clip/.test(getComputedStyle(clipper).overflowX) && box.right > clipper.getBoundingClientRect().right + 1;
   const walker = document.createTreeWalker(document.querySelector('.kk-root') ?? document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const el = walker.currentNode.parentElement;
-    if (!walker.currentNode.data.trim() || el.closest('script, style, [aria-hidden="true"]') || !visible(el) || clipped(el)) continue;
+    if (!walker.currentNode.data.trim() || el.closest('script, style, [aria-hidden="true"]') || !visible(el)) continue;
     const range = document.createRange();
     range.selectNodeContents(walker.currentNode);
     const box = range.getBoundingClientRect();
+    const clipper = clipperOf(el);
+    if (clipper) {
+      if (box.width && cutOff(box, clipper)) problems.push(`text ${quote(el)} is cut off`);
+      continue;
+    }
     if (box.width && (box.right > width + 1 || box.left < -1)) problems.push(`text ${quote(el)} leaves the screen`);
     const card = el.closest('.kk-card, .kk-frost');
     if (card && box.width && box.right > card.getBoundingClientRect().right + 1) problems.push(`text ${quote(el)} overflows its card`);
   }
 
   for (const el of document.querySelectorAll('main *, footer *')) {
-    if (el.closest('svg, [aria-hidden="true"]') || !visible(el) || clipped(el)) continue;
+    if (el.closest('svg, [aria-hidden="true"]') || !visible(el) || clipperOf(el)) continue;
     if (el.getBoundingClientRect().right > width + 1) {
       problems.push(`<${el.localName} class="${el.className}"> is wider than the screen`);
       break;
@@ -82,7 +87,7 @@ for (const root of siteDirs) {
 }
 
 // WHY: GitHub runners ship Chrome; the Playwright image in compose.dev.yml ships its own Chromium.
-const browser = await chromium.launch({ channel: process.env.CI ? 'chrome' : undefined });
+const browser = await chromium.launch({ channel: process.env.GITHUB_ACTIONS ? 'chrome' : undefined });
 const queue = [...jobs];
 await Promise.all(
   Array.from({ length: PARALLEL_PAGES }, async () => {
@@ -92,7 +97,7 @@ await Promise.all(
       const page = await context.newPage();
       page.on('pageerror', (error) => errors.push(`${job.where}: script error: ${error.message}`));
       await page.goto(job.address, { waitUntil: 'load' });
-      if (!(await page.evaluate(() => document.fonts.ready.then(() => document.fonts.check('600 20px Unbounded'))))) throw new Error('the web fonts did not load; the measurements would be wrong');
+      if (!(await page.evaluate(() => document.fonts.ready.then(() => ['Unbounded', 'Onest'].every((name) => [...document.fonts].some((f) => f.family.includes(name) && f.status === 'loaded')))))) throw new Error('the web fonts did not load; the measurements would be wrong');
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: width < 800 ? 844 : 900 });
         await page.waitForTimeout(REFIT_MS);
