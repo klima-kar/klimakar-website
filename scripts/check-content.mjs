@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { copyProblems } from './lib/copy-rules.mjs';
-import { attrValues, htmlFiles, markupOnly, pageUrlOf, siteDirs } from './lib/built-html.mjs';
+import { attrValues, htmlFiles, htmlTokens, markupOnly, pageUrlOf, siteDirs } from './lib/built-html.mjs';
 
 const errors = [];
 const report = (where, message) => errors.push(`${where}: ${message}`);
@@ -14,14 +14,14 @@ const decodeEntities = (s) =>
     .replace(/&(\w+);/g, (m, name) => ENTITIES[name] ?? m);
 const plain = (s) => decodeEntities(s).replace(/\u00AD/g, '').replace(/\u00A0/g, ' ');
 
+const INLINE_TAG = /^<\/?(?:strong|em|b|i|a|sub|sup|wbr)\b/i;
+const tokenText = (token) => {
+  if (!/^<./.test(token)) return token;
+  if (/^<(?:style|svg)\b/i.test(token) || INLINE_TAG.test(token)) return '';
+  return /^<\/?span\b/i.test(token) ? ' ' : '\n';
+};
 const visibleText = (html) =>
-  plain(
-    html
-      .replace(/<(style|svg)\b[\s\S]*?<\/\1>/gi, '')
-      .replace(/<\/?(?:strong|em|b|i|a|sub|sup|wbr)\b[^>]*>/gi, '')
-      .replace(/<\/?span\b[^>]*>/gi, ' ')
-      .replace(/<[^>]+>/g, '\n'),
-  )
+  plain(htmlTokens(html).map(tokenText).join(''))
     .replace(/[ \t]+/g, ' ')
     .replace(/ ?\n[\s]*/g, '\n');
 
