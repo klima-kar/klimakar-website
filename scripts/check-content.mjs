@@ -34,7 +34,7 @@ const metaText = (html) =>
     .map(plain)
     .join('\n');
 
-const amountsIn = (text) => [...text.matchAll(/(\d[\d ]*(?:[.,]\d+)?) ?(zł|€)/g)].map((m) => `${m[1].replace(/ /g, '')} ${m[2]}`);
+const amountsIn = (text) => [...text.matchAll(/(\d[\d ]*(?:[.,]\d+)?) ?(zł|€)(?!\p{L})/gu)].map((m) => `${m[1].replace(/ /g, '')} ${m[2]}`);
 const amountsOffPriceList = { any: ['129 zł', '35 €'], '/dezynfekcja-bg/': ['129 zł', '219 zł', '299 zł', '49 zł'] };
 
 const main = 'dist';
@@ -59,7 +59,7 @@ function checkPage(root, file) {
   const isPanel = root === main && url === '/panel/';
 
   const noindex = /<meta\b[^>]*noindex/i.test(html);
-  if (noindex !== (isPanel || process.env.PUBLIC_NOINDEX === 'true')) report(where, noindex ? 'has noindex; only /panel/ may' : '/panel/ must keep its noindex');
+  if (noindex !== (isPanel || process.env.PUBLIC_NOINDEX === 'true')) report(where, noindex ? 'has noindex; only /panel/ and the preview build may' : 'noindex is missing');
   if (isPanel) return;
 
   const headings = html.match(/<h1\b/gi)?.length ?? 0;
@@ -83,7 +83,7 @@ function checkPage(root, file) {
 
   const text = visibleText(html);
   for (const problem of copyProblems(`${text}\n${metaText(html)}`, url)) report(where, problem);
-  for (const m of html.matchAll(/(?:aktualne|cena) na dzień\s*([\s\S]{0,40})/g)) {
+  for (const m of html.matchAll(/(?:aktualne|cena) na dzień\s*([\s\S]{0,40})/gi)) {
     if (!/^<span[^>]*data-today/.test(m[1])) report(where, '"aktualne na dzień" must be followed by <Today />');
   }
   const allowed = [...amountsOffPriceList.any, ...(amountsOffPriceList[url] ?? [])];
@@ -96,10 +96,17 @@ function checkPage(root, file) {
       if (count > 1) report(where, `${count} ${variant} cards in one grid, at most one`);
     }
   }
+  if (url === '/dezynfekcja/' && root === main) {
+    const withoutNote = html.replace(/<p class="kk-fineprint"[^>]*>[^<]*ozonow[^<]*<\/p>/i, '');
+    if (/ozon(?:ow|uj)/i.test(withoutNote)) report(where, 'ozonowanie is one kk-fineprint line, not promoted');
+  }
+  if (/data-theme/.test(html)) report(where, 'the design has no dark mode');
+  if (root === main && url === '/' && /DEFA|TUNAP/.test(html.match(/class="[^"]*kk-about-text[\s\S]*?<\/section>/)?.[0] ?? '')) report(where, 'the About section names only the Webasto and Eberspächer authorisations');
   if (/youtube|youtu\.be/i.test(html)) report(where, 'no YouTube films');
-  const lastActive = html.lastIndexOf('kk-frost kk-card kk-product"');
-  const firstRetired = html.indexOf('kk-product--retired"');
-  if (firstRetired !== -1 && lastActive > firstRetired) report(where, 'retired products come last');
+  for (const grid of html.split('class="kk-products"').slice(1).map((rest) => rest.split('</section>')[0])) {
+    const firstRetired = grid.indexOf('kk-product--retired');
+    if (firstRetired !== -1 && grid.lastIndexOf('kk-frost kk-card kk-product"') > firstRetired) report(where, 'retired products come last');
+  }
 }
 
 const otherBrands = {
@@ -123,7 +130,7 @@ function checkBrandSite(root) {
 const REALIZACJE = 'src/content/realizacje';
 const privateData = [
   [/\b(?=[A-HJ-NPR-Z0-9]*\d)(?=[A-HJ-NPR-Z0-9]*[A-Z])[A-HJ-NPR-Z0-9]{17}\b/, 'a VIN'],
-  [/\b[A-Z]{2,3} (?=[A-Z0-9]*\d)[A-Z0-9]{4,5}\b/, 'a number plate'],
+  [/\b(?!(?:BMW|DAF|DIN|DO|DOT|DTC|ECE|EU|ISO|KIA|MAN|MY|OD|PAG|SAE|VDA|VW) )[A-Z]{2,3} (?=[A-Z0-9]*\d)[A-Z0-9]{4,5}\b/, 'a number plate'],
   [/(?:\+48 ?)?\b\d{3}[ -]?\d{3}[ -]?\d{3}\b|\b\d{2} \d{3} \d{2} \d{2}\b/, 'a phone number'],
   [/[\w.+-]+@[\w-]+\.\w+/, 'an e-mail address'],
 ];
@@ -139,7 +146,7 @@ function checkRealizacje() {
     }
     if (/^# /m.test(source.replace(/^---[\s\S]*?\n---/, ''))) report(where, 'no H1 in the body; the "heading" field is the H1');
     for (const sentence of source.split(/(?<=[.?])\s+|\n+/).map((s) => s.trim()).filter((s) => s.length > 60)) {
-      if (sentences.has(sentence)) report(where, `reuses a sentence from ${sentences.get(sentence)}: "${sentence.slice(0, 80)}…"; each entry is its own text`);
+      if (sentences.has(sentence) && sentences.get(sentence) !== slug) report(where, `reuses a sentence from ${sentences.get(sentence)}: "${sentence.slice(0, 80)}…"; each entry is its own text`);
       sentences.set(sentence, slug);
     }
     for (const photo of readdirSync(where).filter((f) => f !== 'index.md')) {
@@ -152,7 +159,7 @@ function checkRealizacje() {
 }
 
 const strayStyles = [
-  [/#(?!000\b)[0-9a-f]{3,8}\b(?=[^{}]*;)|\b(?:rgb|hsl|oklch)a?\([^)]*\)/i, 'colours come from the tokens in src/styles/szron.css'],
+  [/#(?!000\b)[0-9a-f]{3,8}\b(?=[^{}]*[;}])|\b(?:rgb|hsl|oklch)a?\([^)]*\)/i, 'colours come from the tokens in src/styles/szron.css'],
   [/prefers-color-scheme|data-theme|kk-theme/, 'the design has no dark mode'],
   [/@tailwind|@apply/, 'no Tailwind; use the kk- classes'],
 ];
@@ -162,7 +169,7 @@ const PRICE_SOURCES = /(?:data\/ceny\.ts|pages\/(?:cennik|dezynfekcja-bg)\.astro
 function checkPriceLiterals() {
   for (const dir of ['src', 'sites']) {
     for (const name of readdirSync(dir, { recursive: true }).filter((f) => /\.(?:astro|ts)$/.test(f) && !PRICE_SOURCES.test(f))) {
-      const found = readFileSync(join(dir, name), 'utf8').match(/\d[\d ]* ?zł/);
+      const found = readFileSync(join(dir, name), 'utf8').match(/\d[\d ]*[ \u00A0]?zł(?!\p{L})/u);
       if (found) report(join(dir, name), `price "${found[0]}" typed by hand; use prices from src/data/ceny.ts`);
     }
   }
