@@ -1,18 +1,11 @@
-import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join, posix } from 'node:path';
+import { attr, attrValues, htmlFiles, markupOnly, pageUrlOf, siteDirs } from './lib/built-html.mjs';
 
-const dirs = process.argv.slice(2).length ? process.argv.slice(2) : ['dist', 'dist-webasto', 'dist-eberspaecher'];
+const dirs = process.argv.slice(2).length ? process.argv.slice(2) : siteDirs;
 const errors = [];
 let pagesChecked = 0;
 let linksChecked = 0;
-
-function* htmlFiles(dir) {
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const path = join(dir, entry.name);
-    if (entry.isDirectory()) yield* htmlFiles(path);
-    else if (entry.name.endsWith('.html')) yield path;
-  }
-}
 
 function resolveFile(root, urlPath) {
   const rel = urlPath.replace(/^\/+/, '');
@@ -21,23 +14,19 @@ function resolveFile(root, urlPath) {
   return candidates.find((p) => existsSync(p) && statSync(p).isFile()) ?? null;
 }
 
-const markupOnly = (html) => html.replace(/<!--[\s\S]*?-->/g, '').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
-const attr = (names) => new RegExp(`\\s(?:${names})\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`, 'gi');
-
 const idCache = new Map();
 function idsOf(file) {
   if (!idCache.has(file)) {
     const html = markupOnly(readFileSync(file, 'utf8'));
-    const ids = [...html.matchAll(attr('id'))].map((m) => m[1] ?? m[2] ?? m[3]);
-    const anchorNames = [...html.matchAll(/<a\b[^>]*>/gi)].flatMap((tag) => [...tag[0].matchAll(attr('name'))].map((m) => m[1] ?? m[2] ?? m[3]));
+    const ids = attrValues(html, 'id');
+    const anchorNames = [...html.matchAll(/<a\b[^>]*>/gi)].flatMap((tag) => attrValues(tag[0], 'name'));
     idCache.set(file, new Set([...ids, ...anchorNames]));
   }
   return idCache.get(file);
 }
 
 function references(html) {
-  const refs = [];
-  for (const m of html.matchAll(attr('href|src|poster|data-src'))) refs.push(m[1] ?? m[2] ?? m[3]);
+  const refs = attrValues(html, 'href|src|poster|data-src');
   for (const m of html.matchAll(attr('srcset'))) {
     for (const part of (m[1] ?? m[2] ?? m[3]).split(',')) refs.push(part.trim().split(/\s+/)[0]);
   }
@@ -60,7 +49,7 @@ for (const root of dirs) {
   }
   for (const file of htmlFiles(root)) {
     pagesChecked++;
-    const pageUrl = '/' + posix.relative(root, file).split(/[\\/]/).join('/').replace(/(^|\/)index\.html$/, '$1');
+    const pageUrl = pageUrlOf(root, file);
     const html = markupOnly(readFileSync(file, 'utf8'));
     for (const raw of references(html)) {
       const ref = raw.replace(/&amp;/g, '&').trim();

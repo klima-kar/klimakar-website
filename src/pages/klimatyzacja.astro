@@ -6,6 +6,7 @@ import ServiceCard from '../components/ServiceCard.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
 import CTABanner from '../components/CTABanner.astro';
 import RealizacjeBlock from '../components/RealizacjeBlock.astro';
+import { prices } from '../data/ceny';
 import { Columns4, Wind, Search, Zap, Wrench, ShieldCheck, AudioWaveform, Layers, Droplet, CalendarCheck, BadgeCheck } from 'lucide-astro';
 
 const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' };
@@ -34,11 +35,11 @@ const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' };
         text="Mamy na miejscu duży wybór filtrów kabinowych — wymienimy od ręki, bez czekania na dostawę.">
         <Columns4 {...icon} />
       </ServiceCard>
-      <ServiceCard title="Napełnianie i serwis układu" chip="od 250 zł" href="/cennik/#klimatyzacja"
+      <ServiceCard title="Napełnianie i serwis układu" chip={`od ${prices.acServiceFrom}`} href="/cennik/#klimatyzacja"
         text="Odzysk czynnika, wykonanie próżni, kontrola szczelności, napełnienie czystym czynnikiem R134a, R1234yf lub R744, a w układach na R12 zamiennikiem. Kontrola ciśnienia podczas pracy. Uzupełnienie oleju i barwnika UV (w układach R744 bez barwnika).">
         <Wind {...icon} />
       </ServiceCard>
-      <ServiceCard title="Diagnostyka i test szczelności" chip="250 zł"
+      <ServiceCard title="Diagnostyka i test szczelności" chip={prices.acDiagnostics}
         text="Elektroniczne testy szczelności układu z użyciem wykrywacza nieszczelności i barwnika UV. Diagnostyka komputerowa. Diagnostyka kompresora na hamowni.">
         <Search {...icon} />
       </ServiceCard>
@@ -51,11 +52,11 @@ const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' };
         text="Uszkodzone elementy wymieniamy na nowe. Gdy nowa część nie wchodzi w grę, regenerujemy sprężarki wszystkich marek — uszczelnienie, regeneracja kompletnego sprzęgła, płukanie układu z opiłków po zatarciu kompresora.">
         <Wrench {...icon} />
       </ServiceCard>
-      <ServiceCard title="Dezynfekcja TUNAP" chip="250 zł" href="/tunap/"
+      <ServiceCard title="Dezynfekcja TUNAP" chip={prices.tunap} href="/tunap/"
         text="Preparat podajemy lancą natryskową bezpośrednio na parownik. Dzięki temu to najskuteczniejsza metoda usuwania grzybów, pleśni i bakterii z układu klimatyzacji.">
         <ShieldCheck {...icon} />
       </ServiceCard>
-      <ServiceCard title={"Dezynfekcja ultra\u00ADdźwiękowa"} chip="150 zł" href="/dezynfekcja/"
+      <ServiceCard title={"Dezynfekcja metodą ultra\u00ADdźwiękową"} chip={prices.ultrasonic} href="/dezynfekcja/"
         text="Dezynfekcja chemiczna metodą ultradźwiękową: preparat rozpylamy urządzeniem ultradźwiękowym w postaci mgiełki, przy uruchomionym nawiewie w samochodzie.">
         <AudioWaveform {...icon} />
       </ServiceCard>

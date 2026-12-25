@@ -7,6 +7,7 @@ import OpenStatus from '../../src/components/OpenStatus.astro';
 import ContactForm from '../../src/components/ContactForm.astro';
 import Komunikat from '../../src/components/Komunikat.astro';
 import { heaterTypes } from '../../src/data/ogrzewanie';
+import { prices } from '../../src/data/ceny';
 import type { Brand } from './brand';
 import { withImages } from './brand';
 import flakeBlue from '../../public/images/brand/flake-blue.svg';
@@ -114,7 +115,7 @@ const ticker = brand.ticker;
         <p>Naprawy gwarancyjne i pogwarancyjne. Diagnostyka komputerowa, wymiana podzespołów, naprawa instalacji.</p>
       </div>
       <div class="kk-frost kk-card kk-svc-card">
-        <span class="kk-svc-top"><span class="kk-ico"><Stethoscope {...icon} /></span><span class="kk-chip">250 zł brutto</span></span>
+        <span class="kk-svc-top"><span class="kk-ico"><Stethoscope {...icon} /></span><span class="kk-chip">{prices.heaterDiagnostics} brutto</span></span>
         <h3 class="kk-card-title" style="margin:0">{brand.services.diagnostics}</h3>
         <p>Diagnostyka usterek ogrzewań spalinowych. Kontrola i regulacja procesu spalania.</p>
       </div>
@@ -171,7 +172,7 @@ const ticker = brand.ticker;
       </div>
       <ContactForm fineprint={false}>
         <p class="kk-muted" style="margin:0">Ze względu na różnice techniczne pomiędzy modelami do każdego pojazdu przewidziano inny zestaw montażowy. Cena różni się w zależności od modelu pojazdu, wybranej mocy agregatu, elementów sterujących i stopnia integracji z systemem wentylacji.</p>
-        <p class="kk-muted" style="margin:0">Dostępnych rozwiązań jest bardzo wiele, ale możemy podać orientacyjny przedział od 6500 zł w przypadku ogrzewań powietrznych do busów, do kilkunastu tysięcy zł w przypadku skomplikowanych instalacji w autach osobowych. Szczegółowej wyceny udzielamy po podaniu danych pojazdu.</p>
+        <p class="kk-muted" style="margin:0">Dostępnych rozwiązań jest bardzo wiele, ale możemy podać orientacyjny przedział od {prices.heaterInstallFrom} w przypadku ogrzewań powietrznych do busów, do kilkunastu tysięcy zł w przypadku skomplikowanych instalacji w autach osobowych. Szczegółowej wyceny udzielamy po podaniu danych pojazdu.</p>
         <p class="mk-enquiry">Pytasz o montaż? Oprócz marki, modelu i rocznika podaj w dodatkowych informacjach rodzaj, pojemność i moc silnika oraz to, czy klimatyzacja jest manualna, czy automatyczna.</p>
       </ContactForm>
     </div>

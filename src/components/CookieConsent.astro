@@ -100,12 +100,10 @@ const { policyUrl = '/rodo/#cookies' } = Astro.props;
     font-weight: 600;
   }
   .kk-consent-actions {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 10px;
     margin-top: 16px;
-  }
-  .kk-consent-actions .kk-btn {
-    flex: 1;
   }
   .kk-consent-actions .kk-btn--frost {
     background: var(--brand-tint);

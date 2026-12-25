@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import ContentSection from '../components/ContentSection.astro';
 import PriceGroup from '../components/PriceGroup.astro';
 import CTABanner from '../components/CTABanner.astro';
+import { tunapRow } from '../data/ceny';
 ---
 
 <BaseLayout
@@ -54,7 +55,7 @@ import CTABanner from '../components/CTABanner.astro';
     <div style="max-width:760px">
       <PriceGroup
         title="Dezynfekcja"
-        rows={[{ service: 'Dezynfekcja TUNAP — preparat podajemy lancą natryskową bezpośrednio na parownik', price: '250 zł' }]}
+        rows={[tunapRow]}
       />
     </div>
   </section>
