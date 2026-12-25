@@ -4,6 +4,7 @@ import { z } from 'astro/zod';
 import { categorySlugs } from './data/kategorie-realizacji';
 
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const todayInPoland = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
 
 const realizacje = defineCollection({
   loader: glob({
@@ -23,7 +24,7 @@ const realizacje = defineCollection({
       heading: z.string(),
       summary: z.string(),
       intro: z.string(),
-      date: z.coerce.date(),
+      date: z.coerce.date().refine((d) => d.toISOString().slice(0, 10) <= todayInPoland(), 'the publication date is in the future'),
       categories: z.array(z.enum(categorySlugs)).min(1),
       car: z.object({
         make: z.string(),

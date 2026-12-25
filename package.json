@@ -19,6 +19,10 @@
     "build:demo": "npm run build && MICROSITE_BASE=/strony/webasto/ npm run build:webasto && MICROSITE_BASE=/strony/eberspaecher/ npm run build:eberspaecher && rm -rf dist/strony && mkdir -p dist/strony/webasto dist/strony/eberspaecher && cp -a dist-webasto/. dist/strony/webasto/ && cp -a dist-eberspaecher/. dist/strony/eberspaecher/ && cp demo/status-demo.json dist/",
     "check:types": "astro check",
     "check:links": "node scripts/check-links.mjs",
+    "check:content": "node --test scripts/copy-rules.test.mjs && node scripts/check-content.mjs",
+    "check:layout": "node scripts/check-layout.mjs",
+    "check:production": "node scripts/check-production.mjs",
+    "check": "npm run check:types && npm run build:all && npm run check:links && npm run check:content && npm run check:layout",
     "panel:haslo": "node scripts/panel-haslo.mjs"
   },
   "dependencies": {
@@ -28,6 +32,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "playwright-core": "1.65.2",
     "typescript": "^6.0.3"
   }
 }

@@ -1,3 +1,5 @@
+import { prices } from './ceny';
+
 export interface ControlSystem {
   name: string;
   type: string;
@@ -159,7 +161,7 @@ export const eberspacherControls: ControlSystem[] = [
       'Informacja o statusie i temperaturze wnętrza',
       'Wbudowana karta eSIM',
       'W zestawie przycisk z diodą do szybkiego włączania i wyłączania ogrzewania',
-      'Wymaga abonamentu — 129 zł rocznie (cena na dzień {dzisiaj})',
+      `Wymaga abonamentu — ${prices.easyStartWebYearly} rocznie (cena na dzień {dzisiaj})`,
     ],
   },
 ];
