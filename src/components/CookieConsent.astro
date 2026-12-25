@@ -1,5 +1,4 @@
 ---
-// WHY: EU consent rules require rejecting to be as easy as accepting, so "Odrzuć" matches "Akceptuj" in size and position.
 interface Props {
   policyUrl?: string;
 }
@@ -47,9 +46,7 @@ const { policyUrl = '/rodo/#cookies' } = Astro.props;
   function choose(granted: boolean) {
     try {
       localStorage.setItem(KEY, JSON.stringify({ v: CONSENT_PROMPT_VERSION, analytics: granted, ads: granted, t: Date.now() }));
-    } catch {
-      // WHY: browsers may block storage (private mode); the choice then holds for this page view only.
-    }
+    } catch {}
     const value = granted ? 'granted' : 'denied';
     if (typeof w.gtag === 'function') {
       w.gtag('consent', 'update', { ad_storage: value, ad_user_data: value, ad_personalization: value, analytics_storage: value });

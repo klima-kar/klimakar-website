@@ -24,8 +24,8 @@ function findChrome() {
 
 // WHY: Facebook shows link images at 1.91:1 in posts but crops them to a centred square elsewhere, so text, logo
 // and badge stay inside the centred 630×630 square and only decorative photos use the side bands.
-// Facebook caches images by URL: after changing the main card, give it a new file name (-v3, …) and update
-// the default in src/layouts/BaseLayout.astro; the brand cards get a new hashed URL from Astro by themselves.
+// Facebook caches images by URL: after changing the main card, give it a new file name (-v3, …) in
+// src/layouts/BaseLayout.astro too.
 const W = 1200;
 const H = 630;
 const SQUARE_CROP_SAFE_PX = 560;

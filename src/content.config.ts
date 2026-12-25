@@ -17,8 +17,6 @@ const realizacje = defineCollection({
     },
   }),
   schema: ({ image }) => {
-    // WHY: the repo and the site are public: look at every photo and leave out any with a number plate, VIN (also on
-    // stickers and tester screens), face or customer data; never blur or crop it, ask for another one.
     const photo = z.object({ src: image(), alt: z.string().trim().min(10) });
     return z.object({
       title: z.string().max(70),

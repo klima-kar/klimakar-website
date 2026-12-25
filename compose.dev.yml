@@ -6,7 +6,6 @@ x-platform:
 
 services:
   test:
-    # WHY: the tag must match playwright-core in package.json; Playwright refuses a browser of another version.
     image: mcr.microsoft.com/playwright:v1.65.2-noble
     profiles: [test]
     working_dir: /site

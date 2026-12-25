@@ -1,5 +1,3 @@
-// WHY: klimakar-panel.php goes to the FTP root next to www/ (not into it), so the web server never serves the hash;
-// panel-haslo.txt is for the owner only and is never uploaded.
 import { pbkdf2Sync, randomBytes, randomInt } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
