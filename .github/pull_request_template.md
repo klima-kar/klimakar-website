@@ -4,12 +4,12 @@
 
 
 ## Jak sprawdzone
-<!-- Konkretnie: komenda i wynik (np. `npm run build:all`, `npm run check:links`, `npm run check:types`),
+<!-- Konkretnie: komenda i wynik (np. `npm run check` albo `platform test`),
      strony obejrzane przy 1440 px i 390 px, adres podglądu. „brak (powód)” jest dozwolone. -->
 
 
 ## Wdrożenie i ryzyko
-<!-- CI nic nie wdraża. Czy zmiana wymaga wgrania plików z `dist/` na OVH (README › Deployment)? Co może się zepsuć i jak cofnąć? -->
+<!-- CI nic nie wdraża. Czy zmiana wymaga wgrania plików z `dist/` na OVH (README › Running production)? Co może się zepsuć i jak cofnąć? -->
 
 
 ## Zmiana pliku bramki

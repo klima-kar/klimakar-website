@@ -2,6 +2,7 @@
 export const prices = {
   acServiceFrom: '250 zł',
   acDiagnostics: '250 zł',
+  securedAccess: '100 zł',
   tunap: '250 zł',
   ultrasonic: '150 zł',
   heaterDiagnostics: '250 zł',

@@ -15,6 +15,7 @@ export const copyRules = [
   { pattern: /Grota[\s–]+Roweckiego/i, say: 'write "Grota-Roweckiego" with the hyphen' },
   { pattern: /(?:nasz|własn|darmow|bezpłatn|wygodn|duż)\w* parking|parking (?:dla|przy|przed)/i, say: 'no car park claim' },
   { pattern: /(?<!nie )(?<!\w)(?:za)?montujemy[^.\n]{0,30}części (?:klient|powierzon|dostarczon)/i, say: 'only the workshop\'s own parts are fitted' },
+  { pattern: /(?:naprawi\w+|napraw[aęy]|regener\w+)\s(?:[^.,;:—\n]{0,20}\s)?(?:skraplacz|parownik|chłodnic|zaw(?:ó|o)r)/i, say: 'AC components are replaced, only compressors and hoses are repaired' },
   { pattern: /(?:paliw\w*|spala|zużyw\w*|zużyci\w*)[^.\n]{0,60}\d ?zł/i, say: 'fuel costs in litres, not zł' },
   { pattern: /!/, except: ['Pozwól sobie swobodnie oddychać!'], say: 'no exclamation marks' },
   { pattern: /\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F/u, say: 'no emoji' },
