@@ -14,7 +14,12 @@ export function* htmlFiles(dir) {
 export const pageUrlOf = (root, file) =>
   '/' + posix.relative(root, file).split(/[\\/]/).join('/').replace(/(^|\/)index\.html$/, '$1');
 
-export const markupOnly = (html) => html.replace(/<!--[\s\S]*?-->/g, '').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+const TOKEN = /<!--[\s\S]*?--!?>|<(script|style|svg)\b[^>]*>[\s\S]*?<\/\1\b[^>]*>|<[!/]?[a-z][^>]*>|[^<]+|</gi;
+
+/** Splits HTML into tags, texts, comments and whole script, style and svg elements, in document order. */
+export const htmlTokens = (html) => html.match(TOKEN) ?? [];
+
+export const markupOnly = (html) => htmlTokens(html).filter((token) => !/^<(?:!--|script\b)/i.test(token)).join('');
 
 export const attr = (names) => new RegExp(`\\s(?:${names})\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+))`, 'gi');
 
