@@ -86,7 +86,6 @@ for (const root of siteDirs) {
   }
 }
 
-// WHY: GitHub runners ship Chrome; the Playwright image in compose.dev.yml ships its own Chromium.
 const browser = await chromium.launch({ channel: process.env.GITHUB_ACTIONS ? 'chrome' : undefined });
 const queue = [...jobs];
 await Promise.all(

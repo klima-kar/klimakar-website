@@ -1,6 +1,4 @@
 <?php
-// WHY: the HMAC key and the per-IP counts live in the FTP root, outside the web root www/.
-
 const SPAM_KEY_FILE = '/../klimakar-formularz.key';
 const SPAM_LIMIT_FILE = '/../klimakar-formularz-limity.json';
 const MIN_SECONDS = 3;
