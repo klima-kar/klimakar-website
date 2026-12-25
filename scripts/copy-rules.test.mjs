@@ -33,6 +33,7 @@ const correct = [
   ['Układy na R12 napełniamy zamiennikiem albo przerabiamy na R134a (retrofit).'],
   ['Uzupełnienie oleju i barwnika UV (w układach R744 bez barwnika).'],
   ['Nie montujemy części powierzonych przez klientów.'],
+  ['Gdy rozszczelni się chłodnica, naprawa chłodnicy nie jest objęta gwarancją.'],
   ['Naprawa przewodów, wymiana chłodnic i parowników, regeneracja sprężarek.'],
   ['Pobiera od 0,1 do 0,27 litra paliwa na godzinę pracy.'],
   ['Producenci części często dają tylko 12 miesięcy — u nas zawsze 24 miesiące gwarancji.'],
