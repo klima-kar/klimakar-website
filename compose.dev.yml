@@ -1,0 +1,25 @@
+name: klimakar-website-test
+
+x-platform:
+  preview: false
+  test: test
+
+services:
+  test:
+    image: mcr.microsoft.com/playwright:v1.65.2-noble
+    profiles: [test]
+    working_dir: /site
+    volumes:
+      - .:/src:ro
+    environment:
+      HOME: /tmp
+      ASTRO_TELEMETRY_DISABLED: "1"
+    command:
+      - bash
+      - -c
+      - |
+        set -e
+        tar -C /src --exclude=./node_modules --exclude=./dist* --exclude=./.astro -cf - . | tar -C /site -xf -
+        npm ci --no-audit --no-fund
+        npm run check
+    mem_limit: 4g

@@ -7,67 +7,75 @@ export interface HeaterModel {
   features: string[];
 }
 
+const waterRows = ['Regulacja mocy grzewczej', 'Paliwo', 'Napięcie', 'Działanie', 'Budowa', 'Montaż', 'Sterowanie'] as const;
+const airRows = ['Regulacja mocy grzewczej', 'Paliwo', 'Napięcie', 'Silnik', 'Korekta wysokości', 'Montaż', 'Sterowanie'] as const;
+
+type Specs<Row extends string> = Omit<HeaterModel, 'features'> & { specs: Record<Row, string> };
+
+const withFeatures = <Row extends string>(rows: readonly Row[], list: Specs<Row>[]): HeaterModel[] =>
+  list.map(({ specs, ...model }) => ({ ...model, features: rows.map((row) => `${row}: ${specs[row]}`) }));
+
 const models: Record<'wodne' | 'powietrzne', HeaterModel[]> = {
-  wodne: [
+  wodne: withFeatures(waterRows, [
     {
       brand: 'webasto',
       name: 'Webasto Thermo Top Evo',
       image: '/images/webasto-thermo-top-evo.webp',
-      features: [
-        'Regulacja mocy grzewczej: od 2,5 do 5 kW, zależnie od wersji',
-        'Paliwo: benzyna lub olej napędowy',
-        'Napięcie: 12 V',
-        'Działanie: nagrzewa silnik, a przez nawiew auta ogrzewa wnętrze i rozmraża szyby',
-        'Budowa: kompaktowa, do ciasnych komór silnika',
-        'Montaż: zestawy dopasowane do konkretnych modeli aut',
-        'Sterowanie: pilot, programator lub aplikacja ThermoConnect',
-      ],
+      specs: {
+        'Regulacja mocy grzewczej': 'od 2,5 do 5 kW, zależnie od wersji',
+        Paliwo: 'benzyna lub olej napędowy',
+        Napięcie: '12 V',
+        Działanie: 'nagrzewa silnik, a przez nawiew auta ogrzewa wnętrze i rozmraża szyby',
+        Budowa: 'kompaktowa, do ciasnych komór silnika',
+        Montaż: 'zestawy dopasowane do konkretnych modeli aut',
+        Sterowanie: 'pilot, programator lub aplikacja ThermoConnect',
+      },
     },
     {
       brand: 'eberspaecher',
       name: 'Eberspächer Hydronic S3',
       image: '/images/eberspacher-hydronic-s3.webp',
-      features: [
-        'Regulacja mocy grzewczej: od 1,3 do 5 kW, zależnie od wersji',
-        'Paliwo: benzyna lub olej napędowy',
-        'Napięcie: 12 V',
-        'Działanie: nagrzewa silnik, a przez nawiew auta ogrzewa wnętrze i rozmraża szyby',
-        'Budowa: kompaktowa, do ciasnych komór silnika',
-        'Montaż: zestawy dopasowane do konkretnych modeli aut',
-        'Sterowanie: pilot, programator lub aplikacja EasyStart Web',
-      ],
+      specs: {
+        'Regulacja mocy grzewczej': 'od 1,3 do 5 kW, zależnie od wersji',
+        Paliwo: 'benzyna lub olej napędowy',
+        Napięcie: '12 V',
+        Działanie: 'nagrzewa silnik, a przez nawiew auta ogrzewa wnętrze i rozmraża szyby',
+        Budowa: 'kompaktowa, do ciasnych komór silnika',
+        Montaż: 'zestawy dopasowane do konkretnych modeli aut',
+        Sterowanie: 'pilot, programator lub aplikacja EasyStart Web',
+      },
     },
-  ],
-  powietrzne: [
+  ]),
+  powietrzne: withFeatures(airRows, [
     {
       brand: 'webasto',
       name: 'Webasto Air Top Pro 25',
       image: '/images/webasto-air-top-pro-25.webp',
-      features: [
-        'Regulacja mocy grzewczej: płynna, od 0,7 do 2,5 kW',
-        'Paliwo: olej napędowy lub HVO, wersja na benzynę',
-        'Napięcie: 12 V lub 24 V',
-        'Silnik: bezszczotkowy',
-        'Korekta wysokości: automatyczna, do 5500 m n.p.m.',
-        'Montaż: w pojeździe lub na zewnątrz, pod podwoziem',
-        'Sterowanie: programator MultiControl lub aplikacja ThermoConnect',
-      ],
+      specs: {
+        'Regulacja mocy grzewczej': 'płynna, od 0,7 do 2,5 kW',
+        Paliwo: 'olej napędowy lub HVO, wersja na benzynę',
+        Napięcie: '12 V lub 24 V',
+        Silnik: 'bezszczotkowy',
+        'Korekta wysokości': 'automatyczna, do 5500 m n.p.m.',
+        Montaż: 'w pojeździe lub na zewnątrz, pod podwoziem',
+        Sterowanie: 'programator MultiControl lub aplikacja ThermoConnect',
+      },
     },
     {
       brand: 'eberspaecher',
       name: 'Eberspächer Airtronic S3 D2L',
       image: '/images/eberspacher-airtronic-s3.webp',
-      features: [
-        'Regulacja mocy grzewczej: płynna, od 0,85 do 2,2 kW',
-        'Paliwo: olej napędowy lub HVO, wersja na benzynę: Airtronic S3 B2L',
-        'Napięcie: 12 V lub 24 V',
-        'Silnik: bezszczotkowy',
-        'Korekta wysokości: automatyczna, do 4000 m n.p.m.',
-        'Montaż: w pojeździe lub na zewnątrz, pod podwoziem',
-        'Sterowanie: panel EasyStart Pro, pilot EasyStart Remote+ albo aplikacja EasyStart Web',
-      ],
+      specs: {
+        'Regulacja mocy grzewczej': 'płynna, od 0,85 do 2,2 kW',
+        Paliwo: 'olej napędowy lub HVO, wersja na benzynę: Airtronic S3 B2L',
+        Napięcie: '12 V lub 24 V',
+        Silnik: 'bezszczotkowy',
+        'Korekta wysokości': 'automatyczna, do 4000 m n.p.m.',
+        Montaż: 'w pojeździe lub na zewnątrz, pod podwoziem',
+        Sterowanie: 'panel EasyStart Pro, pilot EasyStart Remote+ albo aplikacja EasyStart Web',
+      },
     },
-  ],
+  ]),
 };
 
 /**

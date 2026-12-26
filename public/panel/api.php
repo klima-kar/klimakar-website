@@ -1,6 +1,4 @@
 <?php
-// WHY: needs PHP 7.3+ (session_set_cookie_params with an options array).
-
 const CONFIG_FILE = __DIR__ . '/../../klimakar-panel.php';
 const LIMIT_FILE = __DIR__ . '/../../klimakar-panel-proby.json';
 const STATUS_FILE = __DIR__ . '/../status.json';
@@ -28,11 +26,9 @@ $config = require CONFIG_FILE;
 
 session_name('kkpanel');
 session_set_cookie_params(['lifetime' => 0, 'path' => '/panel/', 'secure' => true, 'httponly' => true, 'samesite' => 'Strict']);
-// WHY: anonymous GETs answer before session_start(), so they never create a session file.
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && !isset($_COOKIE['kkpanel'])) reply(['zalogowany' => false]);
 session_start();
 
-// WHY: scripts/panel-haslo.mjs writes "pbkdf2_sha256$<iterations>$<salt, base64>$<hash, base64>".
 function password_ok($password, $stored) {
     $parts = explode('$', (string) $stored);
     if (count($parts) !== 4 || $parts[0] !== 'pbkdf2_sha256') return false;
@@ -59,7 +55,6 @@ function valid_date($value) {
     return checkdate((int) $m[2], (int) $m[3], (int) $m[1]) ? $value : null;
 }
 
-// WHY: the file stays locked from reading to writing, so parallel attempts cannot slip past the limit.
 function with_tries($update) {
     $file = @fopen(LIMIT_FILE, 'c+');
     if (!$file || !flock($file, LOCK_EX)) return $update([]);

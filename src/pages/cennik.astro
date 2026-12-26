@@ -6,6 +6,7 @@ import PriceCards from '../components/PriceCards.astro';
 import PriceGroup from '../components/PriceGroup.astro';
 import CTABanner from '../components/CTABanner.astro';
 import Today from '../components/Today.astro';
+import { prices, tunapRow, ultrasonicRow } from '../data/ceny';
 
 const pricesYear = new Date().getFullYear();
 
@@ -26,10 +27,10 @@ const scopeIfNeeded = [
 ];
 const check = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>';
 
-const securedAccessNote = { text: '+ 100 zł, jeśli wymagana jest autoryzacja dostępu serwisowego (SFD / SGW) →', href: '#diagnostyka' };
+const securedAccessNote = { text: `+ ${prices.securedAccess}, jeśli wymagana jest autoryzacja dostępu serwisowego (SFD / SGW) →`, href: '#diagnostyka' };
 
 const refrigerants = [
-  { code: 'R134a', cars: 'Auta od 1993 r. do 2014 r. i niektóre po 2014 r.', price: '250 zł', extra: '+ 40 zł/100 g powyżej 50 g', service: 'Serwis układu, uzupełnienie czynnika R134a, oleju i barwnika UV.' },
+  { code: 'R134a', cars: 'Auta od 1993 r. do 2014 r. i niektóre po 2014 r.', price: prices.acServiceFrom, extra: '+ 40 zł/100 g powyżej 50 g', service: 'Serwis układu, uzupełnienie czynnika R134a, oleju i barwnika UV.' },
   { code: 'R1234yf', cars: 'Niektóre auta od 2013 r. i większość od 2017 r.', price: '300 zł', extra: '+ 10 zł/10 g powyżej 50 g', service: 'Serwis układu, uzupełnienie czynnika R1234yf, oleju i barwnika UV.', note: securedAccessNote },
   { code: 'R12', cars: 'Auta sprzed 1993 r.', price: '300 zł', extra: '+ 40 zł/100 g powyżej 50 g', service: 'Serwis układu, uzupełnienie zamiennika czynnika R12, oleju i barwnika UV.' },
   { code: 'R744', cars: 'Wybrane modele pojazdów', price: '900 zł', service: 'Serwis układu, napełnienie czynnikiem R744 i uzupełnienie oleju.', note: securedAccessNote },
@@ -41,15 +42,15 @@ const groups = [
     title: 'Dezynfekcja',
     link: { label: 'Metody dezynfekcji →', href: '/dezynfekcja/' },
     rows: [
-      { service: 'Dezynfekcja chemiczna metodą ultradźwiękową — preparat rozpylamy urządzeniem ultradźwiękowym w postaci mgiełki, przy włączonym nawiewie', price: '150 zł' },
-      { service: 'Dezynfekcja TUNAP — preparat podajemy lancą natryskową bezpośrednio na parownik', price: '250 zł' },
+      ultrasonicRow,
+      tunapRow,
     ],
   },
   {
     id: 'diagnostyka',
     title: 'Diagnostyka usterek',
     rows: [
-      { service: 'Diagnostyka komputerowa / Diagnostyka szczelności klimatyzacji', detail: 'Diagnostyka komputerowa: + 100 zł, jeśli wymagana jest autoryzacja dostępu serwisowego (SFD / SGW).', price: '250 zł' },
+      { service: 'Diagnostyka komputerowa / Diagnostyka szczelności klimatyzacji', detail: `Diagnostyka komputerowa: + ${prices.securedAccess}, jeśli wymagana jest autoryzacja dostępu serwisowego (SFD / SGW).`, price: prices.acDiagnostics },
       { service: 'Diagnostyka kompresora na hamowni', price: '250 zł' },
       {
         service: 'Autoryzacja dostępu serwisowego do sterowników pojazdu (SFD / SGW)',
@@ -58,7 +59,7 @@ const groups = [
           label: 'Co obejmuje opłata?',
           text: 'Certyfikowane połączenie online z serwerem producenta oraz wykonanie wymaganych procedur diagnostycznych (m.in. komputerowe wysterowanie zaworów układu klimatyzacji, pompy ciepła i chłodzenia baterii przed napełnieniem czynnika oraz kasowanie błędów po serwisie).',
         },
-        price: '100 zł',
+        price: prices.securedAccess,
       },
     ],
   },
@@ -83,9 +84,9 @@ const groups = [
 ];
 const heatingGroup = {
   title: 'Montaż i diagnostyka',
-  note: 'Montaż wyceniamy indywidualnie po podaniu danych pojazdu — orientacyjnie od 6500 zł w przypadku ogrzewań powietrznych do busów, do kilkunastu tysięcy zł w przypadku skomplikowanych instalacji w autach osobowych.',
+  note: `Montaż wyceniamy indywidualnie po podaniu danych pojazdu — orientacyjnie od ${prices.heaterInstallFrom} w przypadku ogrzewań powietrznych do busów, do kilkunastu tysięcy zł w przypadku skomplikowanych instalacji w autach osobowych.`,
   rows: [
-    { service: 'Diagnostyka ogrzewania postojowego Webasto lub Eberspächer', price: '250 zł' },
+    { service: 'Diagnostyka ogrzewania postojowego Webasto lub Eberspächer', price: prices.heaterDiagnostics },
   ],
 };
 
