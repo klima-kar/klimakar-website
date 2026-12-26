@@ -7,7 +7,7 @@ import { htmlFiles, pageUrlOf, siteDirs } from './lib/built-html.mjs';
 const WIDTHS = [390, 1024, 1366, 1440];
 const PARALLEL_PAGES = 4;
 // WHY: FitHeadings.astro refits the headings 150 ms after a resize.
-const REFIT_MS = 300;
+const REFIT_MS = 150;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json' };
 
 const serve = (root) =>
@@ -92,14 +92,22 @@ await Promise.all(
   Array.from({ length: PARALLEL_PAGES }, async () => {
     const context = await browser.newContext({ reducedMotion: 'reduce' });
     await context.route(/^https?:\/\/(?!127\.0\.0\.1|fonts\.)/, (route) => route.abort());
+    await context.addInitScript((refitMs) => {
+      const setTimer = window.setTimeout;
+      window.setTimeout = (run, ms, ...args) => setTimer(run, ms > refitMs ? ms : 0, ...args);
+    }, REFIT_MS);
     for (let job = queue.shift(); job; job = queue.shift()) {
       const page = await context.newPage();
       page.on('pageerror', (error) => errors.push(`${job.where}: script error: ${error.message}`));
       await page.goto(job.address, { waitUntil: 'load' });
       if (!(await page.evaluate(() => document.fonts.ready.then(() => ['Unbounded', 'Onest'].every((name) => [...document.fonts].some((f) => f.family.includes(name) && f.status === 'loaded')))))) throw new Error('the web fonts did not load; the measurements would be wrong');
       for (const width of WIDTHS) {
+        await page.evaluate((to) => {
+          const refitted = (resolve) => addEventListener('resize', () => setTimeout(() => requestAnimationFrame(() => setTimeout(resolve))), { once: true });
+          window.refitted = innerWidth === to || new Promise(refitted);
+        }, width);
         await page.setViewportSize({ width, height: width < 800 ? 844 : 900 });
-        await page.waitForTimeout(REFIT_MS);
+        await page.evaluate(() => window.refitted);
         for (const problem of await page.evaluate(inspect)) errors.push(`${job.where} @${width}px: ${problem}`);
       }
       await page.close();
