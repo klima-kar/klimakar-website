@@ -3,6 +3,14 @@ name: Deploy preview to GitHub Pages
 on:
   push:
     branches: [main]
+    paths:
+      - '**'
+      - '!*.md'
+      - '!.github/**'
+      - '.github/workflows/deploy.yml'
+      - '!.vscode/**'
+      - '!scripts/**'
+      - '!compose.dev.yml'
   workflow_dispatch:
 
 permissions:
