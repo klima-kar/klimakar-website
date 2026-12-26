@@ -7,6 +7,7 @@ import ServiceCard from '../components/ServiceCard.astro';
 import PriceGroup from '../components/PriceGroup.astro';
 import CTABanner from '../components/CTABanner.astro';
 import Today from '../components/Today.astro';
+import { prices, tunapRow, ultrasonicRow } from '../data/ceny';
 import { ShieldCheck, AudioWaveform, Droplet } from 'lucide-astro';
 
 const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' };
@@ -42,11 +43,11 @@ const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' };
     <SectionHeader eyebrow="Nasze metody" title="Metody dezynfekcji klimatyzacji"
       description="Polecamy dezynfekcję TUNAP: to najskuteczniejsza metoda usuwania grzybów, pleśni i bakterii z układu klimatyzacji." />
     <div class="kk-svc">
-      <ServiceCard variant="brand" title="Dezynfekcja TUNAP" chip="250 zł" href="/tunap/"
+      <ServiceCard variant="brand" title="Dezynfekcja TUNAP" chip={prices.tunap} href="/tunap/"
         text="Preparat Contra Sept 180 podajemy lancą natryskową bezpośrednio na parownik, czyli tam, gdzie gromadzi się najwięcej osadów.">
         <ShieldCheck {...icon} />
       </ServiceCard>
-      <ServiceCard title={"Dezynfekcja ultra­dźwiękowa"} chip="150 zł"
+      <ServiceCard title={"Dezynfekcja metodą ultra\u00ADdźwiękową"} chip={prices.ultrasonic}
         text="Dezynfekcja chemiczna metodą ultradźwiękową: preparat rozpylamy urządzeniem ultradźwiękowym w postaci mgiełki, przy uruchomionym nawiewie w samochodzie.">
         <AudioWaveform {...icon} />
       </ServiceCard>
@@ -64,8 +65,8 @@ const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' };
       <PriceGroup
         title="Dezynfekcja"
         rows={[
-          { service: 'Dezynfekcja TUNAP — preparat podajemy lancą natryskową bezpośrednio na parownik', price: '250 zł' },
-          { service: 'Dezynfekcja chemiczna metodą ultradźwiękową — preparat rozpylamy urządzeniem ultradźwiękowym w postaci mgiełki, przy włączonym nawiewie', price: '150 zł' },
+          tunapRow,
+          ultrasonicRow,
         ]}
       />
       <p class="kk-fineprint" style="margin-top:16px">Ceny brutto. Ceny aktualne na dzień <Today />.</p>

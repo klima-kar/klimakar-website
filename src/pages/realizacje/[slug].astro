@@ -27,6 +27,10 @@ if (duplicate) throw new Error(`realizacje/${entry.id}: "## ${duplicate.text}" a
 for (const p of photos) {
   if (!h2s.some((h) => h.text === p.section)) throw new Error(`realizacje/${entry.id}: photo section "${p.section}" matches no "## " heading`);
 }
+const MAX_PHOTO_SIDE = 1600;
+for (const { src } of [cover, ...photos]) {
+  if (Math.max(src.width, src.height) > MAX_PHOTO_SIDE) throw new Error(`realizacje/${entry.id}: a photo is ${src.width}x${src.height}; at most ${MAX_PHOTO_SIDE} px on the long side`);
+}
 const sections = html
   .split(/(?=<h2[\s>])/)
   .filter((chunk) => chunk.trim())

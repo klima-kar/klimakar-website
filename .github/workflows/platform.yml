@@ -34,5 +34,9 @@ jobs:
         run: npm run build:all
       - name: Check internal links
         run: npm run check:links
+      - name: Check copy, prices, structure and brand rules
+        run: npm run check:content
+      - name: Check the layout at 390, 1024, 1366 and 1440 px
+        run: npm run check:layout
       - uses: klima-kar/platform-ci/actions/guards@main
         if: ${{ !cancelled() }}
