@@ -70,5 +70,16 @@ const absoluteImageUrl = new URL(image, noindex ? 'https://demo.klima-kar.pl' : 
       <CookieConsent />
     </div>
     <FitHeadings />
+    <script>
+      import { init } from 'astro/virtual-modules/prefetch.js';
+
+      const { saveData, effectiveType } =
+        (navigator as Navigator & { connection?: { saveData: boolean; effectiveType: string } }).connection ?? {};
+      // WHY: on Save-Data or 2G Astro still fetches a pressed link, so a scroll that starts on a link would cost data.
+      // WHY: prefetches started during load compete with the page's own images.
+      if (!saveData && !effectiveType?.includes('2g')) {
+        addEventListener('load', () => init({ prefetchAll: true, defaultStrategy: 'viewport' }), { once: true });
+      }
+    </script>
   </body>
 </html>
