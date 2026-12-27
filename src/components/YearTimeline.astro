@@ -42,8 +42,8 @@ const { years } = Astro.props;
       if (!still) timer = setInterval(() => show((cur + 1) % buttons.length), 4500);
     };
     buttons.forEach((b, i) => b.addEventListener('click', () => { show(i); start(); }));
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { show(cur); start(); } else clearInterval(timer);
+    new IntersectionObserver((entries) => {
+      if (entries[entries.length - 1].isIntersecting) { show(cur); start(); } else clearInterval(timer);
     }).observe(root);
   });
 </script>
