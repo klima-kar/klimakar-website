@@ -51,7 +51,7 @@ const { years } = Astro.props;
       clearInterval(timer);
       if (still) return;
       timer = setInterval(() => {
-        if (photos[cur].complete) show((cur + 1) % buttons.length);
+        if (wanted === cur && photos[cur].complete) show((cur + 1) % buttons.length);
       }, 4500);
     };
     buttons.forEach((b, i) => b.addEventListener('click', () => { show(i); start(); }));
