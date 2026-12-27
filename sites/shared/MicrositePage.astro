@@ -6,6 +6,7 @@ import HeaterTypes from '../../src/components/HeaterTypes.astro';
 import OpenStatus from '../../src/components/OpenStatus.astro';
 import ContactForm from '../../src/components/ContactForm.astro';
 import Komunikat from '../../src/components/Komunikat.astro';
+import MapEmbed from '../../src/components/MapEmbed.astro';
 import { heaterTypes } from '../../src/data/ogrzewanie';
 import { prices } from '../../src/data/ceny';
 import type { Brand } from './brand';
@@ -160,13 +161,7 @@ const ticker = brand.ticker;
         <div class="mk-map" id="dojazd">
           <p class="mk-map-label"><MapPin size={18} stroke-width={2} aria-hidden="true" /><span><b>Jak dojechać?</b> ul. Grota-Roweckiego 129, Wrocław, dzielnica Krzyki</span></p>
           <div class="kk-map">
-            <iframe
-              src="https://maps.google.com/maps?q=Klima-Kar+ul.+Grota+Roweckiego+129+Wroc%C5%82aw&output=embed&hl=pl&z=16"
-              title="Mapa: Klima-Kar, ul. Grota-Roweckiego 129"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen
-            ></iframe>
+            <MapEmbed />
           </div>
         </div>
       </div>
@@ -407,12 +402,6 @@ const ticker = brand.ticker;
     flex: none;
     margin-top: 2px;
     color: var(--brand);
-  }
-  .kk-map iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
   }
   .mk-enquiry {
     margin: 6px 0 0;
