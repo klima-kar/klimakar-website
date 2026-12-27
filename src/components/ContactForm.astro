@@ -67,15 +67,20 @@ const { fineprint = true } = Astro.props;
   const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.kk-input')];
 
   const SERVER_MIN_TOKEN_AGE_MS = 3200;
+  const TOKEN_TIMEOUT_MS = 15_000;
+  // WHY: the server may still be sending the mail; a shorter limit than the usual 60 s gateway timeout would report delivered messages as failed.
+  const SEND_TIMEOUT_MS = 60_000;
   const endpoint = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}contact.php`;
   let token: Promise<string> | undefined;
   let tokenAt = 0;
   const getToken = () =>
-    (token ??= (tokenAt = Date.now(), fetch(`${endpoint}?token=1`, { cache: 'no-store' })
+    (token ??= fetch(`${endpoint}?token=1`, { cache: 'no-store', signal: AbortSignal.timeout?.(TOKEN_TIMEOUT_MS) })
       .then((r) => r.json())
-      .then((d) => String(d.token ?? ''))
-      .catch(() => { token = undefined; return ''; })));
-  form.addEventListener('focusin', () => getToken(), { once: true });
+      // WHY: contact.php answers "sent" but drops a token under 3 s old, so its age must count from arrival, not from the request.
+      .then((d) => { tokenAt = Date.now(); return String(d.token ?? ''); })
+      .catch((error) => { token = undefined; throw error; }));
+  const prefetchToken = () => void getToken().catch(() => {});
+  form.addEventListener('focusin', prefetchToken, { once: true });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -117,6 +122,7 @@ const { fineprint = true } = Astro.props;
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...data, token: fresh }),
+        signal: AbortSignal.timeout?.(SEND_TIMEOUT_MS),
       });
       const result = await response.json();
 
@@ -128,6 +134,9 @@ const { fineprint = true } = Astro.props;
         fields.forEach((field) => field.removeAttribute('aria-invalid'));
         form.querySelectorAll<HTMLElement>('.kk-field-error').forEach((el) => (el.hidden = true));
       } else {
+        // WHY: contact.php refuses an expired token forever, so a retry needs a new one.
+        token = undefined;
+        prefetchToken();
         showToast(result.message || 'Wystąpił błąd. Proszę spróbować ponownie.', false);
       }
     } catch {
