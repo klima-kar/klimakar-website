@@ -91,7 +91,7 @@ const queue = [...jobs];
 await Promise.all(
   Array.from({ length: PARALLEL_PAGES }, async () => {
     const context = await browser.newContext({ reducedMotion: 'reduce' });
-    await context.route(/^https?:\/\/(?!127\.0\.0\.1|fonts\.)/, (route) => route.abort());
+    await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
     await context.addInitScript((refitMs) => {
       const setTimer = window.setTimeout;
       window.setTimeout = (run, ms, ...args) => setTimer(run, ms > refitMs ? ms : 0, ...args);
@@ -100,7 +100,7 @@ await Promise.all(
       const page = await context.newPage();
       page.on('pageerror', (error) => errors.push(`${job.where}: script error: ${error.message}`));
       await page.goto(job.address, { waitUntil: 'load' });
-      if (!(await page.evaluate(() => document.fonts.ready.then(() => ['Unbounded', 'Onest'].every((name) => [...document.fonts].some((f) => f.family.includes(name) && f.status === 'loaded')))))) throw new Error('the web fonts did not load; the measurements would be wrong');
+      if (!(await page.evaluate(() => document.fonts.ready.then(() => ['Unbounded', 'Onest'].every((name) => [...document.fonts].some((f) => f.family.includes(name) && !f.family.includes('fallback') && f.status === 'loaded')))))) throw new Error('the web fonts did not load; the measurements would be wrong');
       for (const width of WIDTHS) {
         await page.evaluate((to) => {
           const refitted = (resolve) => addEventListener('resize', () => setTimeout(() => requestAnimationFrame(() => setTimeout(resolve))), { once: true });

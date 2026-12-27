@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets';
 import '../../styles/global.css';
 import '../../styles/szron.css';
 import { Plus, Trash2 } from 'lucide-astro';
@@ -12,9 +13,8 @@ import { Plus, Trash2 } from 'lucide-astro';
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Panel — Klima-Kar</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <Font cssVariable="--font-unbounded" preload />
+    <Font cssVariable="--font-onest" preload />
   </head>
   <body>
     <div class="kk-root kk-dots pn-root">

@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets';
 import '../../src/styles/global.css';
 import '../../src/styles/szron.css';
 import MicroHeader from './MicroHeader.astro';
@@ -64,12 +65,8 @@ const jsonLd = {
     <meta property="og:image:alt" content={`Autoryzowany Serwis ${brand.name} Wrocław — Klima-Kar`} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Onest:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <Font cssVariable="--font-unbounded" preload />
+    <Font cssVariable="--font-onest" preload />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
