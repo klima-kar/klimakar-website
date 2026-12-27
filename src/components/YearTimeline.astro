@@ -27,12 +27,11 @@ const { years } = Astro.props;
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('.kk-year')];
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let cur = 0;
+    let shown = 0;
     let timer: ReturnType<typeof setInterval> | undefined;
-    let wanted = 0;
-    const reveal = (k: number, loaded: boolean) => {
-      if (wanted !== k) return;
-      cur = k;
-      if (loaded) photos.forEach((p, i) => p.classList.toggle('on', i === k));
+    const reveal = (k: number) => {
+      shown = k;
+      photos.forEach((p, i) => p.classList.toggle('on', i === k));
       buttons.forEach((b, i) => {
         b.classList.remove('on');
         b.setAttribute('aria-pressed', String(i === k));
@@ -42,16 +41,23 @@ const { years } = Astro.props;
         }
       });
     };
-    // WHY: the photos load lazily, so switching before decode() resolves would fade to an empty frame.
     const show = (k: number) => {
-      wanted = k;
-      photos[k].decode().then(() => reveal(k, true), () => reveal(k, false));
+      const photo = photos[k];
+      cur = k;
+      // WHY: a failed <img> stays broken until its src is set again, even after the connection is back.
+      if (photo.complete && !photo.naturalWidth) photo.src = photo.src;
+      // WHY: the photos load lazily, so switching before decode() settles would fade to an empty frame.
+      photo.decode().catch(() => {}).then(() => {
+        if (cur !== k) return;
+        if (photo.naturalWidth) reveal(k);
+        else cur = shown;
+      });
     };
     const start = () => {
       clearInterval(timer);
       if (still) return;
       timer = setInterval(() => {
-        if (wanted === cur && photos[cur].complete) show((cur + 1) % buttons.length);
+        if (cur === shown && photos[cur].complete) show((cur + 1) % buttons.length);
       }, 4500);
     };
     buttons.forEach((b, i) => b.addEventListener('click', () => { show(i); start(); }));
