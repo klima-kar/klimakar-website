@@ -1,4 +1,5 @@
 ---
+import Photo from './Photo.astro';
 const MONTHS = [
   ['Styczeń', 'zima', 'Zimny start to obciążenie dla silnika — ogrzewanie postojowe nagrzeje go, zanim przekręcisz kluczyk.', 'Ogrzewanie postojowe', '/ogrzewanie-postojowe/'],
   ['Luty', 'zima', 'Ogrzewanie nie startuje albo dymi? Zdiagnozujemy i naprawimy Webasto i Eberspächer.', 'Umów naprawę ogrzewania', '/kontakt/'],
@@ -30,7 +31,7 @@ const sun = '<circle cx="24" cy="24" r="8"></circle><g class="kk-spin-fast" styl
       <span class="kk-eyebrow" style="margin:0">Lato · klimatyzacja</span>
       <span class="kk-sh">Latem chłodzimy.</span>
       <span class="kk-muted" style="max-width:440px">Serwis, naprawa i odgrzybianie klimatyzacji. Czynniki R134a, R1234yf, R744 i zamiennik R12.</span>
-      <img class="kk-half-photo" src="/images/lato-1.webp" alt="Parking w upalny dzień — auto z działającą klimatyzacją">
+      <Photo class="kk-half-photo" src="/images/lato-1.webp" widths={[640, 1000, 1376]} boxes={[['(max-width: 760px)', '100vw - 94px', 16 / 7], ['(max-width: 1280px)', '41vw - 30px', 16 / 7], ['', '494px', 16 / 7]]} alt="Parking w upalny dzień — auto z działającą klimatyzacją" />
     </a>
     <div class="kk-knob" aria-hidden="true"><span class="kk-blue"><img src="/images/brand/flake-white.svg" alt="" class="kk-spin-fast" style="width:22px;height:22px"></span></div>
     <a href="/ogrzewanie-postojowe/" class:list={['kk-half', { 'is-now': winter }]} data-season="zima">
@@ -41,7 +42,7 @@ const sun = '<circle cx="24" cy="24" r="8"></circle><g class="kk-spin-fast" styl
       <span class="kk-eyebrow" style="margin:0">Zima · ogrzewanie postojowe</span>
       <span class="kk-sh">Zimą grzejemy.</span>
       <span class="kk-muted" style="max-width:440px">Autoryzowany serwis Webasto i Eberspächer. Montaż DEFA. Ciepłe auto bez skrobania szyb.</span>
-      <img class="kk-half-photo" src="/images/webastoauto.jpg" alt="Samochód z ogrzewaniem postojowym zimą">
+      <Photo class="kk-half-photo" src="/images/webastoauto.jpg" widths={[640, 1000, 1376]} boxes={[['(max-width: 760px)', '100vw - 94px', 16 / 7], ['(max-width: 1280px)', '41vw - 30px', 16 / 7], ['', '494px', 16 / 7]]} alt="Samochód z ogrzewaniem postojowym zimą" />
     </a>
   </div>
 

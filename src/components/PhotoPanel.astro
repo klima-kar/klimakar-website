@@ -1,4 +1,5 @@
 ---
+import Photo from './Photo.astro';
 import SectionHeader from './SectionHeader.astro';
 
 interface Props {
@@ -17,7 +18,7 @@ const photo = season === 'summer' ? '/images/lato-1.webp' : '/images/webastoauto
 
 <section class="kk-wrap kk-section">
   <div class="kk-photopanel">
-    <img src={photo} alt="" aria-hidden="true">
+    <Photo src={photo} alt="" aria-hidden="true" />
     <div class:list={['kk-veil', { 'kk-veil--heat': season === 'winter' }]} aria-hidden="true"></div>
     <SectionHeader eyebrow={eyebrow} title={title} description={description} as={as} />
     <slot />

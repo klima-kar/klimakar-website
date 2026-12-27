@@ -26,8 +26,8 @@ export const brand: Brand = {
   },
   logo: logo.src,
   logoClass: 'kk-lw',
-  hero: { src: flags.src, alt: 'Flagi Webasto na tle nieba', position: '30% 50%' },
-  about: { src: winter.src, alt: 'Samochód z ogrzewaniem postojowym na zaśnieżonym parkingu', tag: 'Zimą grzejemy.' },
+  hero: { src: flags, alt: 'Flagi Webasto na tle nieba', position: '30% 50%' },
+  about: { src: winter, alt: 'Samochód z ogrzewaniem postojowym na zaśnieżonym parkingu', tag: 'Zimą grzejemy.' },
   ticker: ['AirTop', 'ThermoTop', 'ThermoTest', 'MultiControl', 'Telestart T99', 'Telestart T100', 'ThermoConnect'],
   services: {
     repairs: 'Naprawy Webasto AirTop i ThermoTop',

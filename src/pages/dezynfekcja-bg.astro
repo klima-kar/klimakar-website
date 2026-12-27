@@ -1,4 +1,5 @@
 ---
+import Photo from '../components/Photo.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import ContentSection from '../components/ContentSection.astro';
@@ -28,7 +29,8 @@ import CTABanner from '../components/CTABanner.astro';
 
   <ContentSection eyebrow="Dezynfekcja BG" title="Regularna dezynfekcja to podstawa">
     <p>Jednym z kluczowych problemów związanych z prawidłowym funkcjonowaniem systemu klimatyzacji jest utrzymanie go w czystości, dlatego serwis powinien mieć charakter profilaktyczny. System wentylacji wdmuchuje ciepłe lub zimne powietrze do wnętrza pojazdu. Musi ono przejść przez parownik, gdzie nagromadzone zanieczyszczenia uniemożliwiają jego swobodny przepływ. Brud, pozostałości dymu papierosowego, pyłki itp. zatykają przestrzenie pomiędzy elementami parownika, co utrudnia przepływ powietrza przez system wentylacyjny.</p>
-    <img src="/images/bg-przed.jpg" alt="Przed dezynfekcją BG" loading="lazy">
+    <Photo src="/images/bg-przed.jpg" alt="Przed dezynfekcją BG"
+      widths={[700, 1000]} boxes={[['(max-width: 760px)', '100vw - 82px'], ['(max-width: 1280px)', '49vw'], ['', '621px']]} />
     <p>Ponadto kryjące się w systemie wentylacyjnym pleśnie, bakterie, zarodniki czy grzyby dostają się do kabiny pojazdu za każdym razem, gdy włączane jest ogrzewanie lub chłodzenie. Może to powodować u kierowcy i pasażerów alergie, astmę czy inne choroby dróg oddechowych. Nie należy zapominać, że oprócz samego układu klimatyzacji źródłem nieprzyjemnych zapachów może być również kabina pojazdu — wilgoć zbierająca się pod dywanikami czy rozlane produkty spożywcze mogą stanowić doskonałą pożywkę dla mikroorganizmów.</p>
     <p>Wykonując serwis układu klimatyzacji profilaktycznie, mamy pewność, że powietrze w pojeździe będzie cały czas świeże i pozbawione wszelkich zanieczyszczeń i drobnoustrojów, które mogą być przyczyną groźnych chorób układu oddechowego. Podkreśla to chociażby Państwowy Zakład Higieny, który od kilku lat alarmuje, iż źle serwisowany układ wentylacji sprzyja rozwojowi chorób układu oddechowego. Również Światowa Organizacja Zdrowia (WHO) na opracowanej przez swoich ekspertów liście zagrożeń dla płuc umieściła m.in. zespoły chorobotwórcze związane z oddychaniem zanieczyszczonym, klimatyzowanym powietrzem.</p>
   </ContentSection>
@@ -38,7 +40,8 @@ import CTABanner from '../components/CTABanner.astro';
     <p>Do parownika nie trzeba wtedy docierać lancą. Preparat BG Frigi-Clean wprowadzamy wężykiem bezpośrednio do obudowy parownika. Tam zamienia się w gęstą, aktywną pianę, która wypełnia cały parownik i usuwa nagromadzony brud, osady i pozostałości dymu papierosowego. Razem z nimi znika źródło nieprzyjemnych zapachów.</p>
     <p>Drugi etap obejmuje cały układ wentylacji. Przy włączonym nawiewie rozpylamy preparat BG Frigi-Fresh do wlotu świeżego powietrza, a nawiew rozprowadza go po kanałach i kabinie. Preparat ogranicza rozwój grzybów i pleśni w parowniku i kanałach.</p>
     <p>Czysty parownik to też swobodny przepływ powietrza, więc chłodzenie i ogrzewanie znów działają wydajnie.</p>
-    <img src="/images/bg-po.jpg" alt="Parownik po dezynfekcji BG" loading="lazy">
+    <Photo src="/images/bg-po.jpg" alt="Parownik po dezynfekcji BG"
+      widths={[700, 1000]} boxes={[['(max-width: 760px)', '100vw - 82px'], ['(max-width: 1280px)', '49vw'], ['', '621px']]} />
     <div class="kk-fineprint">Zdjęcie: BG Poland</div>
   </ContentSection>
 

@@ -1,4 +1,5 @@
 ---
+import Photo from '../components/Photo.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import ContentSection from '../components/ContentSection.astro';
@@ -35,7 +36,8 @@ import { tunapRow } from '../data/ceny';
   <ContentSection eyebrow="Dezynfekcja TUNAP" title="Preparat do czyszczenia klimatyzacji Contra Sept 180">
     <p>Nowoczesny, bezaldehydowy preparat do czyszczenia klimatyzacji kompleksowo zwalcza nieprzyjemne zapachy powstające z biegiem czasu na skutek gromadzenia się bakterii i grzybów. Zwycięzca testu na najskuteczniejszy preparat do czyszczenia układów klimatyzacji przeprowadzonego przez Niemiecki Instytut ds. Astmy i Alergii.</p>
     <p>Procedurę czyszczenia klimatyzacji metodą TUNAP można podsumować jako unikanie „dróg na skróty”. Jej kluczowym punktem jest dokładne wyczyszczenie parownika, który jest elementem układu, na którym gromadzi się najwięcej osadów, bakterii i grzybów. Czyszczenie chemiczne specjalnym środkiem jest tu połączone z myciem ciśnieniowym, które pozwala wypłukać cały brud i usunąć go z przewodów wentylacyjnych pojazdu. Układ zostaje także zabezpieczony, co na dłuższy czas tworzy barierę dla rozwoju kolejnych, szkodliwych dla zdrowia mikroorganizmów.</p>
-    <img src="/images/tunap-mycie2.webp" alt="Podczas dezynfekcji TUNAP" loading="lazy">
+    <Photo src="/images/tunap-mycie2.webp" alt="Podczas dezynfekcji TUNAP"
+      widths={[700, 1000]} boxes={[['(max-width: 760px)', '100vw - 82px'], ['(max-width: 1280px)', '49vw'], ['', '621px']]} />
     <ul class="kk-checklist">
       {[
         'Szczególnie polecany do kompleksowego czyszczenia układów klimatyzacji',
@@ -47,7 +49,8 @@ import { tunapRow } from '../data/ceny';
       ))}
     </ul>
     <p>Bakterie, grzyby i mikroorganizmy osiedlające się w układzie klimatyzacji mogą prowadzić do zanieczyszczenia powietrza w samochodzie. Firma TUNAP zaleca 1 do 2 razy w roku przeprowadzenie profesjonalnej dezynfekcji parownika oraz kanałów powietrznych, używając preparatów do czyszczenia układów klimatyzacji najwyższej jakości. Preparat do czyszczenia klimatyzacji Contra Sept 180 pozwala usunąć przeszkadzające, nieprzyjemne zapachy oraz zapobiec ponownemu osiedlaniu się bakterii, grzybów oraz mikroorganizmów na długi czas. Preparaty do czyszczenia klimatyzacji Contra Sept® są szczególnie polecane dla małych dzieci, alergików i astmatyków. Pozwól sobie swobodnie oddychać!</p>
-    <img src="/images/tunap-przedipo.webp" alt="Tunap przed i po" loading="lazy">
+    <Photo src="/images/tunap-przedipo.webp" alt="Tunap przed i po"
+      widths={[700, 1000]} boxes={[['(max-width: 760px)', '100vw - 82px'], ['(max-width: 1280px)', '49vw'], ['', '621px']]} />
     <div class="kk-fineprint">Źródło: tunap.pl, motofocus.pl</div>
   </ContentSection>
 

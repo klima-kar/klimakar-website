@@ -1,0 +1,38 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import type { HTMLAttributes } from 'astro/types';
+
+type CoverBox = [media: string, cssWidth: string, boxRatio?: number];
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'sizes' | 'srcset'> {
+  src: string | ImageMetadata;
+  alt: string;
+  widths?: number[];
+  boxes?: CoverBox[];
+  priority?: boolean;
+}
+
+const { src, alt, widths, boxes = [], priority = false, ...attrs } = Astro.props;
+
+const files = import.meta.glob<ImageMetadata>('/public/images/**/*.{jpg,JPG,jpeg,png,webp}', { eager: true, import: 'default' });
+const file = typeof src === 'string' ? files[`/public${src}`] : src;
+if (!file) throw new Error(`Photo: no image at public${src}`);
+
+const image = await getImage({ src: file, format: 'webp', widths });
+// WHY: a photo wider than its cover box is scaled to the box height, so it needs more pixels than the box is wide.
+const sizes = boxes
+  .map(([media, width, ratio = Infinity]) => `${media} calc((${width}) * ${Math.max(1, file.width / file.height / ratio).toFixed(2)})`.trim())
+  .join(', ');
+---
+
+<img
+  {...attrs}
+  src={image.src}
+  srcset={widths && image.srcSet.attribute}
+  sizes={widths && sizes}
+  alt={alt}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : undefined}
+  decoding={priority ? undefined : 'async'}
+/>
