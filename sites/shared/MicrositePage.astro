@@ -1,5 +1,6 @@
 ---
 import MicroLayout from './MicroLayout.astro';
+import Photo from '../../src/components/Photo.astro';
 import SectionHeader from '../../src/components/SectionHeader.astro';
 import ProductCard from '../../src/components/ProductCard.astro';
 import HeaterTypes from '../../src/components/HeaterTypes.astro';
@@ -24,7 +25,7 @@ const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' };
 
 const types = heaterTypes(brand.heaters.app, [brand.key]).map((t) => ({
   ...t,
-  models: withImages(t.models, brand.heaterImages).map((m) => ({ ...m, image: m.imageSrc })),
+  models: withImages(t.models, brand.heaterImages).map((m) => ({ ...m, image: m.photo })),
 }));
 
 const years = [
@@ -55,7 +56,8 @@ const ticker = brand.ticker;
       </div>
     </div>
     <div class="mk-hero-media">
-      <div class="kk-frost kk-frame"><div class="kk-frame-photo mk-hero-photo"><img src={brand.hero.src} alt={brand.hero.alt} style={brand.hero.position ? `object-position:${brand.hero.position}` : undefined} fetchpriority="high"></div></div>
+      <div class="kk-frost kk-frame"><div class="kk-frame-photo mk-hero-photo"><Photo src={brand.hero.src} alt={brand.hero.alt} style={brand.hero.position ? `object-position:${brand.hero.position}` : undefined} priority
+        widths={[800, 1200, 1920]} boxes={[['(max-width: 760px)', '100vw - 50px', 4 / 3], ['(max-width: 1100px)', '100vw - 64px', 16 / 9], ['(max-width: 1280px)', '100vw - 78px', 21 / 8], ['', '1200px', 21 / 8]]} /></div></div>
       <span class="kk-frost mk-plate">
         <span class="mk-plate-logo"><img src={brand.logo} alt={brand.name} class={brand.logoClass}></span>
         <span class="mk-plate-text"><b class="kk-blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></b>Autoryzowany serwis od 2009 roku</span>
@@ -79,7 +81,8 @@ const ticker = brand.ticker;
   <section class="kk-wrap kk-section" id="o-nas">
     <div class="kk-benefits mk-about">
       <div class="kk-benefits-photo">
-        <div class="kk-frost kk-frame"><div class="kk-frame-photo"><img src={brand.about.src} alt={brand.about.alt} loading="lazy" style={brand.about.position ? `object-position:${brand.about.position}` : undefined}></div></div>
+        <div class="kk-frost kk-frame"><div class="kk-frame-photo"><Photo src={brand.about.src} alt={brand.about.alt} style={brand.about.position ? `object-position:${brand.about.position}` : undefined}
+          widths={[800, 1200, 1700]} boxes={[['(max-width: 760px)', '100vw - 50px', 4 / 3], ['(max-width: 1280px)', '45vw - 14px', 4 / 3], ['', '562px', 4 / 3]]} /></div></div>
         <div class="kk-frost kk-benefits-tag"><span class="kk-sh mk-about-tag">{brand.about.tag}</span></div>
       </div>
       <div>
@@ -138,7 +141,7 @@ const ticker = brand.ticker;
     <SectionHeader eyebrow={brand.name} title={`Systemy sterowania ${brand.name}`} description={brand.controls.description} />
     <div class="kk-products">
       {brand.controls.items.map((c) => (
-        <ProductCard name={c.name} type={c.type} image={c.imageSrc} imageAlt={`${brand.name} ${c.name}`} features={c.features} retired={c.retired} />
+        <ProductCard name={c.name} type={c.type} image={c.photo} imageAlt={`${brand.name} ${c.name}`} features={c.features} retired={c.retired} />
       ))}
     </div>
   </section>
@@ -219,7 +222,7 @@ const ticker = brand.ticker;
   .mk-hero-photo {
     aspect-ratio: 21 / 8;
   }
-  .mk-hero-photo img {
+  .mk-hero-photo :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;

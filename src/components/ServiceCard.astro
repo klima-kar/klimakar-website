@@ -1,4 +1,6 @@
 ---
+import Photo from './Photo.astro';
+
 interface Props {
   variant?: 'standard' | 'brand' | 'spotlight' | 'image';
   title: string;
@@ -26,7 +28,8 @@ const classes = {
 
 {variant === 'image' ? (
   <Tag href={href} class={classes} id={id}>
-    <img src={image} alt={imageAlt}>
+    <Photo src={image!} alt={imageAlt}
+      widths={[400, 700, 1024]} boxes={[['(max-width: 760px)', '100vw - 50px', 2], ['(max-width: 1280px)', '30vw', 2], ['', '378px', 2]]} />
     <span>
       <span class="kk-ico"><slot /></span>
       <span class="kk-card-title">{title}</span>

@@ -1,9 +1,11 @@
+import type { ImageMetadata } from 'astro';
+
 export type HeaterBrand = 'webasto' | 'eberspaecher';
 
 export interface HeaterModel {
   brand: HeaterBrand;
   name: string;
-  image: string;
+  image: string | ImageMetadata;
   features: string[];
 }
 

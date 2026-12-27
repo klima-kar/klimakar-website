@@ -27,6 +27,8 @@ if (duplicate) throw new Error(`realizacje/${entry.id}: "## ${duplicate.text}" a
 for (const p of photos) {
   if (!h2s.some((h) => h.text === p.section)) throw new Error(`realizacje/${entry.id}: photo section "${p.section}" matches no "## " heading`);
 }
+const wideSizes = '(max-width: 760px) calc(100vw - 82px), (max-width: 1280px) 49vw, 621px';
+const halfSizes = '(max-width: 760px) calc(50vw - 48px), (max-width: 1280px) 24vw, 303px';
 const MAX_PHOTO_SIDE = 1600;
 for (const { src } of [cover, ...photos]) {
   if (Math.max(src.width, src.height) > MAX_PHOTO_SIDE) throw new Error(`realizacje/${entry.id}: a photo is ${src.width}x${src.height}; at most ${MAX_PHOTO_SIDE} px on the long side`);
@@ -81,7 +83,7 @@ const jsonLd = {
     title={heading}
     lead={intro}
     longTitle
-    image={heroImage.src}
+    image={cover.src}
     imageAlt={cover.alt}
     actions={[{ label: 'Umów wizytę', href: '/kontakt/' }, { label: 'Zobacz cennik', href: '/cennik/' }]}
   />
@@ -103,7 +105,7 @@ const jsonLd = {
               <div class="kk-post-photos">
                 {s.photos.map((p) => (
                   <figure class:list={{ 'kk-post-wide': p.src.width > p.src.height }}>
-                    <Image src={p.src} alt={p.alt} widths={[...new Set([Math.min(480, p.src.width), Math.min(960, p.src.width)])]} sizes="(max-width: 900px) 100vw, 640px" />
+                    <Image src={p.src} alt={p.alt} widths={[...new Set([320, 640, 960, 1280].map((w) => Math.min(w, p.src.width)))]} sizes={p.src.width > p.src.height ? wideSizes : halfSizes} />
                     {p.caption && <figcaption class="kk-fineprint">{p.caption}</figcaption>}
                   </figure>
                 ))}

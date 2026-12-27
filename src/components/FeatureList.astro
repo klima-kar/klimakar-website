@@ -1,4 +1,6 @@
 ---
+import Photo from './Photo.astro';
+
 interface Props {
   eyebrow: string;
   title: string;
@@ -20,7 +22,8 @@ const photo = image ? { ...seasonal, src: image, alt: imageAlt } : seasonal;
 <section class="kk-wrap kk-section" id={id}>
   <div class="kk-benefits">
     <div class="kk-benefits-photo">
-      <div class="kk-frost kk-frame"><div class="kk-frame-photo"><img src={photo.src} alt={photo.alt} loading="lazy"></div></div>
+      <div class="kk-frost kk-frame"><div class="kk-frame-photo"><Photo src={photo.src} alt={photo.alt}
+        widths={[700, 1200, 1600]} boxes={[['(max-width: 760px)', '100vw - 50px', 4 / 3], ['(max-width: 1280px)', '40vw - 24px', 4 / 5], ['', '504px', 4 / 5]]} /></div></div>
       <div class="kk-frost kk-benefits-tag"><span class="kk-sh">{photo.line}</span></div>
     </div>
     <div>

@@ -1,8 +1,9 @@
 ---
+import type { ImageMetadata } from 'astro';
 import ProductCard from './ProductCard.astro';
 
 interface Props {
-  models: { brand: string; name: string; image: string; features: string[] }[];
+  models: { brand: string; name: string; image: string | ImageMetadata; features: string[] }[];
 }
 
 const { models } = Astro.props;
