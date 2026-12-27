@@ -69,10 +69,12 @@ const cards = [
 
 const page = (card) => `<!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Onest:wght@400;500;600;700&display=block">
 <link rel="stylesheet" href="${file('src/styles/global.css')}">
 <link rel="stylesheet" href="${file('src/styles/szron.css')}">
 <style>
+  @font-face { font-family: Unbounded; src: url("${file('src/assets/fonts/Unbounded.woff2')}"); font-weight: 400 700; }
+  @font-face { font-family: Onest; src: url("${file('src/assets/fonts/Onest.woff2')}"); font-weight: 400 700; }
+  :root { --font-unbounded: Unbounded, sans-serif; --font-onest: Onest, sans-serif; }
   html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; }
   .og { box-sizing: border-box; width: ${W}px; height: ${H}px; display: flex; align-items: center; justify-content: center; }
   .og-text { position: relative; width: ${SQUARE_CROP_SAFE_PX}px; display: flex; flex-direction: column; align-items: center; text-align: center; }
