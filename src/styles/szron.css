@@ -117,7 +117,7 @@
 .kk-chip--on-brand{background:var(--on-dark-fill);color:var(--white)}
 .kk-chip--ice{background:var(--ice-chip-fill);border:1px solid var(--ice-chip-line);color:var(--white)}
 .kk-chip--outline{background:none;border:1px solid var(--on-dark-line);color:var(--white)}
-.kk-dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none;animation:kk-pulse 1.8s ease-in-out infinite}
+.kk-dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none;animation:kk-pulse 1.8s steps(9) infinite}
 .kk-chip--ice .kk-dot{background:var(--brand-ice)}
 .kk-open{display:flex;align-items:flex-start;gap:8px;margin-top:8px;font-size:14px;line-height:20px;color:var(--text-muted)}
 .kk-open a{color:var(--brand);font-weight:600}
@@ -234,9 +234,9 @@
 .kk-tile{display:block;border-radius:var(--radius-card);padding:var(--frame-inset)}
 .kk-tile img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:var(--radius-gallery-photo)}
 
-.kk-frame{border-radius:var(--radius-frame);padding:var(--frame-inset)}
+.kk-frame{border-radius:var(--radius-frame);padding:var(--frame-inset);-webkit-backdrop-filter:none;backdrop-filter:none}
 .kk-frame-photo{position:relative;aspect-ratio:4/3;border-radius:var(--radius-frame-photo);overflow:hidden;background:var(--ground-photo)}
-.kk-fade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .9s ease,transform 5s ease}
+.kk-fade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .9s ease,transform 5s steps(50)}
 .kk-fade.on{opacity:1;transform:scale(1)}
 .kk-years{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:8px}
 .kk-year{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;text-align:left;border:1px solid var(--brand-line);background:var(--frost-year);border-radius:var(--radius-photo);padding:12px 14px 14px;cursor:pointer;font:inherit;color:var(--navy);min-height:64px;transition:background-color .4s,box-shadow .4s}
@@ -244,8 +244,8 @@
 .kk-year-l{display:block;font-size:12px;color:var(--text-muted);transition:color .4s}
 .kk-year.on{background:var(--brand);box-shadow:var(--shadow-brand)}
 .kk-year.on .kk-year-n,.kk-year.on .kk-year-l{color:var(--white)}
-.kk-year-bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:rgba(255,255,255,.85)}
-.kk-year.on .kk-year-bar{animation:kk-yearbar 4.5s linear forwards}
+.kk-year-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:rgba(255,255,255,.85)}
+.kk-year.on .kk-year-bar{animation:kk-yearbar 4.5s steps(45) forwards}
 
 .kk-glow{position:absolute;border-radius:50%;pointer-events:none}
 .kk-glow--brand{left:-120px;top:180px;width:640px;height:520px;background:var(--brand);opacity:.42}
@@ -415,15 +415,17 @@ textarea.kk-input{resize:vertical}
 @keyframes kk-spin{to{transform:rotate(360deg)}}
 @keyframes kk-drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,-30px) scale(1.08)}}
 @keyframes kk-pulse{0%,100%{opacity:1}50%{opacity:.35}}
-@keyframes kk-yearbar{from{width:0}to{width:100%}}
-.kk-spin{animation:kk-spin 40s linear infinite}
-.kk-spin-fast{animation:kk-spin 10s linear infinite}
-.kk-drift{animation:kk-drift 16s ease-in-out infinite;filter:blur(var(--blur-glow))}
-.kk-drift2{animation:kk-drift 22s ease-in-out infinite reverse;filter:blur(var(--blur-glow-soft))}
+@keyframes kk-yearbar{to{transform:scaleX(1)}}
+/* WHY: every animation frame makes the browser redraw all backdrop blurs on screen: a full CPU core without a fast GPU.
+   Steps share a 100 ms grid (blurred glows 2/s, slow spin 5/s, fast spin, dot and timeline 10/s), so frames of animations started together coincide. */
+.kk-spin{animation:kk-spin 40s steps(200) infinite}
+.kk-spin-fast{animation:kk-spin 10s steps(100) infinite}
+.kk-drift{animation:kk-drift 16s steps(16) infinite;filter:blur(var(--blur-glow))}
+.kk-drift2{animation:kk-drift 22s steps(22) infinite reverse;filter:blur(var(--blur-glow-soft))}
 @media (prefers-reduced-motion: reduce){
   .kk-spin,.kk-spin-fast,.kk-drift,.kk-drift2,.kk-dot{animation:none}
   .kk-card,.kk-btn,.kk-fade,.kk-nav-pill,.kk-headbar{transition:none}
-  .kk-year.on .kk-year-bar{animation:none;width:100%}
+  .kk-year.on .kk-year-bar{animation:none;transform:none}
 }
 
 @container kk (max-width: 1180px){
