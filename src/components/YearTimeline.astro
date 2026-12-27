@@ -28,6 +28,7 @@ const { years } = Astro.props;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let cur = 0;
     let shown = 0;
+    let tried = 0;
     let timer: ReturnType<typeof setInterval> | undefined;
     const reveal = (k: number) => {
       shown = k;
@@ -43,7 +44,7 @@ const { years } = Astro.props;
     };
     const show = (k: number) => {
       const photo = photos[k];
-      cur = k;
+      cur = tried = k;
       // WHY: a failed <img> stays broken until its src is set again, even after the connection is back.
       if (photo.complete && !photo.naturalWidth) photo.src = photo.src;
       // WHY: the photos load lazily, so switching before decode() settles would fade to an empty frame.
@@ -57,7 +58,7 @@ const { years } = Astro.props;
       clearInterval(timer);
       if (still) return;
       timer = setInterval(() => {
-        if (cur === shown && photos[cur].complete) show((cur + 1) % buttons.length);
+        if (cur === shown && photos[cur].complete) show((tried + 1) % buttons.length);
       }, 4500);
     };
     buttons.forEach((b, i) => b.addEventListener('click', () => { show(i); start(); }));
