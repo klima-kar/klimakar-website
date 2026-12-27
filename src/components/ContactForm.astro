@@ -74,7 +74,7 @@ const { fineprint = true } = Astro.props;
   let token: Promise<string> | undefined;
   let tokenAt = 0;
   const getToken = () =>
-    (token ??= fetch(`${endpoint}?token=1`, { cache: 'no-store', signal: AbortSignal.timeout(TOKEN_TIMEOUT_MS) })
+    (token ??= fetch(`${endpoint}?token=1`, { cache: 'no-store', signal: AbortSignal.timeout?.(TOKEN_TIMEOUT_MS) })
       .then((r) => r.json())
       // WHY: contact.php answers "sent" but drops a token under 3 s old, so its age must count from arrival, not from the request.
       .then((d) => { tokenAt = Date.now(); return String(d.token ?? ''); })
@@ -122,7 +122,7 @@ const { fineprint = true } = Astro.props;
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...data, token: fresh }),
-        signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
+        signal: AbortSignal.timeout?.(SEND_TIMEOUT_MS),
       });
       const result = await response.json();
 
