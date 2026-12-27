@@ -72,8 +72,8 @@
   --blur-glow-soft: 100px;
   --bp-mobile: 760px;
   --phone-max: 430px;
-  --font-display: "Unbounded", "Onest", system-ui, sans-serif;
-  --font-body: "Onest", system-ui, sans-serif;
+  --font-display: var(--font-unbounded);
+  --font-body: var(--font-onest);
 }
 
 .kk-root{container:kk/inline-size;position:relative;overflow:hidden;overflow:clip;background-color:var(--ground);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}

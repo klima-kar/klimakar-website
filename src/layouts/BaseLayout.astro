@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets';
 import '../styles/global.css';
 import '../styles/szron.css';
 import Header from '../components/Header.astro';
@@ -50,12 +51,8 @@ const absoluteImageUrl = new URL(image, noindex ? 'https://demo.klima-kar.pl' : 
     <meta property="og:image:alt" content="Klima-Kar — klimatyzacja i ogrzewanie Twojego auta, Wrocław" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Onest:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <Font cssVariable="--font-unbounded" preload />
+    <Font cssVariable="--font-onest" preload />
 
     <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"AutoRepair","@id":businessId,"name":"Klima-Kar","description":"Profesjonalny serwis klimatyzacji samochodowej oraz ogrzewań postojowych Webasto, Eberspächer i DEFA we Wrocławiu.","url":"https://klima-kar.wroclaw.pl","telephone":["+48713371450","+48605594506"],"email":"serwis@klima-kar.pl","address":{"@type":"PostalAddress","streetAddress":"ul. Grota-Roweckiego 129","addressLocality":"Wrocław","postalCode":"52-214","addressCountry":"PL"},"geo":{"@type":"GeoCoordinates","latitude":51.05556,"longitude":17.03197},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"},"image":"https://klima-kar.wroclaw.pl/images/logo.svg","priceRange":"$$","areaServed":{"@type":"City","name":"Wrocław"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Usługi","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Klimatyzacja samochodowa"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Ogrzewanie postojowe Webasto"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Ogrzewanie postojowe Eberspächer"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Ogrzewanie postojowe DEFA"}}]}})} />
     <slot name="head" />
