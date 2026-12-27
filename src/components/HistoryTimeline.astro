@@ -1,4 +1,6 @@
 ---
+import Photo from './Photo.astro';
+
 interface Props {
   items: { year: string; title: string; description: string; image?: string; imageAlt?: string; imagePosition?: string }[];
 }
@@ -11,7 +13,8 @@ const { items } = Astro.props;
     <div class="kk-history-item">
       <span class="kk-history-year kk-blue">{item.year}</span>
       <div class="kk-frost kk-history-card">
-        {item.image && <img src={item.image} alt={item.imageAlt ?? ''} style={item.imagePosition ? `object-position:${item.imagePosition}` : undefined} loading="lazy">}
+        {item.image && <Photo src={item.image} alt={item.imageAlt ?? ''} style={item.imagePosition ? `object-position:${item.imagePosition}` : undefined}
+          widths={[600, 1000, 1500]} boxes={[['(max-width: 760px)', '100vw - 118px', 16 / 9], ['(max-width: 1150px)', '42vw - 20px', 16 / 9], ['', '474px', 16 / 9]]} />}
         <div class="kk-history-body"><h3>{item.title}</h3><p>{item.description}</p></div>
       </div>
     </div>

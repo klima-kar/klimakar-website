@@ -26,8 +26,8 @@ export const brand: Brand = {
   },
   logo: logo.src,
   logoClass: 'kk-le',
-  hero: { src: winter.src, alt: 'Ciepłe auto bez śniegu obok zaśnieżonego samochodu', position: '50% 60%' },
-  about: { src: easyScan.src, alt: 'Diagnostyka ogrzewania testerem Eberspächer EasyScan', position: '45% 50%', tag: 'Eberspächer EasyScan' },
+  hero: { src: winter, alt: 'Ciepłe auto bez śniegu obok zaśnieżonego samochodu', position: '50% 60%' },
+  about: { src: easyScan, alt: 'Diagnostyka ogrzewania testerem Eberspächer EasyScan', position: '45% 50%', tag: 'Eberspächer EasyScan' },
   ticker: ['Airtronic', 'Hydronic', 'EasyScan', 'EasyStart Select', 'EasyStart Timer', 'EasyStart Pro', 'EasyStart Remote+', 'EasyStart Web'],
   services: {
     repairs: 'Naprawy Airtronic i Hydronic',

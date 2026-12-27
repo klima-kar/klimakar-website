@@ -1,7 +1,8 @@
+import type { ImageMetadata } from 'astro';
 import type { ControlSystem } from '../../src/data/sterowanie';
 
 export interface Img {
-  src: string;
+  src: ImageMetadata;
   alt: string;
   position?: string;
 }
@@ -25,17 +26,17 @@ export interface Brand {
   };
   controls: {
     description: string;
-    items: (ControlSystem & { imageSrc: string })[];
+    items: (ControlSystem & { photo: ImageMetadata })[];
   };
-  heaterImages: Record<string, { src: string }>;
+  heaterImages: Record<string, ImageMetadata>;
 }
 
 /** Resolves the `/images/...` paths in src/data to the images a brand site imported. */
-export function withImages<T extends { image: string }>(items: T[], images: Record<string, { src: string }>) {
+export function withImages<T extends { image: unknown }>(items: T[], images: Record<string, ImageMetadata>) {
   return items.map((item) => {
-    const image = images[item.image];
-    if (!image) throw new Error(`Brand site: import ${item.image} in brand.ts`);
-    return { ...item, imageSrc: image.src };
+    const photo = images[String(item.image)];
+    if (!photo) throw new Error(`Brand site: import ${item.image} in brand.ts`);
+    return { ...item, photo };
   });
 }
 

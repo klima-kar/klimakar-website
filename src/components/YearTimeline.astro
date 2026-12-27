@@ -1,4 +1,6 @@
 ---
+import Photo from './Photo.astro';
+
 interface Props {
   years: { year: string; label: string; src: string; alt: string; position?: string }[];
 }
@@ -8,7 +10,8 @@ const { years } = Astro.props;
 
 <div class="kk-frost kk-frame kk-yeartimeline">
   <div class="kk-frame-photo">
-    {years.map((y, i) => <img class:list={['kk-fade', { on: i === 0 }]} src={y.src} alt={y.alt} style={y.position ? `object-position:${y.position}` : undefined}>)}
+    {years.map((y, i) => <Photo class:list={['kk-fade', { on: i === 0 }]} src={y.src} alt={y.alt} style={y.position ? `object-position:${y.position}` : undefined}
+      widths={[700, 1200]} boxes={[['(max-width: 1005px)', '100vw - 50px', 4 / 3], ['(max-width: 1280px)', '50vw - 60px', 4 / 3], ['', '580px', 4 / 3]]} />)}
   </div>
   <div class="kk-years">
     {years.map((y, i) => (
@@ -20,13 +23,15 @@ const { years } = Astro.props;
 <script>
   const forceReflow = (el: HTMLElement) => void el.offsetWidth;
   document.querySelectorAll<HTMLElement>('.kk-yeartimeline').forEach((root) => {
-    const photos = [...root.querySelectorAll<HTMLElement>('.kk-fade')];
+    const photos = [...root.querySelectorAll<HTMLImageElement>('.kk-fade')];
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('.kk-year')];
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let cur = 0;
+    let shown = 0;
+    let tried = 0;
     let timer: ReturnType<typeof setInterval> | undefined;
-    const show = (k: number) => {
-      cur = k;
+    const reveal = (k: number) => {
+      shown = k;
       photos.forEach((p, i) => p.classList.toggle('on', i === k));
       buttons.forEach((b, i) => {
         b.classList.remove('on');
@@ -37,9 +42,24 @@ const { years } = Astro.props;
         }
       });
     };
+    const show = (k: number) => {
+      const photo = photos[k];
+      cur = tried = k;
+      // WHY: a failed <img> stays broken until its src is set again, even after the connection is back.
+      if (photo.complete && !photo.naturalWidth) photo.src = photo.src;
+      // WHY: the photos load lazily, so switching before decode() settles would fade to an empty frame.
+      photo.decode().catch(() => {}).then(() => {
+        if (cur !== k) return;
+        if (photo.naturalWidth) reveal(k);
+        else cur = shown;
+      });
+    };
     const start = () => {
       clearInterval(timer);
-      if (!still) timer = setInterval(() => show((cur + 1) % buttons.length), 4500);
+      if (still) return;
+      timer = setInterval(() => {
+        if (cur === shown && photos[cur].complete) show((tried + 1) % buttons.length);
+      }, 4500);
     };
     buttons.forEach((b, i) => b.addEventListener('click', () => { show(i); start(); }));
     new IntersectionObserver((entries) => {
