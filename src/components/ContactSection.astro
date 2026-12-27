@@ -14,7 +14,7 @@ const { intro = true } = Astro.props;
   <div aria-hidden="true" class="kk-glow kk-glow--brand kk-drift"></div>
   <div aria-hidden="true" class="kk-glow kk-glow--ice kk-drift2"></div>
   <div class="kk-frost kk-contact">
-    <div>
+    <div class="kk-contact-info">
       {intro && (
         <>
           <p class="kk-eyebrow">Kontakt</p>
@@ -35,6 +35,16 @@ const { intro = true } = Astro.props;
     <ContactForm />
   </div>
 </section>
+
+<style>
+  .kk-contact-info {
+    display: flex;
+    flex-direction: column;
+  }
+  .kk-map {
+    flex-grow: 1;
+  }
+</style>
 
 <script>
   document.querySelectorAll<HTMLAnchorElement>('a.kk-btn[href="/kontakt/"]').forEach((a) => a.setAttribute('href', '#kontakt'));
