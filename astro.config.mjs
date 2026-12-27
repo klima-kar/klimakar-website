@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { cssTarget } from './css-target.mjs';
-import { fonts } from './fonts.mjs';
+import { fonts } from './fonts.ts';
 
 export default defineConfig({
   site: 'https://klima-kar.wroclaw.pl',

@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { copyFileSync } from 'node:fs';
 import { cssTarget } from '../css-target.mjs';
-import { fonts } from '../fonts.mjs';
+import { fonts } from '../fonts.ts';
 
 export function microsite(name, domain) {
   return defineConfig({
