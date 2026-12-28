@@ -9,7 +9,7 @@ import PartnerCard from '../components/PartnerCard.astro';
 import YearTimeline from '../components/YearTimeline.astro';
 import ContactSection from '../components/ContactSection.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
-import { Columns4, ShieldCheck, Search, Zap, Wrench } from 'lucide-astro';
+import { Columns4, ShieldCheck, Search, Zap, Wrench } from '@lucide/astro';
 import Komunikat from '../components/Komunikat.astro';
 
 const years = [
@@ -19,7 +19,7 @@ const years = [
   { year: '2009', label: 'Autoryzacja Webasto i Eberspächer', src: '/images/2009-autoryzacja.webp', alt: 'Logo Webasto i Eberspächer' },
 ];
 
-const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' };
+const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' } as const;
 ---
 
 <BaseLayout

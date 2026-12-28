@@ -9,11 +9,11 @@ import CTABanner from '../components/CTABanner.astro';
 import RealizacjeBlock from '../components/RealizacjeBlock.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import HeaterModels from '../components/HeaterModels.astro';
-import { Car, Truck } from 'lucide-astro';
+import { Car, Truck } from '@lucide/astro';
 import { heaterTypes } from '../data/ogrzewanie';
 import { prices } from '../data/ceny';
 
-const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' };
+const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' } as const;
 
 const brands = [
   {

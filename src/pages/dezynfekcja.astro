@@ -8,9 +8,9 @@ import PriceGroup from '../components/PriceGroup.astro';
 import CTABanner from '../components/CTABanner.astro';
 import Today from '../components/Today.astro';
 import { prices, tunapRow, ultrasonicRow } from '../data/ceny';
-import { ShieldCheck, AudioWaveform, Droplet } from 'lucide-astro';
+import { ShieldCheck, AudioWaveform, Droplet } from '@lucide/astro';
 
-const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' };
+const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' } as const;
 ---
 
 <BaseLayout

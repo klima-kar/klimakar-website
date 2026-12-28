@@ -17,7 +17,7 @@
     "build:eberspaecher": "astro build --config sites/eberspaecher/astro.config.mjs",
     "build:all": "npm run build && npm run build:webasto && npm run build:eberspaecher",
     "build:demo": "npm run build && MICROSITE_BASE=/strony/webasto/ npm run build:webasto && MICROSITE_BASE=/strony/eberspaecher/ npm run build:eberspaecher && rm -rf dist/strony && mkdir -p dist/strony/webasto dist/strony/eberspaecher && cp -a dist-webasto/. dist/strony/webasto/ && cp -a dist-eberspaecher/. dist/strony/eberspaecher/ && cp demo/status-demo.json dist/",
-    "check:types": "astro check",
+    "check:types": "astro sync && tsc --noEmit --runExternalCode",
     "check:links": "node scripts/check-links.mjs",
     "check:content": "node --test scripts/copy-rules.test.mjs && node scripts/check-content.mjs",
     "check:layout": "node scripts/check-layout.mjs",
@@ -27,11 +27,11 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "astro": "^7.5.2",
-    "lucide-astro": "^0.556.0"
+    "@lucide/astro": "^1.96.0",
+    "astro": "^7.5.2"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
+    "@astrojs/ts-content-mapper": "^0.2.1",
     "playwright-core": "1.66.1",
     "typescript": "^7.1.2"
   },

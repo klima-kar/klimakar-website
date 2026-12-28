@@ -7,9 +7,9 @@ import ProcessSteps from '../components/ProcessSteps.astro';
 import CTABanner from '../components/CTABanner.astro';
 import RealizacjeBlock from '../components/RealizacjeBlock.astro';
 import { prices } from '../data/ceny';
-import { Columns4, Wind, Search, Zap, Wrench, ShieldCheck, AudioWaveform, Layers, Droplet, CalendarCheck, BadgeCheck } from 'lucide-astro';
+import { Columns4, Wind, Search, Zap, Wrench, ShieldCheck, AudioWaveform, Layers, Droplet, CalendarCheck, BadgeCheck } from '@lucide/astro';
 
-const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' };
+const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' } as const;
 ---
 
 <BaseLayout
