@@ -15,14 +15,14 @@ import { withImages } from './brand';
 import flakeBlue from '../../public/images/brand/flake-blue.svg';
 import flakeWhite from '../../public/images/brand/flake-white.svg';
 import markWhite from '../../public/images/brand/mark-white.svg';
-import { CalendarCheck, CircleFadingArrowUp, Flame, MapPin, Stethoscope, Wrench } from 'lucide-astro';
+import { CalendarCheck, CircleFadingArrowUp, Flame, MapPin, Stethoscope, Wrench } from '@lucide/astro';
 
 interface Props {
   brand: Brand;
 }
 
 const { brand } = Astro.props;
-const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' };
+const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' } as const;
 
 const types = heaterTypes(brand.heaters.app, [brand.key]).map((t) => ({
   ...t,

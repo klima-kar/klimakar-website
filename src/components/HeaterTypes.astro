@@ -1,7 +1,7 @@
 ---
 import SectionHeader from './SectionHeader.astro';
 import HeaterModels from './HeaterModels.astro';
-import { Car, Flame, Truck } from 'lucide-astro';
+import { Car, Flame, Truck } from '@lucide/astro';
 import type { heaterTypes } from '../data/ogrzewanie';
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { types, id } = Astro.props;
-const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' };
+const icon = { size: 24, 'stroke-width': 1.8, 'aria-hidden': 'true' } as const;
 const check = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>';
 ---
 
