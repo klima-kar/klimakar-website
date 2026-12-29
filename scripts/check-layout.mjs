@@ -86,7 +86,7 @@ for (const root of siteDirs) {
   }
 }
 
-const browser = await chromium.launch({ channel: process.env.GITHUB_ACTIONS ? 'chrome' : undefined });
+const browser = await chromium.launch();
 const queue = [...jobs];
 await Promise.all(
   Array.from({ length: PARALLEL_PAGES }, async () => {

@@ -28,8 +28,11 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Type check
-        run: npm run check:types
+      - name: Type check while the browser for the layout check downloads
+        run: |
+          npx playwright-core install --only-shell chromium &
+          npm run check:types
+          wait $!
       - name: Build main site and brand sites
         run: npm run build:all
       - name: Check internal links
