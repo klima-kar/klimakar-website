@@ -15,7 +15,7 @@
     "dev:eberspaecher": "astro dev --config sites/eberspaecher/astro.config.mjs --port 4323",
     "build:webasto": "astro build --config sites/webasto/astro.config.mjs",
     "build:eberspaecher": "astro build --config sites/eberspaecher/astro.config.mjs",
-    "build:all": "npm run build && npm run build:webasto && npm run build:eberspaecher",
+    "build:all": "printf '%s\\n' build build:webasto build:eberspaecher | xargs -P 3 -n 1 npm run",
     "build:demo": "npm run build && MICROSITE_BASE=/strony/webasto/ npm run build:webasto && MICROSITE_BASE=/strony/eberspaecher/ npm run build:eberspaecher && rm -rf dist/strony && mkdir -p dist/strony/webasto dist/strony/eberspaecher && cp -a dist-webasto/. dist/strony/webasto/ && cp -a dist-eberspaecher/. dist/strony/eberspaecher/ && cp demo/status-demo.json dist/",
     "check:types": "astro sync && tsc --noEmit --runExternalCode",
     "check:links": "node scripts/check-links.mjs",
