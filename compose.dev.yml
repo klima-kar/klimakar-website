@@ -14,7 +14,7 @@ services:
     environment:
       HOME: /tmp
       ASTRO_TELEMETRY_DISABLED: "1"
-    command:
+    entrypoint:
       - bash
       - -c
       - |
@@ -22,5 +22,7 @@ services:
         tar -C /src --exclude=./node_modules --exclude=./dist* --exclude=./.astro -cf - . | tar -C /site -xf -
         npm ci --no-audit --no-fund
         npx playwright-core install --only-shell chromium
-        npm run check
+        for script; do npm run -- "$$script"; done
+      - platform-test
+    command: [check]
     mem_limit: 4g
