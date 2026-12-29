@@ -9,6 +9,10 @@ services:
     image: mcr.microsoft.com/playwright:v1.65.2-noble
     profiles: [test]
     working_dir: /site
+    # WHY: on disk, Docker flushes the 430 MB that npm ci wrote before the container may exit, which can take 10 s.
+    tmpfs:
+      - /site:exec
+      - /tmp:exec
     volumes:
       - .:/src:ro
     environment:
