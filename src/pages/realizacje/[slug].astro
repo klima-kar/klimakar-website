@@ -29,17 +29,31 @@ for (const p of photos) {
 }
 const wideSizes = '(max-width: 760px) calc(100vw - 82px), (max-width: 1280px) 49vw, 621px';
 const halfSizes = '(max-width: 760px) calc(50vw - 48px), (max-width: 1280px) 24vw, 303px';
+// WHY: `sizes` counts the scrollbar (up to 17 px) and the `kk` container does not.
+const loneSizes = '(max-width: 777px) calc(100vw - 82px), (max-width: 1280px) 24vw, 303px';
 const MAX_PHOTO_SIDE = 1600;
 for (const { src } of [cover, ...photos]) {
   if (Math.max(src.width, src.height) > MAX_PHOTO_SIDE) throw new Error(`realizacje/${entry.id}: a photo is ${src.width}x${src.height}; at most ${MAX_PHOTO_SIDE} px on the long side`);
 }
+type Photo = (typeof photos)[number];
+const isWide = ({ src }: Photo) => src.width > src.height;
+const withLayout = (group: Photo[]) => {
+  let column = 0;
+  return group.map((photo, i) => {
+    const wide = isWide(photo);
+    const next = group[i + 1];
+    const lone = !wide && column === 0 && (!next || isWide(next));
+    column = wide || lone ? 0 : 1 - column;
+    return { ...photo, wide, lone };
+  });
+};
 const sections = html
   .split(/(?=<h2[\s>])/)
   .filter((chunk) => chunk.trim())
   .map((chunk) => {
     const id = chunk.match(/^<h2 id="([^"]+)"/)?.[1];
     const text = h2s.find((h) => h.slug === id)?.text;
-    return { html: chunk, photos: text ? photos.filter((p) => p.section === text) : [] };
+    return { html: chunk, photos: text ? withLayout(photos.filter((p) => p.section === text)) : [] };
   });
 
 const carRows = [
@@ -104,8 +118,8 @@ const jsonLd = {
             {s.photos.length > 0 && (
               <div class="kk-post-photos">
                 {s.photos.map((p) => (
-                  <figure class:list={{ 'kk-post-wide': p.src.width > p.src.height }}>
-                    <Image src={p.src} alt={p.alt} widths={[...new Set([320, 640, 960, 1280].map((w) => Math.min(w, p.src.width)))]} sizes={p.src.width > p.src.height ? wideSizes : halfSizes} />
+                  <figure class:list={{ 'kk-post-wide': p.wide, 'kk-post-lone': p.lone }}>
+                    <Image src={p.src} alt={p.alt} widths={[...new Set([320, 640, 960, 1280].map((w) => Math.min(w, p.src.width)))]} sizes={p.wide ? wideSizes : p.lone ? loneSizes : halfSizes} />
                     {p.caption && <figcaption class="kk-fineprint">{p.caption}</figcaption>}
                   </figure>
                 ))}
@@ -164,6 +178,11 @@ const jsonLd = {
   }
   .kk-post-photos .kk-post-wide {
     grid-column: 1 / -1;
+  }
+  @container kk (max-width: 760px) {
+    .kk-post-photos .kk-post-lone {
+      grid-column: 1 / -1;
+    }
   }
   .kk-post-photos img {
     width: 100%;
